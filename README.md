@@ -334,6 +334,7 @@ VoxForge-TTS-model/
 - [ ] Tune Stage A/B weighting, LR/EMA schedule & multi-epoch validation selection to beat base on held-out CER/F0/speaker metrics
 - [ ] Scale recipes across remaining 10 IndicF5 languages (`hi`, `ta`, `te`, `bn`, `kn`, `mr`, `gu`, `pa`, `or`, `as`)
 - [ ] Clear upstream weight provenance with AI4Bharat before publishing any fine-tuned weights
+- [ ] Complete release gates: [`RELEASE_READINESS.md`](RELEASE_READINESS.md) (code-only R&D release safe now; weights/model blocked on license confirmation, fresh held-out eval, native-listener ratings, and sidecar packaging)
 
 *(For the other 11 scheduled Indian languages outside IndicF5's coverage, VoxForge uses the Piper CPU track. OmniVoice stays strictly non-commercial R&D due to CC-BY-NC weights.)*
 
@@ -344,7 +345,7 @@ VoxForge-TTS-model/
 - **Code & docs in this repo:** [MIT License](LICENSE).
 - **No model weights or raw audio clips are distributed here.**
 - **Datasets:** `Rasa`, `IndicVoices-R`, `IndicVoices`, and `Vaani` are **CC-BY-4.0** (attribution required). See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
-- **Weight release gate:** Confirm exact provenance/license with AI4Bharat before releasing any fine-tuned checkpoint. Never ship weights derived from the unverified `Aditya02/IndicF5` mirror.
+- **Weight release gate:** Confirm exact provenance/license with AI4Bharat before releasing any fine-tuned checkpoint. Never ship weights derived from the unverified `Aditya02/IndicF5` mirror. See [`RELEASE_READINESS.md`](RELEASE_READINESS.md) for the full go/no-go checklist.
 - **Consent:** Voice cloning must only use self-recorded or explicitly consented reference audio.
 
 ---
