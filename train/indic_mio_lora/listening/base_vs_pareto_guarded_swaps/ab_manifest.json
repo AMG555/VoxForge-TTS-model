@@ -1,0 +1,122 @@
+[
+  {
+    "item_id": "style_happy_female_00",
+    "kind": "style",
+    "style_or_scenario": "HAPPY",
+    "gender": "Female",
+    "target_text": "എന്നെ ഒരു ബോർഡിംഗ് സ്കൂളിൽ ചേർക്കുന്നതിനെക്കുറിച്ച് നിങ്ങൾ ചിന്തിക്കുന്നില്ലെങ്കിൽ എനിക്ക് അത് വലിയ ആശ്വാസമായി.",
+    "ref_transcript": "ഞാൻ ഫുട്ബോൾ കളിക്കുമ്പോഴൊക്കെ എനിക്ക് വളരെ സന്തോഷാ. ഈ കളി കളിക്കാനാ ഞാൻ ജനിച്ചത് തന്നെ .",
+    "wav_A": "wav/style_happy_female_00__A.wav",
+    "wav_B": "wav/style_happy_female_00__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_fear_male_02",
+    "kind": "style",
+    "style_or_scenario": "FEAR",
+    "gender": "Male",
+    "target_text": "നെറ്റ്ഫ്ലിക്സിൽ സിനിമകൾ കാണുമ്പോൾ വി.പി.എൻ. ഉപയോഗിക്കരുത്. അങ്ങനെ ചെയ്താൽ ചിലപ്പോ നിങ്ങൾക്ക് പിഴ കിട്ടും.",
+    "ref_transcript": "എല്ലാം നിർത്തിവയ്ക്കേണ്ടിവരുന്നത് നിരാശാജനകമാണ്.",
+    "wav_A": "wav/style_fear_male_02__A.wav",
+    "wav_B": "wav/style_fear_male_02__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_surprise_male_00",
+    "kind": "style",
+    "style_or_scenario": "SURPRISE",
+    "gender": "Male",
+    "target_text": "ഇസ്രായേൽ ഗവൺമെൻ്റ് സുപ്രീം കോടതിയുടെ മേൽ കൈവെക്കുമെന്ന് ഞാൻ സ്വപ്നത്തിൽ പോലും പ്രതീക്ഷിച്ചില്ല.",
+    "ref_transcript": "ജൂൺ മാസത്തിൽ ചെന്നൈയിൽ ഇതുപോലത്തെ കനത്ത മഴ കാണുന്നത് ആയിരത്തി തൊള്ളായിരത്തി തൊണ്ണൂറ്റി ആറിന് ശേഷാണ്.",
+    "wav_A": "wav/style_surprise_male_00__A.wav",
+    "wav_B": "wav/style_surprise_male_00__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_surprise_male_01",
+    "kind": "style",
+    "style_or_scenario": "SURPRISE",
+    "gender": "Male",
+    "target_text": "ഞങ്ങളുടെ ഗാലറിക്കു വേണ്ടി ഞാനെന്താ നേടിയെന്ന് നിങ്ങൾ വിശ്വസിക്കില്ല!",
+    "ref_transcript": "പകർച്ചവ്യാധിയുടെ മറ്റൊരു തരംഗം വരുന്നുണ്ടെന്ന് ഞാൻ വിചാരിച്ചു. അതൊരു വ്യാജ മുന്നറിയിപ്പ് ആയിരുന്നോ?",
+    "wav_A": "wav/style_surprise_male_01__A.wav",
+    "wav_B": "wav/style_surprise_male_01__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_disgust_female_01",
+    "kind": "style",
+    "style_or_scenario": "DISGUST",
+    "gender": "Female",
+    "target_text": "എനിക്ക് ഈ പ്ലാറ്റ്ഫോം ഇഷ്ടമല്ല. വീഡിയോസ് ഉണ്ടാക്കുന്നവർക്കു അവർ വളരെ കുറച്ച് കാശേ കൊടുക്കൂ.",
+    "ref_transcript": "ഈ സാരി ഒരു ഭംഗിയും ഇല്ല. ഇത് ആരെങ്കിലും വാങ്ങുമോ?",
+    "wav_A": "wav/style_disgust_female_01__A.wav",
+    "wav_B": "wav/style_disgust_female_01__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_disgust_male_02",
+    "kind": "style",
+    "style_or_scenario": "DISGUST",
+    "gender": "Male",
+    "target_text": "ആ കടക്കാരൻ ദുരിയൻ പഴം മുറിച്ചപ്പോൾ എനിക്ക് ഓക്കാനം വന്നു, അമ്മാതിരി മണമായിരുന്നു അതിന്.",
+    "ref_transcript": "അലുമിനിയം റീസൈക്ലിംഗ് പ്ലാന്റിലെ പണി ശരിക്കും ഭയങ്കര കഷ്ടമാണ് ,ഓരോ തവണയും ഞാൻ ഫാക്ടറിയിലേക്ക് നടക്കുമ്പോൾ എനിക്ക് വെറുപ്പ് തോന്നും.",
+    "wav_A": "wav/style_disgust_male_02__A.wav",
+    "wav_B": "wav/style_disgust_male_02__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_disgust_male_03",
+    "kind": "style",
+    "style_or_scenario": "DISGUST",
+    "gender": "Male",
+    "target_text": "ഞങ്ങൾക്ക് ഒന്നും അറിയാത്ത ഈ ഉൽപ്പന്നം ഞങ്ങൾ പ്രൊമോട്ട് ചെയ്യണമെന്ന് ആ ഉൽപ്പന്ന ഉടമകൾ പ്രതീക്ഷിക്കുന്നത് കടുംകൈയാണ്.",
+    "ref_transcript": "ഇല്ല! ഇത്രേം പലിശ അടക്കേണ്ട ഒരു ലോണിൽ ഞങ്ങൾക്കൊട്ടും താൽപ്പര്യമില്ല.",
+    "wav_A": "wav/style_disgust_male_03__A.wav",
+    "wav_B": "wav/style_disgust_male_03__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_conv_female_00",
+    "kind": "style",
+    "style_or_scenario": "CONV",
+    "gender": "Female",
+    "target_text": "ഇത് ദുർഗ്ഗാ മാതാവിന്റെ അവതാരമായ മാതാ കർണിക്ക് സമർപ്പിക്കപ്പെട്ടതല്ലേ?",
+    "ref_transcript": "എനിക്കറിയാം, ആരും ഒരു തരത്തിലും പരിക്കേൽക്കാതിരിക്കാൻ നിങ്ങൾ പിന്തുടരേണ്ട ചില മാർഗ്ഗനിർദ്ദേശങ്ങൾ ഇതാ!",
+    "wav_A": "wav/style_conv_female_00__A.wav",
+    "wav_B": "wav/style_conv_female_00__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_news_male_00",
+    "kind": "style",
+    "style_or_scenario": "NEWS",
+    "gender": "Male",
+    "target_text": "ഷോപ്പിങ് മാളുകളും വ്യാപാര സമുച്ചയങ്ങളും അടഞ്ഞു കിടക്കും.",
+    "ref_transcript": "മകരവിളക്കിന് സന്നിധാനത്തെ ഒരുക്കങ്ങൾ, ഇപ്പോഴത്തെ സാഹചര്യം തുടങ്ങിയ വിഷയങ്ങൾ ചർച്ച ചെയ്യുമെന്ന് ദേവസ്വം ബോഡ് അറിയിച്ചു.",
+    "wav_A": "wav/style_news_male_00__A.wav",
+    "wav_B": "wav/style_news_male_00__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  },
+  {
+    "item_id": "style_book_female_02",
+    "kind": "style",
+    "style_or_scenario": "BOOK",
+    "gender": "Female",
+    "target_text": "കാര്യം എന്തെന്നാൽ അവൻ്റെ മനസ്സാക്ഷി ഉണർത്തപ്പെട്ടു.",
+    "ref_transcript": "എന്നിട്ട് ഞാൻ അവിടെ ചെന്നിട്ട് ഇതേവരെ പശി അടങ്ങ ഒന്നും കഴിച്ചിട്ടില്ല.",
+    "wav_A": "wav/style_book_female_02__A.wav",
+    "wav_B": "wav/style_book_female_02__B.wav",
+    "ref_wav": null,
+    "target_real_wav": null
+  }
+]

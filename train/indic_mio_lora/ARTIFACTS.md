@@ -38,9 +38,12 @@ bundle copies. Eval bundles contain reports, `run_meta.json`, `shootout_results.
 | `train/stage_ab_expanded_evidence/current_run/eval/outputs/base/` | 112 | (existing) | IndicF5 base outputs (for listening kit) |
 | `train/indic_mio_lora/listening/base_vs_lora_run1/wav/` | 224 | 51,641,248 | blind A/B kit (base vs run1) |
 | `train/indic_mio_lora/listening/base_vs_best_of_4_available/wav/` | 126 | 29,111,688 | blind A/B kit (base vs 63 selected) |
+| `train/indic_mio_lora/listening/base_vs_pareto_guarded_swaps/wav/` | 20 | 4,909,024 | blind A/B kit (base vs 10 local swaps of 16) |
 
 No reference/target-real probe audio or `t04_tagged`/`t08_baseline` generated WAVs are stored
-locally. Best-of-4 listening kit is therefore 63/112 (the probes selected to `lora_r1`/`lora_r2`).
+locally. Best-of-4 listening kit is therefore 63/112 (the probes selected to `lora_r1`/`lora_r2`);
+the Pareto-guarded swap kit is 10/16 (all style; 1 `lora_r1` + 9 `lora_r2`; 6 `t04`/`t08` swaps
+lack local WAVs).
 
 ## Re-verify
 

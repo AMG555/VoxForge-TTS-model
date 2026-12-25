@@ -4,8 +4,12 @@
 > **Verdict: single LoRA adapters do NOT beat `IndicF5` base or `Indic-Mio t0.4 tagged` on the
 > objective suite. Do not promote a LoRA adapter as serving default.** LoRA candidates do add
 > useful diversity to best-of-N rerank: a 4-candidate pool (two LoRA checkpoints + `t0.4 tagged`
-> + `t0.8 baseline`) improves all-112 CER to `0.0712`, but speaker cosine/top-1 remain below base
-> and no native-listener pass exists yet.
+> + `t0.8 baseline`) improves all-112 CER to `0.0712`, but speaker cosine/top-1 remain below base.
+> Adding `IndicF5` base itself to the pool with a strict Pareto gate + clone guard gives a
+> **system-level** (not fine-tuning-only) win: 16 style swaps to candidate arms, all 32 clone
+> probes stay on base, CER `0.0804` vs base `0.0861`, ref-speaker cosine `0.8743` vs `0.8709`,
+> target-real speaker cosine `0.8458` vs `0.8481` (n.s.) and top-1 tied `14/32`; at 5× candidate
+> generation cost (~33.08 s/probe effective with clone guard). No native-listener pass exists yet.
 
 ## 1. Data prep (completed on fresh Colab T4 runtime)
 
@@ -142,7 +146,51 @@ pool `{lora_r1, lora_r2, t04_tagged, t08_baseline}` gives a deployable selection
   improving intelligibility past Best-of-2 at 4× generation cost. Still not a substitute for
   a native-listener pass and not a speaker-faithfulness win.
 
-## 5. Exact rerun recipe (fresh Colab T4)
+## 5. Base-in-pool Pareto-guarded rerank (system-level win over base)
+
+What if the serving base model is itself a selectable candidate? Running
+[`eval_indic_mio/best_of_n_select.py`](../../eval_indic_mio/best_of_n_select.py) with
+`--include-base-in-pool --policies balanced,min_cer,max_spk,pareto --deployed-policy pareto
+--guard-clone-base` over pool `{base, lora_r1, lora_r2, t04_tagged, t08_baseline}` gives
+[`best_of_5_pareto_guarded/BEST_OF_N_REPORT.md`](best_of_5_pareto_guarded/BEST_OF_N_REPORT.md).
+
+Policy: on clone probes keep `base` (clone guard). On style probes keep `base` unless a candidate
+has **strictly lower ASR CER and strictly higher reference-speaker cosine** than `base`; among such
+dominators pick the best balanced score. Selection still uses only target text, reference audio,
+and audio health (never target-real audio).
+
+- Selection counts: `base` 96 (32 clone + 64 style), `lora_r2` 9, `t04_tagged` 3,
+  `t08_baseline` 3, `lora_r1` 1 — 16/112 probes swap, all style.
+- **All 112:** CER **`0.0804`** (base `0.0861`, Δ `−0.0057 [-0.0115, −0.0019]`), Char-Sim
+  `0.9453`, Spk Cos `0.8743` (base `0.8709`, Δ `+0.0034 [+0.0017, +0.0054]`), F0 SD `0.6237 st`,
+  F0 Mean `0.8940 st`, Energy SD `0.6643 dB`, 0 clipped.
+- **Target-real speaker fidelity (not used for selection):** `0.8458` vs base `0.8481`,
+  Δ `−0.0023 [-0.0051, +0.0001]` n.s.; clone top-1 `14/32` tied with base (clone probes are
+  identical because of the clone guard); clone CER/spk identical to base.
+- **Style (n=80):** CER `0.0678` vs `0.0758` (Δ `−0.0080 [-0.0161, −0.0027]`), Spk Cos `0.8897`
+  vs `0.8849` (Δ `+0.0047 [+0.0024, +0.0075]`), target-real `0.8779` vs `0.8811` n.s.
+  (`−0.0032 [-0.0071, +0.0002]`).
+- **Cost:** full 5-candidate pool `39.79 s/probe`; with clone guard, clone probes generate only
+  base, so effective mean `33.08 s/probe` measured by keeping base-only timing on clone probes (vs base `11.17 s`).
+- **Cheap alternative:** pool `{base, t04_tagged}` only with the same Pareto gate + clone guard:
+  6/112 style swaps, all CER `0.0847`, Spk Cos `0.8721`, target-real Δ `−0.0002
+  [-0.0014, +0.0008]` n.s., top-1 `14/32`, `17.93 s/probe` (≈ `16.26 s` effective with guard).
+  Needs no LoRA adapters; gains are much smaller.
+- **Caveats:** this is a rerank/system-level win over the base checkpoint, **not** evidence that
+  fine-tuning alone improved the model. The Pareto gate and clone guard were chosen after
+  inspecting these same 112 probes, so treat the policy comparison as exploratory until confirmed
+  on fresh held-out probes and a native-listener pass. In the committed report, `balanced`,
+  `min_cer`, and `max_spk` rows are also clone-guarded (the flag applies to every policy):
+  clone-guarded `balanced` gets all CER `0.0831`, ref-spk `0.8832`, target-real `0.8442`, top-1
+  `14/32`. Earlier unguarded pool-of-5 exploration (no clone guard, not committed) reached CER
+  `0.0685`, ref-spk `0.8831`, but target-real fell significantly (`−0.0097
+  [-0.0163, −0.0035]`) and clone top-1 dropped to `12/32`; unguarded is not recommended as a
+  clone-faithful serving policy.
+- Blind kit for the locally available 10/16 swaps:
+  [`listening/base_vs_pareto_guarded_swaps/`](listening/base_vs_pareto_guarded_swaps/)
+  (all style; `lora_r1` 1 + `lora_r2` 9; the 6 `t04`/`t08` swaps lack local WAVs).
+
+## 6. Exact rerun recipe (fresh Colab T4)
 
 ```bash
 cd /content
@@ -181,7 +229,7 @@ Operational notes for reruns:
   notebook cells. The temporary sync gist and Colab notebook token cell were removed after
   this run.
 
-## 6. Files
+## 7. Files
 
 - Training/eval reports and per-probe metrics:
   `run1/eval_best/{SHOOTOUT_REPORT.md,shootout_summary.json,shootout_paired_bootstrap.json,shootout_results.json,run_meta.json}`,
@@ -190,6 +238,10 @@ Operational notes for reruns:
   `run2/indic_mio_run2_bundle.zip`; extracted `run1/best/`, `run2/best/`.
 - Best-of-4 rerank: [`best_of_4/BEST_OF_N_REPORT.md`](best_of_4/BEST_OF_N_REPORT.md) plus
   JSON summaries/bootstrap/selection/results.
+- Base-in-pool Pareto-guarded rerank:
+  [`best_of_5_pareto_guarded/BEST_OF_N_REPORT.md`](best_of_5_pareto_guarded/BEST_OF_N_REPORT.md)
+  plus JSON summaries/bootstrap/selection/results; listening kit for 10 local swaps:
+  [`listening/base_vs_pareto_guarded_swaps/`](listening/base_vs_pareto_guarded_swaps/).
 - Scripts: [`train/indic_mio_prepare_data.py`](../indic_mio_prepare_data.py),
   [`train/indic_mio_lora_sft.py`](../indic_mio_lora_sft.py),
   [`eval_indic_mio/run_indic_mio.py`](../../eval_indic_mio/run_indic_mio.py),

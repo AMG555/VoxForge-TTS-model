@@ -1,0 +1,62 @@
+{
+  "style_happy_female_00": {
+    "A": "base",
+    "B": "pareto_guarded_swap",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_fear_male_02": {
+    "A": "base",
+    "B": "pareto_guarded_swap",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_surprise_male_00": {
+    "A": "pareto_guarded_swap",
+    "B": "base",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_surprise_male_01": {
+    "A": "base",
+    "B": "pareto_guarded_swap",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_disgust_female_01": {
+    "A": "pareto_guarded_swap",
+    "B": "base",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_disgust_male_02": {
+    "A": "base",
+    "B": "pareto_guarded_swap",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_disgust_male_03": {
+    "A": "pareto_guarded_swap",
+    "B": "base",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_conv_female_00": {
+    "A": "pareto_guarded_swap",
+    "B": "base",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_news_male_00": {
+    "A": "pareto_guarded_swap",
+    "B": "base",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_book_female_02": {
+    "A": "pareto_guarded_swap",
+    "B": "base",
+    "salt": "voxforge-ml-pareto-guarded-swaps-ab",
+    "selected_candidate": "lora_r2"
+  }
+}

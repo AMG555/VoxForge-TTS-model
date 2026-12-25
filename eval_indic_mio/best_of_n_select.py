@@ -8,6 +8,11 @@ clipping/script penalties).  No held-out target audio is used for selection.
 
 Also reports ablations (`min_cer`, `max_spk`) and oracle bounds over the same
 candidate pool, plus 5,000-resample paired bootstrap deltas vs IndicF5 base.
+
+Optional flags add IndicF5 base to the candidate pool (`--include-base-in-pool`),
+a parameter-free Pareto gate (`--policies balanced,pareto`; swap only when a
+candidate has strictly lower CER and higher reference-speaker cosine than base),
+and a clone guard (`--guard-clone-base`; keep base for `clone` probes).
 """
 from __future__ import annotations
 
@@ -22,6 +27,8 @@ import numpy as np
 BOOT_SEED = 20261224
 BOOT_N = 5000
 POLICIES = ("balanced", "min_cer", "max_spk")
+VALID_POLICIES = ("balanced", "min_cer", "max_spk", "pareto")
+BASE_LABEL = "base"
 BALANCED_CER_WEIGHT = 0.5
 CLIP_PENALTY = 0.02
 NON_ML_PENALTY = 0.05
@@ -52,14 +59,52 @@ def candidate_score(row: dict, policy: str) -> float:
     raise ValueError(f"Unknown policy {policy}")
 
 
-def select_rows(probe_ids: list[str], cand_rows: dict[str, dict[str, dict]], policy: str) -> dict[str, dict]:
+def _cer(row: dict) -> float:
+    return float(row.get("asr_cer") if row.get("asr_cer") is not None else 1.0)
+
+
+def _spk(row: dict) -> float:
+    return float(row.get("speaker_cos_gen_ref") if row.get("speaker_cos_gen_ref") is not None else 0.0)
+
+
+def select_rows(
+    probe_ids: list[str],
+    cand_rows: dict[str, dict[str, dict]],
+    policy: str,
+    *,
+    base_label: str | None = None,
+    guard_clone_base: bool = False,
+    kind_by_id: dict[str, str] | None = None,
+) -> dict[str, dict]:
     labels = sorted(cand_rows)
+    if guard_clone_base and base_label is None:
+        raise ValueError("guard_clone_base requires base_label")
+    if policy == "pareto" and base_label is None:
+        raise ValueError("pareto policy requires base_label")
     chosen = {}
     for pid in probe_ids:
         avail = [(lab, cand_rows[lab][pid]) for lab in labels if pid in cand_rows[lab]]
         if not avail:
             raise RuntimeError(f"No candidates available for probe {pid}")
-        lab, row = max(avail, key=lambda lr: (candidate_score(lr[1], policy), lr[0]))
+        if guard_clone_base and kind_by_id is not None and kind_by_id.get(pid) == "clone":
+            if base_label not in cand_rows or pid not in cand_rows[base_label]:
+                raise RuntimeError(f"Missing base row for clone guard on probe {pid}")
+            chosen[pid] = {"label": base_label, "row": cand_rows[base_label][pid]}
+            continue
+        if policy == "pareto":
+            assert base_label is not None
+            base_row = cand_rows[base_label][pid]
+            b_cer, b_spk = _cer(base_row), _spk(base_row)
+            doms = [
+                (lab, row) for lab, row in avail
+                if lab != base_label and _cer(row) < b_cer and _spk(row) > b_spk
+            ]
+            if doms:
+                lab, row = max(doms, key=lambda lr: (candidate_score(lr[1], "balanced"), lr[0]))
+            else:
+                lab, row = base_label, base_row
+        else:
+            lab, row = max(avail, key=lambda lr: (candidate_score(lr[1], policy), lr[0]))
         chosen[pid] = {"label": lab, "row": row}
     return chosen
 
@@ -162,11 +207,32 @@ def main() -> int:
     ap.add_argument("--candidate-results", action="append", required=True, help="LABEL=results.json")
     ap.add_argument("--candidate-audio", action="append", default=[], help="LABEL=dir containing <probe_id>.wav")
     ap.add_argument("--copy-audio", action="store_true")
+    ap.add_argument("--include-base-in-pool", action="store_true",
+                    help="also make the IndicF5 base rows a selectable candidate named 'base'")
+    ap.add_argument("--policies", default=",".join(POLICIES),
+                    help=f"comma-separated policies from {VALID_POLICIES} (default: {','.join(POLICIES)})")
+    ap.add_argument("--deployed-policy", default="balanced", help="policy used for the selected/report rows")
+    ap.add_argument("--guard-clone-base", action="store_true",
+                    help="force base on clone probes (requires --include-base-in-pool)")
     args = ap.parse_args()
+
+    policies = tuple(p.strip() for p in args.policies.split(",") if p.strip())
+    if not policies or len(set(policies)) != len(policies):
+        raise SystemExit(f"ERROR: --policies must list unique policies, got {args.policies!r}")
+    bad = [p for p in policies if p not in VALID_POLICIES]
+    if bad:
+        raise SystemExit(f"ERROR: unknown policies {bad}; valid: {VALID_POLICIES}")
+    if args.deployed_policy not in policies:
+        raise SystemExit(f"ERROR: --deployed-policy {args.deployed_policy!r} must be in --policies {policies}")
+    if args.guard_clone_base and not args.include_base_in_pool:
+        raise SystemExit("ERROR: --guard-clone-base requires --include-base-in-pool")
+    if "pareto" in policies and not args.include_base_in_pool:
+        raise SystemExit("ERROR: pareto policy requires --include-base-in-pool")
 
     probes = json.loads(pathlib.Path(args.probes).read_text(encoding="utf-8"))
     probe_ids = [p["id"] for p in probes]
     probe_by_id = {p["id"]: p for p in probes}
+    kind_by_id = {p["id"]: p.get("kind") for p in probes}
     base_rows = [
         r for r in json.loads(pathlib.Path(args.base_results).read_text(encoding="utf-8"))
         if r.get("model") == "base"
@@ -176,6 +242,11 @@ def main() -> int:
     result_paths = parse_label_path(args.candidate_results, "--candidate-results")
     audio_dirs = parse_label_path(args.candidate_audio, "--candidate-audio")
     cand_rows: dict[str, dict[str, dict]] = {}
+    if args.include_base_in_pool:
+        if BASE_LABEL in result_paths:
+            raise SystemExit(f"ERROR: candidate label {BASE_LABEL!r} conflicts with --include-base-in-pool")
+        cand_rows[BASE_LABEL] = base_by_id
+        audio_dirs.setdefault(BASE_LABEL, pathlib.Path(args.base_results).parent / "outputs" / "base")
     for label, path in result_paths.items():
         rows = json.loads(path.read_text(encoding="utf-8"))
         cand_rows[label] = {r["probe_id"]: r for r in rows}
@@ -188,8 +259,14 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Predefined deployable policy = balanced; ablations reported side-by-side.
-    selections = {policy: select_rows(probe_ids, cand_rows, policy) for policy in POLICIES}
-    selected = selections["balanced"]
+    select_kwargs = {
+        "base_label": BASE_LABEL if args.include_base_in_pool else None,
+        "guard_clone_base": args.guard_clone_base,
+        "kind_by_id": kind_by_id,
+    }
+    selections = {policy: select_rows(probe_ids, cand_rows, policy, **select_kwargs) for policy in policies}
+    deployed_policy = args.deployed_policy
+    selected = selections[deployed_policy]
     selected_rows = []
     selection_meta = {}
     for pid in probe_ids:
@@ -233,7 +310,7 @@ def main() -> int:
             lab: agg(sel(list(cand_rows[lab].values()))) for lab in sorted(cand_rows)
         }
         summaries["policies"][kind] = {}
-        for policy in POLICIES:
+        for policy in policies:
             rows = [selections[policy][pid]["row"] for pid in probe_ids]
             summaries["policies"][kind][policy] = agg(sel(rows))
         # Oracle bounds across candidates (not simultaneously achievable unless CER and Spk align).
@@ -250,13 +327,13 @@ def main() -> int:
     # Selection counts and compute cost.
     pool_size = len(cand_rows)
     sel_counts = {kind: {} for kind in ("all", "clone", "style")}
-    for policy in POLICIES:
+    for policy in policies:
         counts = {lab: 0 for lab in sorted(cand_rows)}
         for pid in probe_ids:
             lab = selections[policy][pid]["label"]
             for kind in ("all", "clone", "style"):
                 if kind == "all" or probe_by_id[pid]["kind"] == kind:
-                    if policy == "balanced":
+                    if policy == deployed_policy:
                         sel_counts[kind][lab] = sel_counts[kind].get(lab, 0) + 1
     total_pool_elapsed = []
     for pid in probe_ids:
@@ -278,17 +355,24 @@ def main() -> int:
             "non_ml_script_penalty": NON_ML_PENALTY,
         },
     }
+    if args.include_base_in_pool or args.guard_clone_base or deployed_policy != "balanced" or policies != POLICIES:
+        summaries["pool"]["policy_config"] = {
+            "policies": list(policies),
+            "deployed_policy": deployed_policy,
+            "include_base_in_pool": bool(args.include_base_in_pool),
+            "guard_clone_base": bool(args.guard_clone_base),
+        }
 
-    # Bootstrap: balanced selected vs base, and balanced vs single t04 (if present).
+    # Bootstrap: deployed selection vs base, and vs single t04 (if present).
     rng = random.Random(BOOT_SEED)
-    boot = {"balanced_minus_base": {}, "balanced_minus_t04_single": {}}
+    boot = {f"{deployed_policy}_minus_base": {}, f"{deployed_policy}_minus_t04_single": {}}
     for kind in ("all", "clone", "style"):
         sel_bal = [selected[pid]["row"] for pid in probe_ids]
         sel_bal_k = [r for r in sel_bal if kind == "all" or r["kind"] == kind]
         base_k = [r for r in base_rows if kind == "all" or r["kind"] == kind]
         base_by_pid = {r["probe_id"]: r for r in base_k}
         pairs = [(base_by_pid[r["probe_id"]], r) for r in sel_bal_k if r["probe_id"] in base_by_pid]
-        boot["balanced_minus_base"][kind] = {
+        boot[f"{deployed_policy}_minus_base"][kind] = {
             name: res for name, fn in metric_fns()
             if (res := bootstrap_metric(pairs, fn, random.Random(BOOT_SEED))) is not None
         }
@@ -296,7 +380,7 @@ def main() -> int:
         if t04_label:
             t04_rows = {r["probe_id"]: r for r in cand_rows[t04_label].values()}
             pairs_t04 = [(t04_rows[r["probe_id"]], r) for r in sel_bal_k if r["probe_id"] in t04_rows]
-            boot["balanced_minus_t04_single"][kind] = {
+            boot[f"{deployed_policy}_minus_t04_single"][kind] = {
                 name: res for name, fn in metric_fns()
                 if (res := bootstrap_metric(pairs_t04, fn, random.Random(BOOT_SEED))) is not None
             }
@@ -306,25 +390,43 @@ def main() -> int:
     (out_dir / "best_of_n_summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "best_of_n_bootstrap.json").write_text(json.dumps(boot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    def candidate_label(lab: str) -> str:
+        if lab == BASE_LABEL:
+            return "IndicF5 base (pool candidate)"
+        return f"Indic-Mio `{lab}` single"
+
+    if deployed_policy == "balanced":
+        deployed_line = "- Deployable policy: `balanced = speaker_cos_gen_ref - 0.5*asr_cer - 0.02*clipped - 0.05*non_ml_script`"
+        heading_policy = "Balanced"
+    else:
+        deployed_line = (
+            "- Deployable policy: `pareto` gate: keep IndicF5 base unless a candidate has strictly lower ASR CER "
+            "and higher reference-speaker cosine; among dominators pick the best balanced score"
+            + ("; `clone` probes always keep base (clone guard)." if args.guard_clone_base else ".")
+        )
+        heading_policy = deployed_policy
+
     lines = [
         "# Indic-Mio Best-of-N Candidate Rerank Report",
         "",
         f"- Candidate pool: {pool_size} (`{', '.join(sorted(cand_rows))}`)",
-        "- Deployable policy: `balanced = speaker_cos_gen_ref - 0.5*asr_cer - 0.02*clipped - 0.05*non_ml_script`",
+        deployed_line,
         "- Selection uses only target text (ASR CER), reference audio (speaker cosine), and audio health (clipping/script); target real audio is never used.",
         f"- Mean candidate-pool generation time per probe: `{summaries['pool']['mean_total_candidate_elapsed_s_per_probe']}` s (single-candidate RTF is reported in each arm's report)",
         "",
-        "## Selected Balanced Policy vs Pool (All 112 Probes)",
+        f"## Selected {heading_policy} Policy vs Pool (All 112 Probes)",
         "",
         "| Model | n | CER ↓ | Char-Sim ↑ | Spk Cos ↑ | F0 SD dev ↓ | F0 Mean dev ↓ | Energy SD dev ↓ | Clipped |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         table_row("IndicF5 base", summaries["base"]["all"]),
     ]
     for lab in sorted(cand_rows):
-        lines.append(table_row(f"Indic-Mio `{lab}` single", summaries["singles"]["all"][lab]))
-    for policy in POLICIES:
+        if lab == BASE_LABEL:
+            continue
+        lines.append(table_row(candidate_label(lab), summaries["singles"]["all"][lab]))
+    for policy in policies:
         label = f"Indic-Mio Best-of-{pool_size} `{policy}`"
-        if policy == "balanced":
+        if policy == deployed_policy:
             label += " (deployed)"
         lines.append(table_row(label, summaries["policies"]["all"][policy]))
     lines.append(table_row("Oracle min-CER per probe (upper bound)", summaries["oracle"]["all"]["min_cer"]))
@@ -340,14 +442,16 @@ def main() -> int:
             table_row("IndicF5 base", summaries["base"][kind]),
         ]
         for lab in sorted(cand_rows):
-            lines.append(table_row(f"Indic-Mio `{lab}` single", summaries["singles"][kind][lab]))
-        lines.append(table_row(f"Indic-Mio Best-of-{pool_size} `balanced`", summaries["policies"][kind]["balanced"]))
+            if lab == BASE_LABEL:
+                continue
+            lines.append(table_row(candidate_label(lab), summaries["singles"][kind][lab]))
+        lines.append(table_row(f"Indic-Mio Best-of-{pool_size} `{deployed_policy}`", summaries["policies"][kind][deployed_policy]))
         lines.append(table_row("Oracle min-CER per probe", summaries["oracle"][kind]["min_cer"]))
         lines.append(table_row("Oracle max-SpK per probe", summaries["oracle"][kind]["max_spk"]))
 
     lines += [
         "",
-        "## Balanced Selection Counts (All 112)",
+        f"## {heading_policy} Selection Counts (All 112)",
         "",
         "| Candidate | Selected probes |",
         "| --- | ---: |",
@@ -364,32 +468,35 @@ def main() -> int:
         f"| IndicF5 base | {summaries['base']['clone']['speaker_top1_correct_n']}/32 | `{summaries['base']['clone']['speaker_top1_margin_mean']}` |",
     ]
     for lab in sorted(cand_rows):
+        if lab == BASE_LABEL:
+            continue
         s = summaries["singles"]["clone"][lab]
-        lines.append(f"| Indic-Mio `{lab}` single | {s['speaker_top1_correct_n']}/32 | `{s['speaker_top1_margin_mean']}` |")
-    s = summaries["policies"]["clone"]["balanced"]
-    lines.append(f"| Indic-Mio Best-of-{pool_size} `balanced` | {s['speaker_top1_correct_n']}/32 | `{s['speaker_top1_margin_mean']}` |")
+        lines.append(f"| {candidate_label(lab)} | {s['speaker_top1_correct_n']}/32 | `{s['speaker_top1_margin_mean']}` |")
+    s = summaries["policies"]["clone"][deployed_policy]
+    lines.append(f"| Indic-Mio Best-of-{pool_size} `{deployed_policy}` | {s['speaker_top1_correct_n']}/32 | `{s['speaker_top1_margin_mean']}` |")
 
     lines += [
         "",
-        "## Paired Bootstrap (balanced Best-of-N − IndicF5 base)",
+        f"## Paired Bootstrap ({deployed_policy} Best-of-N − IndicF5 base)",
         "",
         "| Split | Metric | Δ mean | 95% CI low | 95% CI high | n |",
         "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for kind in ("all", "clone", "style"):
-        for name, b in boot["balanced_minus_base"].get(kind, {}).items():
+        for name, b in boot[f"{deployed_policy}_minus_base"].get(kind, {}).items():
             lines.append(f"| {kind} | {name} | `{b['mean_delta']}` | `{b['ci95_low']}` | `{b['ci95_high']}` | {b['n']} |")
 
-    if boot["balanced_minus_t04_single"]:
+    t04_boot = boot[f"{deployed_policy}_minus_t04_single"]
+    if t04_boot:
         lines += [
             "",
-            "## Paired Bootstrap (balanced Best-of-N − single t0.4 tagged)",
+            f"## Paired Bootstrap ({deployed_policy} Best-of-N − single t0.4 tagged)",
             "",
             "| Split | Metric | Δ mean | 95% CI low | 95% CI high | n |",
             "| --- | --- | ---: | ---: | ---: | ---: |",
         ]
         for kind in ("all", "clone", "style"):
-            for name, b in boot["balanced_minus_t04_single"].get(kind, {}).items():
+            for name, b in t04_boot.get(kind, {}).items():
                 lines.append(f"| {kind} | {name} | `{b['mean_delta']}` | `{b['ci95_low']}` | `{b['ci95_high']}` | {b['n']} |")
 
     lines += [
@@ -399,6 +506,8 @@ def main() -> int:
         "- Best-of-N improves objective selection metrics by spending N× generation compute; it does not add model capacity.",
         "- Native-listener preference and emotion/style naturalness still require a blind listening pass.",
     ]
+    if args.include_base_in_pool or args.guard_clone_base or deployed_policy != "balanced" or policies != POLICIES:
+        lines.append("- The base-in-pool / guarded policy options were specified after inspecting these same 112 probes; treat the result as exploratory until confirmed on fresh held-out probes and a native-listener pass.")
     (out_dir / "BEST_OF_N_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines), flush=True)
     return 0

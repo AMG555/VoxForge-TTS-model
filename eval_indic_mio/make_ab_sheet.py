@@ -100,6 +100,8 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--title", default="VoxForge Malayalam blind A/B listening sheet")
     ap.add_argument("--salt", default="voxforge-ml-ab-v1")
+    ap.add_argument("--only-changed", action="store_true",
+                    help="selection mode only: skip probes whose selected candidate label equals --arm-a label")
     ap.add_argument("--force", action="store_true", help="allow writing into a non-empty output directory")
     args = ap.parse_args()
 
@@ -165,6 +167,10 @@ def main() -> int:
                 skip_details.append({"item_id": pid, "reason": "missing_selection_entry"})
                 continue
             selected_candidate = str(entry["selected"])
+            if args.only_changed and selected_candidate == a_label:
+                skipped["selected_equals_arm_a"] += 1
+                skip_details.append({"item_id": pid, "reason": "selected_equals_arm_a"})
+                continue
             selected_counts[selected_candidate] += 1
             b_path = candidate_dirs.get(selected_candidate)
             if b_path is None:
