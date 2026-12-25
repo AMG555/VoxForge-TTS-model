@@ -4,6 +4,16 @@ Status as of 2026-12-26: **NOT ready for a model/weights release.** Ready for a
 code + benchmark R&D release only. This checklist lists exactly what must be true
 before any VoxForge or Hugging Face release of weights or a named model.
 
+## Recommendation for VoxForge
+
+**Do not register these fine-tuned adapters or the rerank pipeline as a VoxForge model.**
+Keep `IndicF5` base as the serving default. The LoRA adapters do not beat base on any
+single-model metric; the base-in-pool rerank wins are small, cost 1.5–3× base latency,
+and depend on third-party models (`IndicF5`, `Indic-Mio`) plus same-probe policy tuning.
+Nothing here is currently wired into the VoxForge app; this repo holds the R&D record.
+If a fine-tune is later needed in VoxForge, it must first win on fresh held-out probes
+and native-listener ratings as a single deployable model.
+
 ## Current honest position
 
 | Item | State | Release impact |
