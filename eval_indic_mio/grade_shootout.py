@@ -174,6 +174,9 @@ def main() -> int:
         ekman = {"HAPPY", "SAD", "ANGER", "DISGUST", "FEAR", "SURPRISE"}
         probes = [p for p in probes if p["kind"] == "style" and p["style"].strip().upper() in ekman]
     base_all = json.loads(pathlib.Path(args.base_results).read_text(encoding="utf-8"))
+    if args.ekman_only:
+        ekman = {"HAPPY", "SAD", "ANGER", "DISGUST", "FEAR", "SURPRISE"}
+        base_all = [r for r in base_all if r["kind"] == "style" and r["style"].strip().upper() in ekman]
     base_by_id = {r["probe_id"]: r for r in base_all if r.get("model") == "base"}
 
     from faster_whisper import WhisperModel
@@ -350,7 +353,7 @@ def main() -> int:
 
     # Render Markdown report
     lines = [
-        "# Shoot-Out: SPRINGLab/Indic-Mio vs AI4Bharat/IndicF5 Base (112 Malayalam Probes)",
+        f"# Shoot-Out: SPRINGLab/Indic-Mio vs AI4Bharat/IndicF5 Base ({len(probes)} Malayalam Probes)",
         "",
         f"- **GPU:** {run_meta.get('gpu_name')} | **Peak VRAM:** {run_meta.get('peak_vram_alloc_gb')} / {run_meta.get('peak_vram_reserved_gb')} GiB",
         f"- **Indic-Mio RTF (mean / median):** {run_meta.get('rtf_mean')} / {run_meta.get('rtf_median')} | **Probes ok:** {run_meta.get('probes_ok')}/{run_meta.get('probes_total')}",
@@ -364,6 +367,8 @@ def main() -> int:
     for kind in ("all", "clone", "style"):
         b = summary["by_model"]["indicf5_base"][kind]
         m = summary["by_model"]["indic_mio"][kind]
+        if not m["n"]:
+            continue
         lines.append(
             f"| **{kind.title()}** | {m['n']} | `{b['asr_cer_mean']} → {m['asr_cer_mean']}` | "
             f"`{b['asr_char_sim_mean']} → {m['asr_char_sim_mean']}` | "
