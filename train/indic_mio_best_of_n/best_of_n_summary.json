@@ -1,0 +1,468 @@
+{
+  "splits": [
+    "all",
+    "clone",
+    "style"
+  ],
+  "base": {
+    "all": {
+      "n": 112,
+      "asr_cer_mean": 0.0861,
+      "asr_char_sim_mean": 0.9419,
+      "speaker_cos_gen_ref_mean": 0.8709,
+      "speaker_cos_gen_target_real_mean": 0.8481,
+      "style_vs_ref_abs_f0_std_st": 0.6712,
+      "style_vs_ref_abs_f0_mean_st": 1.0474,
+      "style_vs_ref_abs_energy_std_db": 0.6772,
+      "style_vs_ref_rate_rel_err": 0.4154,
+      "duration_s_mean": 4.6866,
+      "clipped_clips": 0,
+      "non_ml_script": 0,
+      "speaker_top1_correct_n": 14,
+      "speaker_top1_acc": 0.4375,
+      "speaker_top1_margin_mean": 0.0468
+    },
+    "clone": {
+      "n": 32,
+      "asr_cer_mean": 0.1119,
+      "asr_char_sim_mean": 0.9167,
+      "speaker_cos_gen_ref_mean": 0.8358,
+      "speaker_cos_gen_target_real_mean": 0.7655,
+      "style_vs_ref_abs_f0_std_st": 0.7666,
+      "style_vs_ref_abs_f0_mean_st": 0.8166,
+      "style_vs_ref_abs_energy_std_db": 0.8541,
+      "style_vs_ref_rate_rel_err": 0.4249,
+      "duration_s_mean": 3.5546,
+      "clipped_clips": 0,
+      "non_ml_script": 0,
+      "speaker_top1_correct_n": 14,
+      "speaker_top1_acc": 0.4375,
+      "speaker_top1_margin_mean": 0.0468
+    },
+    "style": {
+      "n": 80,
+      "asr_cer_mean": 0.0758,
+      "asr_char_sim_mean": 0.952,
+      "speaker_cos_gen_ref_mean": 0.8849,
+      "speaker_cos_gen_target_real_mean": 0.8811,
+      "style_vs_ref_abs_f0_std_st": 0.6331,
+      "style_vs_ref_abs_f0_mean_st": 1.1397,
+      "style_vs_ref_abs_energy_std_db": 0.6065,
+      "style_vs_ref_rate_rel_err": 0.4117,
+      "duration_s_mean": 5.1393,
+      "clipped_clips": 0,
+      "non_ml_script": 0,
+      "speaker_top1_correct_n": null,
+      "speaker_top1_acc": null,
+      "speaker_top1_margin_mean": null
+    }
+  },
+  "singles": {
+    "all": {
+      "t04_tagged": {
+        "n": 112,
+        "asr_cer_mean": 0.0923,
+        "asr_char_sim_mean": 0.9403,
+        "speaker_cos_gen_ref_mean": 0.8521,
+        "speaker_cos_gen_target_real_mean": 0.807,
+        "style_vs_ref_abs_f0_std_st": 0.4585,
+        "style_vs_ref_abs_f0_mean_st": 0.2493,
+        "style_vs_ref_abs_energy_std_db": 0.5178,
+        "style_vs_ref_rate_rel_err": 0.3567,
+        "duration_s_mean": 5.1896,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0328
+      },
+      "t08_baseline": {
+        "n": 112,
+        "asr_cer_mean": 0.1018,
+        "asr_char_sim_mean": 0.9348,
+        "speaker_cos_gen_ref_mean": 0.8497,
+        "speaker_cos_gen_target_real_mean": 0.8057,
+        "style_vs_ref_abs_f0_std_st": 0.4264,
+        "style_vs_ref_abs_f0_mean_st": 0.2708,
+        "style_vs_ref_abs_energy_std_db": 0.5529,
+        "style_vs_ref_rate_rel_err": 0.3469,
+        "duration_s_mean": 5.1725,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 14,
+        "speaker_top1_acc": 0.4375,
+        "speaker_top1_margin_mean": 0.0312
+      }
+    },
+    "clone": {
+      "t04_tagged": {
+        "n": 32,
+        "asr_cer_mean": 0.0792,
+        "asr_char_sim_mean": 0.9464,
+        "speaker_cos_gen_ref_mean": 0.7885,
+        "speaker_cos_gen_target_real_mean": 0.6967,
+        "style_vs_ref_abs_f0_std_st": 0.6494,
+        "style_vs_ref_abs_f0_mean_st": 0.3053,
+        "style_vs_ref_abs_energy_std_db": 0.7122,
+        "style_vs_ref_rate_rel_err": 0.2809,
+        "duration_s_mean": 4.4725,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0328
+      },
+      "t08_baseline": {
+        "n": 32,
+        "asr_cer_mean": 0.0918,
+        "asr_char_sim_mean": 0.9374,
+        "speaker_cos_gen_ref_mean": 0.7862,
+        "speaker_cos_gen_target_real_mean": 0.6991,
+        "style_vs_ref_abs_f0_std_st": 0.6909,
+        "style_vs_ref_abs_f0_mean_st": 0.3403,
+        "style_vs_ref_abs_energy_std_db": 0.7584,
+        "style_vs_ref_rate_rel_err": 0.2672,
+        "duration_s_mean": 4.3912,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 14,
+        "speaker_top1_acc": 0.4375,
+        "speaker_top1_margin_mean": 0.0312
+      }
+    },
+    "style": {
+      "t04_tagged": {
+        "n": 80,
+        "asr_cer_mean": 0.0976,
+        "asr_char_sim_mean": 0.9378,
+        "speaker_cos_gen_ref_mean": 0.8776,
+        "speaker_cos_gen_target_real_mean": 0.8511,
+        "style_vs_ref_abs_f0_std_st": 0.3821,
+        "style_vs_ref_abs_f0_mean_st": 0.2269,
+        "style_vs_ref_abs_energy_std_db": 0.44,
+        "style_vs_ref_rate_rel_err": 0.387,
+        "duration_s_mean": 5.4765,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      },
+      "t08_baseline": {
+        "n": 80,
+        "asr_cer_mean": 0.1057,
+        "asr_char_sim_mean": 0.9337,
+        "speaker_cos_gen_ref_mean": 0.8751,
+        "speaker_cos_gen_target_real_mean": 0.8483,
+        "style_vs_ref_abs_f0_std_st": 0.3206,
+        "style_vs_ref_abs_f0_mean_st": 0.243,
+        "style_vs_ref_abs_energy_std_db": 0.4706,
+        "style_vs_ref_rate_rel_err": 0.3788,
+        "duration_s_mean": 5.485,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      }
+    }
+  },
+  "policies": {
+    "all": {
+      "balanced": {
+        "n": 112,
+        "asr_cer_mean": 0.0818,
+        "asr_char_sim_mean": 0.9462,
+        "speaker_cos_gen_ref_mean": 0.857,
+        "speaker_cos_gen_target_real_mean": 0.8091,
+        "style_vs_ref_abs_f0_std_st": 0.4713,
+        "style_vs_ref_abs_f0_mean_st": 0.2643,
+        "style_vs_ref_abs_energy_std_db": 0.5259,
+        "style_vs_ref_rate_rel_err": 0.3438,
+        "duration_s_mean": 5.2225,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 12,
+        "speaker_top1_acc": 0.375,
+        "speaker_top1_margin_mean": 0.032
+      },
+      "min_cer": {
+        "n": 112,
+        "asr_cer_mean": 0.0777,
+        "asr_char_sim_mean": 0.9497,
+        "speaker_cos_gen_ref_mean": 0.8507,
+        "speaker_cos_gen_target_real_mean": 0.8066,
+        "style_vs_ref_abs_f0_std_st": 0.4494,
+        "style_vs_ref_abs_f0_mean_st": 0.2661,
+        "style_vs_ref_abs_energy_std_db": 0.5508,
+        "style_vs_ref_rate_rel_err": 0.3443,
+        "duration_s_mean": 5.2054,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 14,
+        "speaker_top1_acc": 0.4375,
+        "speaker_top1_margin_mean": 0.0307
+      },
+      "max_spk": {
+        "n": 112,
+        "asr_cer_mean": 0.093,
+        "asr_char_sim_mean": 0.9392,
+        "speaker_cos_gen_ref_mean": 0.8586,
+        "speaker_cos_gen_target_real_mean": 0.8105,
+        "style_vs_ref_abs_f0_std_st": 0.4609,
+        "style_vs_ref_abs_f0_mean_st": 0.2578,
+        "style_vs_ref_abs_energy_std_db": 0.5139,
+        "style_vs_ref_rate_rel_err": 0.3447,
+        "duration_s_mean": 5.1889,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0323
+      }
+    },
+    "clone": {
+      "balanced": {
+        "n": 32,
+        "asr_cer_mean": 0.0752,
+        "asr_char_sim_mean": 0.9483,
+        "speaker_cos_gen_ref_mean": 0.795,
+        "speaker_cos_gen_target_real_mean": 0.7013,
+        "style_vs_ref_abs_f0_std_st": 0.6984,
+        "style_vs_ref_abs_f0_mean_st": 0.3172,
+        "style_vs_ref_abs_energy_std_db": 0.7066,
+        "style_vs_ref_rate_rel_err": 0.2762,
+        "duration_s_mean": 4.435,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 12,
+        "speaker_top1_acc": 0.375,
+        "speaker_top1_margin_mean": 0.032
+      },
+      "min_cer": {
+        "n": 32,
+        "asr_cer_mean": 0.0704,
+        "asr_char_sim_mean": 0.9536,
+        "speaker_cos_gen_ref_mean": 0.7864,
+        "speaker_cos_gen_target_real_mean": 0.6999,
+        "style_vs_ref_abs_f0_std_st": 0.7013,
+        "style_vs_ref_abs_f0_mean_st": 0.3516,
+        "style_vs_ref_abs_energy_std_db": 0.7631,
+        "style_vs_ref_rate_rel_err": 0.2664,
+        "duration_s_mean": 4.4425,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 14,
+        "speaker_top1_acc": 0.4375,
+        "speaker_top1_margin_mean": 0.0307
+      },
+      "max_spk": {
+        "n": 32,
+        "asr_cer_mean": 0.0809,
+        "asr_char_sim_mean": 0.9442,
+        "speaker_cos_gen_ref_mean": 0.7961,
+        "speaker_cos_gen_target_real_mean": 0.7037,
+        "style_vs_ref_abs_f0_std_st": 0.6884,
+        "style_vs_ref_abs_f0_mean_st": 0.2925,
+        "style_vs_ref_abs_energy_std_db": 0.6934,
+        "style_vs_ref_rate_rel_err": 0.2766,
+        "duration_s_mean": 4.4387,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0323
+      }
+    },
+    "style": {
+      "balanced": {
+        "n": 80,
+        "asr_cer_mean": 0.0844,
+        "asr_char_sim_mean": 0.9454,
+        "speaker_cos_gen_ref_mean": 0.8818,
+        "speaker_cos_gen_target_real_mean": 0.8523,
+        "style_vs_ref_abs_f0_std_st": 0.3805,
+        "style_vs_ref_abs_f0_mean_st": 0.2431,
+        "style_vs_ref_abs_energy_std_db": 0.4536,
+        "style_vs_ref_rate_rel_err": 0.3708,
+        "duration_s_mean": 5.5375,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      },
+      "min_cer": {
+        "n": 80,
+        "asr_cer_mean": 0.0806,
+        "asr_char_sim_mean": 0.9482,
+        "speaker_cos_gen_ref_mean": 0.8764,
+        "speaker_cos_gen_target_real_mean": 0.8493,
+        "style_vs_ref_abs_f0_std_st": 0.3486,
+        "style_vs_ref_abs_f0_mean_st": 0.2319,
+        "style_vs_ref_abs_energy_std_db": 0.4659,
+        "style_vs_ref_rate_rel_err": 0.3755,
+        "duration_s_mean": 5.5105,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      },
+      "max_spk": {
+        "n": 80,
+        "asr_cer_mean": 0.0979,
+        "asr_char_sim_mean": 0.9372,
+        "speaker_cos_gen_ref_mean": 0.8837,
+        "speaker_cos_gen_target_real_mean": 0.8532,
+        "style_vs_ref_abs_f0_std_st": 0.3699,
+        "style_vs_ref_abs_f0_mean_st": 0.2439,
+        "style_vs_ref_abs_energy_std_db": 0.4421,
+        "style_vs_ref_rate_rel_err": 0.372,
+        "duration_s_mean": 5.489,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      }
+    }
+  },
+  "oracle": {
+    "all": {
+      "min_cer": {
+        "n": 112,
+        "asr_cer_mean": 0.0777,
+        "asr_char_sim_mean": 0.9497,
+        "speaker_cos_gen_ref_mean": 0.8504,
+        "speaker_cos_gen_target_real_mean": 0.8053,
+        "style_vs_ref_abs_f0_std_st": 0.4685,
+        "style_vs_ref_abs_f0_mean_st": 0.2685,
+        "style_vs_ref_abs_energy_std_db": 0.5357,
+        "style_vs_ref_rate_rel_err": 0.3481,
+        "duration_s_mean": 5.1979,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0309
+      },
+      "max_spk": {
+        "n": 112,
+        "asr_cer_mean": 0.093,
+        "asr_char_sim_mean": 0.9392,
+        "speaker_cos_gen_ref_mean": 0.8586,
+        "speaker_cos_gen_target_real_mean": 0.8105,
+        "style_vs_ref_abs_f0_std_st": 0.4609,
+        "style_vs_ref_abs_f0_mean_st": 0.2578,
+        "style_vs_ref_abs_energy_std_db": 0.5139,
+        "style_vs_ref_rate_rel_err": 0.3447,
+        "duration_s_mean": 5.1889,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0323
+      }
+    },
+    "clone": {
+      "min_cer": {
+        "n": 32,
+        "asr_cer_mean": 0.0704,
+        "asr_char_sim_mean": 0.9533,
+        "speaker_cos_gen_ref_mean": 0.7876,
+        "speaker_cos_gen_target_real_mean": 0.6965,
+        "style_vs_ref_abs_f0_std_st": 0.6953,
+        "style_vs_ref_abs_f0_mean_st": 0.3266,
+        "style_vs_ref_abs_energy_std_db": 0.735,
+        "style_vs_ref_rate_rel_err": 0.2754,
+        "duration_s_mean": 4.4475,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0309
+      },
+      "max_spk": {
+        "n": 32,
+        "asr_cer_mean": 0.0809,
+        "asr_char_sim_mean": 0.9442,
+        "speaker_cos_gen_ref_mean": 0.7961,
+        "speaker_cos_gen_target_real_mean": 0.7037,
+        "style_vs_ref_abs_f0_std_st": 0.6884,
+        "style_vs_ref_abs_f0_mean_st": 0.2925,
+        "style_vs_ref_abs_energy_std_db": 0.6934,
+        "style_vs_ref_rate_rel_err": 0.2766,
+        "duration_s_mean": 4.4387,
+        "clipped_clips": 1,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": 11,
+        "speaker_top1_acc": 0.3438,
+        "speaker_top1_margin_mean": 0.0323
+      }
+    },
+    "style": {
+      "min_cer": {
+        "n": 80,
+        "asr_cer_mean": 0.0806,
+        "asr_char_sim_mean": 0.9482,
+        "speaker_cos_gen_ref_mean": 0.8756,
+        "speaker_cos_gen_target_real_mean": 0.8488,
+        "style_vs_ref_abs_f0_std_st": 0.3777,
+        "style_vs_ref_abs_f0_mean_st": 0.2453,
+        "style_vs_ref_abs_energy_std_db": 0.456,
+        "style_vs_ref_rate_rel_err": 0.3772,
+        "duration_s_mean": 5.498,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      },
+      "max_spk": {
+        "n": 80,
+        "asr_cer_mean": 0.0979,
+        "asr_char_sim_mean": 0.9372,
+        "speaker_cos_gen_ref_mean": 0.8837,
+        "speaker_cos_gen_target_real_mean": 0.8532,
+        "style_vs_ref_abs_f0_std_st": 0.3699,
+        "style_vs_ref_abs_f0_mean_st": 0.2439,
+        "style_vs_ref_abs_energy_std_db": 0.4421,
+        "style_vs_ref_rate_rel_err": 0.372,
+        "duration_s_mean": 5.489,
+        "clipped_clips": 0,
+        "non_ml_script": 0,
+        "speaker_top1_correct_n": null,
+        "speaker_top1_acc": null,
+        "speaker_top1_margin_mean": null
+      }
+    }
+  },
+  "pool": {
+    "labels": [
+      "t04_tagged",
+      "t08_baseline"
+    ],
+    "size": 2,
+    "selection_counts_balanced": {
+      "all": {
+        "t04_tagged": 57,
+        "t08_baseline": 55
+      },
+      "clone": {
+        "t04_tagged": 16,
+        "t08_baseline": 16
+      },
+      "style": {
+        "t04_tagged": 41,
+        "t08_baseline": 39
+      }
+    },
+    "mean_total_candidate_elapsed_s_per_probe": 13.369,
+    "balanced_policy": {
+      "cer_weight": 0.5,
+      "clip_penalty": 0.02,
+      "non_ml_script_penalty": 0.05
+    }
+  }
+}

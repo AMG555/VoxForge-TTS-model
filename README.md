@@ -137,7 +137,13 @@ Clone speaker top-1 accuracy: `14/32 → 14/32` (margin `0.0468 → 0.0312`).
 - **Clone (`n=32`, `t0.4 tagged`):** CER **improved `0.1119 → 0.0792`** & Char-Sim `0.9167 → 0.9464` (significant!), **but** speaker cos dropped `0.8358 → 0.7885` (`−0.0473` significant) & top-1 `14/32 → 11/32`.
 - **48 Ekman emotion probes (tag isolation):** `IndicF5 base` **`0.0897`** < `Indic-Mio t0.4 tagged` **`0.1115`** < `t0.8 tagged` `0.1267` < `t0.4 untagged` `0.1273` < `greedy tagged` `0.1458`. **Tags did not cause the spike** — lowering temperature to `0.4` with tags ON beat both untagged and greedy.
 - **22-lang + EN directional Whisper `medium` ASR:** `ta` `0.000`, `en` `0.000`, `hi` `0.074`, `ur` `0.100`, `mr` `0.125`, `sa` `0.182`, `ne` `0.308`, `kn` `0.364` (`as`/`bn`/`gu`/`te` transcribed phonetically in Devanagari/Latin; `ml`/`pa`/`sd` noisy on Whisper `medium`; 8 unsupported: `brx, doi, ks, kok, mai, mni, or, sat`).
-- **Takeaway:** dual-track architecture wins — **`IndicF5` base** stays default for 11-lang speaker-faithful cloning & Malayalam style CER, while **`Indic-Mio` (`temp=0.4`, tags ON)** is Track 2 for low VRAM (`2.5 GiB`), clone intelligibility, prosody tracking, and the 11 additional scheduled Indian languages + English (pending blind listening & multi-speaker LoRA / speaker-rerank tests).
+- **Takeaway:** dual-track architecture wins — **`IndicF5` base** stays default for 11-lang speaker-faithful cloning & Malayalam style CER, while **`Indic-Mio` (`temp=0.4`, tags ON)** is Track 2 for low VRAM (`2.5 GiB`), clone intelligibility, prosody tracking, and the 11 additional scheduled Indian languages + English.
+
+**Deployable Best-of-2 rerank (no model change)** ([report](train/indic_mio_best_of_n/BEST_OF_N_REPORT.md) | [`eval_indic_mio/best_of_n_select.py`](eval_indic_mio/best_of_n_select.py)):
+- Pool = `t04_tagged` + `t08_baseline`; deployable policy `balanced = speaker_cos_gen_ref − 0.5·asr_cer − 0.02·clipped − 0.05·non_ml_script` uses only target text/reference audio/audio health (never target real audio). Selection split: `57` `t04_tagged`, `55` `t08_baseline`; mean candidate-pool synthesis cost `13.37 s/probe`.
+- **All 112:** CER **`0.0818`** (beats base `0.0861`; `Δ −0.0043 [-0.0181, +0.0074]`, not significant), Char-Sim `0.9462`, Spk Cos `0.8570` (still below base `0.8709`, `Δ −0.0139 [-0.0229, −0.0051]`), F0 SD `0.4713 st`, F0 Mean `0.2643 st`, Energy SD `0.5259 dB`, 1 clipped. Against single `t04_tagged`: CER **`−0.0105 [-0.0205, −0.0037]`** and Spk Cos **`+0.0049 [+0.0029, +0.0070]`** both significant, prosody deviations neutral.
+- **Clone (`n=32`):** CER **`0.0752`** vs base `0.1119` (`Δ −0.0367 [-0.0763, +0.0002]`), Char-Sim `0.9483`, Spk Cos `0.7950` (below base, `Δ −0.0407 [-0.0620, −0.0209]`), top-1 `12/32` vs base `14/32`. **Style (`n=80`):** CER `0.0844` vs base `0.0758` (still worse), Spk Cos `0.8818` vs `0.8849`.
+- **Takeaway:** Best-of-2 recovers full-set CER past `IndicF5` base and strengthens clone intelligibility at 2× generation cost, but speaker cosine/top-1 and style CER remain below base; it does not replace LoRA or a native-listener pass.
 
 ---
 
@@ -311,7 +317,9 @@ VoxForge-TTS-model/
 - [x] Blind 112-item A/B listening kit generated (`ab_listen.html`, `ab_rating_sheet.csv`)
 - [x] Head-to-head `SPRINGLab/Indic-Mio` vs `IndicF5` base shoot-out on 112 Malayalam probes + 23-lang spot-check ([`train/indic_mio_shootout/SHOOTOUT_REPORT.md`](train/indic_mio_shootout/SHOOTOUT_REPORT.md))
 - [x] `Indic-Mio` decoding/tag sweep (`t0.4` tagged best: `0.0923` CER all, `0.0792` clone) + directional Whisper `medium` 22-lang ASR ([`train/indic_mio_sweep/SWEEP_REPORT.md`](train/indic_mio_sweep/SWEEP_REPORT.md))
-- [ ] Run native-listener blind A/B (`IndicF5` vs `Indic-Mio t0.4 tagged`) + test `Indic-Mio` LoRA / best-of-N speaker reranking + vLLM/GGUF RTF
+- [x] `Indic-Mio` deployable Best-of-2 rerank: all-112 CER `0.0818` vs base `0.0861`, clone CER `0.0752` vs `0.1119`, speaker cosine/top-1 still below base ([`train/indic_mio_best_of_n/BEST_OF_N_REPORT.md`](train/indic_mio_best_of_n/BEST_OF_N_REPORT.md))
+- [ ] Test `Indic-Mio` LoRA SFT on held-in Rasa Malayalam (scripts in [`train/indic_mio_prepare_data.py`](train/indic_mio_prepare_data.py), [`train/indic_mio_lora_sft.py`](train/indic_mio_lora_sft.py)) + vLLM/GGUF RTF
+- [ ] Run native-listener blind A/B (`IndicF5` vs `Indic-Mio t0.4 tagged` / Best-of-2)
 - [ ] Tune Stage A/B weighting, LR/EMA schedule & multi-epoch validation selection to beat base on held-out CER/F0/speaker metrics
 - [ ] Scale recipes across remaining 10 IndicF5 languages (`hi`, `ta`, `te`, `bn`, `kn`, `mr`, `gu`, `pa`, `or`, `as`)
 - [ ] Clear upstream weight provenance with AI4Bharat before publishing any fine-tuned weights
