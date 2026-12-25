@@ -45,8 +45,9 @@ venv/
 .ruff_cache/
 .mypy_cache/
 
-# Logs & local runtime state
+# Logs, archives & local runtime state
 *.log
+*.zip
 pilot/out/batch_state.json
 pilot/out/subset_state.json
 

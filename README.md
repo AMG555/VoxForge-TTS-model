@@ -119,6 +119,19 @@ Clone top-1 speaker accuracy: `14/32 → 12/32` (margin Δ `+0.0009 [-0.0060, 0.
 
 > **Verdict:** Both runs prove the Colab T4 `bf16` pipeline end-to-end (`0` non-finite micro-batches, exact export, 224/224 HTTP 200 sidecar responses), **but neither beats the official base model overall**. At 1,500 steps (~1.6 epochs of clip views), energy-spread alignment improved on style probes (`−0.0961 dB`), while overall/clone CER and clone F0-spread regressed significantly. Keep the official base checkpoint as serving default until a fine-tune beats base on held-out CIs and blind listening.
 
+### Architecture Shoot-Out: `SPRINGLab/Indic-Mio` vs `AI4Bharat/IndicF5` Base (112 Probes + 23-Lang Spot-Check)
+
+Full report: [`train/indic_mio_shootout/SHOOTOUT_REPORT.md`](train/indic_mio_shootout/SHOOTOUT_REPORT.md) | Harness: [`eval_indic_mio/`](eval_indic_mio/).
+Same 112 held-out Malayalam probes, Vegam CUDA int8 ASR, Resemblyzer speaker cosine, `librosa.yin` F0/RMS, and 5,000-resample paired bootstrap (`Δ = Indic-Mio − IndicF5 base`). `Indic-Mio` (`0.6B`, `Apache-2.0`, rev `25feace0`) + `MioCodec-25Hz-24kHz` (`mit`, rev `3a737f0d`, `24 kHz`) ran on Tesla T4 using **`2.09 / 2.50 GiB` peak VRAM**, **`1.28` mean RTF** (raw `transformers.generate`, no vLLM/GGUF), **`112/112` probes ok**, **`23/23` scheduled Indian languages + English ok** (generation check):
+
+| Split | n | ASR CER ↓ | Char-Sim ↑ | Spk Cos gen↔ref ↑ | F0 SD dev (st) ↓ | F0 Mean dev (st) ↓ | Energy SD dev (dB) ↓ | Clipped |
+| --- | ---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| **All** | 112 | `0.0861 → 0.1018` | `0.9419 → 0.9348` | `0.8709 → 0.8497` (**Δ −0.0212**) | `0.6712 → 0.4264` (**Δ −0.2448**) | `1.0474 → 0.2708` (**Δ −0.7766**) | `0.6772 → 0.5529` (**Δ −0.1244**) | 1 |
+| **Clone** | 32 | `0.1119 → 0.0918` | `0.9167 → 0.9374` | `0.8358 → 0.7862` (**Δ −0.0496**) | `0.7666 → 0.6909` | `0.8166 → 0.3403` (**Δ −0.4763**) | `0.8541 → 0.7584` | 1 |
+| **Style** | 80 | `0.0758 → 0.1057` (**Δ +0.0299**) | `0.9520 → 0.9337` | `0.8849 → 0.8751` (**Δ −0.0098**) | `0.6331 → 0.3206` (**Δ −0.3125**) | `1.1397 → 0.2430` (**Δ −0.8967**) | `0.6065 → 0.4706` (**Δ −0.1359**) | 0 |
+
+Clone speaker top-1 accuracy: `14/32 → 14/32` (margin `0.0468 → 0.0312`). **Takeaway:** neither model dominates everything — `IndicF5` base wins **speaker cloning fidelity (`+0.050` cosine)** and **Malayalam style CER**, while `Indic-Mio` wins **language breadth (23/23 vs 11)**, **VRAM (`2.5 GiB` vs `7.6+ GiB`)**, and **ref-matched prosody deviations**. `Indic-Mio` style CER regression concentrated on Ekman-tagged probes (`+0.0371` vs `+0.0192` untagged; e.g., `ANGER +0.098`, `FEAR +0.060` with AR outlier `0.737` at `temp=0.8`). Base `IndicF5` stays serving default pending blind listening & lower-temp / LoRA tests.
+
 ---
 
 ## 11-Indian-Languages Pilot
@@ -289,6 +302,8 @@ VoxForge-TTS-model/
 - [x] Malayalam Stage A+B v1 (150 steps, 1.13 h) + held-out 36-pair evaluation
 - [x] Malayalam Stage A+B v2 training, EMA export & 112-pair held-out eval ([`train/malayalam_stage_ab_expanded_report.md`](train/malayalam_stage_ab_expanded_report.md))
 - [x] Blind 112-item A/B listening kit generated (`ab_listen.html`, `ab_rating_sheet.csv`)
+- [x] Head-to-head `SPRINGLab/Indic-Mio` vs `IndicF5` base shoot-out on 112 Malayalam probes + 23-lang spot-check ([`train/indic_mio_shootout/SHOOTOUT_REPORT.md`](train/indic_mio_shootout/SHOOTOUT_REPORT.md))
+- [ ] Re-test `Indic-Mio` at lower temperature / untagged / vLLM RTF + evaluate intelligibility on the 11 missing languages (`brx`, `doi`, `ks`, `kok`, `mai`, `mni`, `ne`, `sa`, `sat`, `sd`, `ur`)
 - [ ] Collect native-listener blind A/B ratings + emotion/style classifier grading
 - [ ] Tune Stage A/B weighting, LR/EMA schedule & multi-epoch validation selection to beat base on held-out CER/F0/speaker metrics
 - [ ] Scale recipes across remaining 10 IndicF5 languages (`hi`, `ta`, `te`, `bn`, `kn`, `mr`, `gu`, `pa`, `or`, `as`)

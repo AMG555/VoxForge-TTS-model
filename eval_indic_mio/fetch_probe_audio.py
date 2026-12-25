@@ -150,7 +150,7 @@ def main() -> int:
         t0 = time.time()
         path = download("ai4bharat/Rasa", shard, None)
         pf = pq.ParquetFile(path)
-        cols = [c for c in ("filename", "text", "gender", "style", "audio") if c in pf.schema.names]
+        cols = [c for c in ("filename", "text", "gender", "style", "audio") if c in pf.schema_arrow.names]
         hits = 0
         for batch in pf.iter_batches(batch_size=64, columns=cols):
             for row in batch.to_pylist():
@@ -185,7 +185,7 @@ def main() -> int:
         t0 = time.time()
         path = download("ai4bharat/indicvoices_r", shard, None)
         pf = pq.ParquetFile(path)
-        cols = [c for c in ("speaker_id", "speakerID", "text", "audio") if c in pf.schema.names]
+        cols = [c for c in ("speaker_id", "speakerID", "text", "audio") if c in pf.schema_arrow.names]
         hits = 0
         for batch in pf.iter_batches(batch_size=64, columns=cols):
             for row in batch.to_pylist():

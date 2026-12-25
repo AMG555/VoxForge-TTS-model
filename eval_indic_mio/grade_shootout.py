@@ -220,7 +220,7 @@ def main() -> int:
 
         exp_len = max(1, len(exp_n))
         rate_gen = exp_len / max(0.05, feat["duration_s"])
-        rate_ref = max(1, len(norm_text(p["ref_text"]))) / max(0.05, r_feat["duration_s"])
+        rate_ref = exp_len / max(0.05, r_feat["duration_s"])
 
         row = {
             "probe_id": pid,
