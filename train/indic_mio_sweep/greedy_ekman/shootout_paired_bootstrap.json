@@ -1,0 +1,102 @@
+{
+  "all": {
+    "asr_cer": {
+      "mean_delta": 0.0562,
+      "ci95_low": 0.0067,
+      "ci95_high": 0.1312,
+      "n": 48
+    },
+    "asr_char_sim": {
+      "mean_delta": -0.025,
+      "ci95_low": -0.0581,
+      "ci95_high": -0.0034,
+      "n": 48
+    },
+    "speaker_cos_gen_ref": {
+      "mean_delta": -0.0053,
+      "ci95_low": -0.0193,
+      "ci95_high": 0.008,
+      "n": 48
+    },
+    "speaker_cos_gen_target_real": {
+      "mean_delta": -0.0275,
+      "ci95_low": -0.0461,
+      "ci95_high": -0.0119,
+      "n": 48
+    },
+    "style_abs_f0_std_st": {
+      "mean_delta": -0.284,
+      "ci95_low": -0.4258,
+      "ci95_high": -0.1485,
+      "n": 48
+    },
+    "style_abs_f0_mean_st": {
+      "mean_delta": -0.8365,
+      "ci95_low": -1.1087,
+      "ci95_high": -0.5494,
+      "n": 48
+    },
+    "style_abs_energy_std_db": {
+      "mean_delta": -0.0302,
+      "ci95_low": -0.209,
+      "ci95_high": 0.2131,
+      "n": 48
+    },
+    "style_rate_rel_err": {
+      "mean_delta": -0.0753,
+      "ci95_low": -0.1447,
+      "ci95_high": -0.0148,
+      "n": 48
+    }
+  },
+  "style": {
+    "asr_cer": {
+      "mean_delta": 0.0562,
+      "ci95_low": 0.0075,
+      "ci95_high": 0.1295,
+      "n": 48
+    },
+    "asr_char_sim": {
+      "mean_delta": -0.025,
+      "ci95_low": -0.0583,
+      "ci95_high": -0.0032,
+      "n": 48
+    },
+    "speaker_cos_gen_ref": {
+      "mean_delta": -0.0053,
+      "ci95_low": -0.0191,
+      "ci95_high": 0.0077,
+      "n": 48
+    },
+    "speaker_cos_gen_target_real": {
+      "mean_delta": -0.0275,
+      "ci95_low": -0.0458,
+      "ci95_high": -0.0122,
+      "n": 48
+    },
+    "style_abs_f0_std_st": {
+      "mean_delta": -0.284,
+      "ci95_low": -0.42,
+      "ci95_high": -0.1421,
+      "n": 48
+    },
+    "style_abs_f0_mean_st": {
+      "mean_delta": -0.8365,
+      "ci95_low": -1.1106,
+      "ci95_high": -0.5644,
+      "n": 48
+    },
+    "style_abs_energy_std_db": {
+      "mean_delta": -0.0302,
+      "ci95_low": -0.2102,
+      "ci95_high": 0.1985,
+      "n": 48
+    },
+    "style_rate_rel_err": {
+      "mean_delta": -0.0753,
+      "ci95_low": -0.1415,
+      "ci95_high": -0.0175,
+      "n": 48
+    }
+  }
+}

@@ -130,7 +130,14 @@ Same 112 held-out Malayalam probes, Vegam CUDA int8 ASR, Resemblyzer speaker cos
 | **Clone** | 32 | `0.1119 → 0.0918` | `0.9167 → 0.9374` | `0.8358 → 0.7862` (**Δ −0.0496**) | `0.7666 → 0.6909` | `0.8166 → 0.3403` (**Δ −0.4763**) | `0.8541 → 0.7584` | 1 |
 | **Style** | 80 | `0.0758 → 0.1057` (**Δ +0.0299**) | `0.9520 → 0.9337` | `0.8849 → 0.8751` (**Δ −0.0098**) | `0.6331 → 0.3206` (**Δ −0.3125**) | `1.1397 → 0.2430` (**Δ −0.8967**) | `0.6065 → 0.4706` (**Δ −0.1359**) | 0 |
 
-Clone speaker top-1 accuracy: `14/32 → 14/32` (margin `0.0468 → 0.0312`). **Takeaway:** neither model dominates everything — `IndicF5` base wins **speaker cloning fidelity (`+0.050` cosine)** and **Malayalam style CER**, while `Indic-Mio` wins **language breadth (23/23 vs 11)**, **VRAM (`2.5 GiB` vs `7.6+ GiB`)**, and **ref-matched prosody deviations**. `Indic-Mio` style CER regression concentrated on Ekman-tagged probes (`+0.0371` vs `+0.0192` untagged; e.g., `ANGER +0.098`, `FEAR +0.060` with AR outlier `0.737` at `temp=0.8`). Base `IndicF5` stays serving default pending blind listening & lower-temp / LoRA tests.
+Clone speaker top-1 accuracy: `14/32 → 14/32` (margin `0.0468 → 0.0312`).
+
+**Decoding & emotion-tag sweep** ([report](train/indic_mio_sweep/SWEEP_REPORT.md) | [notebook](eval_indic_mio/indic_mio_sweep.ipynb)):
+- **Best arm — `Indic-Mio t0.4 tagged` (All 112):** CER improved `0.1018 → 0.0923` (`Δ +0.0062 [-0.0090, +0.0213]` vs `IndicF5 base`, not significant), Char-Sim `0.9403`, Spk Cos `0.8521`, F0 SD dev `0.4585 st`, F0 Mean dev `0.2493 st`, Energy SD dev `0.5178 dB`.
+- **Clone (`n=32`, `t0.4 tagged`):** CER **improved `0.1119 → 0.0792`** & Char-Sim `0.9167 → 0.9464` (significant!), **but** speaker cos dropped `0.8358 → 0.7885` (`−0.0473` significant) & top-1 `14/32 → 11/32`.
+- **48 Ekman emotion probes (tag isolation):** `IndicF5 base` **`0.0897`** < `Indic-Mio t0.4 tagged` **`0.1115`** < `t0.8 tagged` `0.1267` < `t0.4 untagged` `0.1273` < `greedy tagged` `0.1458`. **Tags did not cause the spike** — lowering temperature to `0.4` with tags ON beat both untagged and greedy.
+- **22-lang + EN directional Whisper `medium` ASR:** `ta` `0.000`, `en` `0.000`, `hi` `0.074`, `ur` `0.100`, `mr` `0.125`, `sa` `0.182`, `ne` `0.308`, `kn` `0.364` (`as`/`bn`/`gu`/`te` transcribed phonetically in Devanagari/Latin; `ml`/`pa`/`sd` noisy on Whisper `medium`; 8 unsupported: `brx, doi, ks, kok, mai, mni, or, sat`).
+- **Takeaway:** dual-track architecture wins — **`IndicF5` base** stays default for 11-lang speaker-faithful cloning & Malayalam style CER, while **`Indic-Mio` (`temp=0.4`, tags ON)** is Track 2 for low VRAM (`2.5 GiB`), clone intelligibility, prosody tracking, and the 11 additional scheduled Indian languages + English (pending blind listening & multi-speaker LoRA / speaker-rerank tests).
 
 ---
 
@@ -303,8 +310,8 @@ VoxForge-TTS-model/
 - [x] Malayalam Stage A+B v2 training, EMA export & 112-pair held-out eval ([`train/malayalam_stage_ab_expanded_report.md`](train/malayalam_stage_ab_expanded_report.md))
 - [x] Blind 112-item A/B listening kit generated (`ab_listen.html`, `ab_rating_sheet.csv`)
 - [x] Head-to-head `SPRINGLab/Indic-Mio` vs `IndicF5` base shoot-out on 112 Malayalam probes + 23-lang spot-check ([`train/indic_mio_shootout/SHOOTOUT_REPORT.md`](train/indic_mio_shootout/SHOOTOUT_REPORT.md))
-- [ ] Re-test `Indic-Mio` at lower temperature / untagged / vLLM RTF + evaluate intelligibility on the 11 missing languages (`brx`, `doi`, `ks`, `kok`, `mai`, `mni`, `ne`, `sa`, `sat`, `sd`, `ur`)
-- [ ] Collect native-listener blind A/B ratings + emotion/style classifier grading
+- [x] `Indic-Mio` decoding/tag sweep (`t0.4` tagged best: `0.0923` CER all, `0.0792` clone) + directional Whisper `medium` 22-lang ASR ([`train/indic_mio_sweep/SWEEP_REPORT.md`](train/indic_mio_sweep/SWEEP_REPORT.md))
+- [ ] Run native-listener blind A/B (`IndicF5` vs `Indic-Mio t0.4 tagged`) + test `Indic-Mio` LoRA / best-of-N speaker reranking + vLLM/GGUF RTF
 - [ ] Tune Stage A/B weighting, LR/EMA schedule & multi-epoch validation selection to beat base on held-out CER/F0/speaker metrics
 - [ ] Scale recipes across remaining 10 IndicF5 languages (`hi`, `ta`, `te`, `bn`, `kn`, `mr`, `gu`, `pa`, `or`, `as`)
 - [ ] Clear upstream weight provenance with AI4Bharat before publishing any fine-tuned weights
