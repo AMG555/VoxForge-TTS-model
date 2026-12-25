@@ -42,4 +42,7 @@ exact same **112 held-out Malayalam probes** (32 speaker/text-disjoint clone +
 | `fetch_probe_audio.py` | Fetches the 2 IV-R + 7 Rasa Malayalam test shards and matches the exact 112 probes from `train/stage_ab_expanded_evidence/current_run/eval/probes.json` |
 | `run_indic_mio.py` | Pinned `Indic-Mio` + `MioCodec-25Hz-24kHz` zero-shot cloning synth + optional 22-language + English spot-check (`--include-22lang`) |
 | `grade_shootout.py` | Exact same grader as `IndicF5` v2 (Vegam CUDA int8, Resemblyzer, librosa YIN F0 + RMS) + 5,000-resample paired bootstrap CI vs committed `IndicF5` base |
-| `indic_mio_shootout.ipynb` | One-click Colab T4 notebook |
+| `indic_mio_shootout.ipynb` | One-click Colab T4 notebook (`temp=0.8` baseline) |
+| `indic_mio_sweep.ipynb` | One-click Colab T4 decoding/tag sweep (`t0.4` tagged, `t0.4` untagged Ekman, `greedy` Ekman + 22-lang Whisper `medium` ASR) |
+| `grade_spot22.py` | Directional `faster-whisper` `medium` ASR check across Whisper-supported spot22 languages |
+| `summarize_sweep.py` | Side-by-side comparison table across `IndicF5 base`, `Indic-Mio t0.8`, and sweep arms |

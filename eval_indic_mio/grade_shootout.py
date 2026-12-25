@@ -164,11 +164,15 @@ def main() -> int:
         help="Committed IndicF5 base grade_results.json",
     )
     ap.add_argument("--vegam-dir", default="smcproject/vegam-whisper-medium-ml-int8")
+    ap.add_argument("--ekman-only", action="store_true", help="Grade only the 6 Ekman-emotion style probes (48 clips)")
     args = ap.parse_args()
 
     eval_dir = pathlib.Path(args.eval_dir)
     mio_dir = eval_dir / "outputs" / "indic_mio"
     probes = json.loads(pathlib.Path(args.probes).read_text(encoding="utf-8"))
+    if args.ekman_only:
+        ekman = {"HAPPY", "SAD", "ANGER", "DISGUST", "FEAR", "SURPRISE"}
+        probes = [p for p in probes if p["kind"] == "style" and p["style"].strip().upper() in ekman]
     base_all = json.loads(pathlib.Path(args.base_results).read_text(encoding="utf-8"))
     base_by_id = {r["probe_id"]: r for r in base_all if r.get("model") == "base"}
 
@@ -371,10 +375,13 @@ def main() -> int:
         )
     cb = summary["by_model"]["indicf5_base"]["clone"]
     cm = summary["by_model"]["indic_mio"]["clone"]
+    if cm["speaker_top1_correct_n"] is not None:
+        lines += [
+            "",
+            f"Clone speaker top-1 accuracy: `{cb['speaker_top1_correct_n']}/32 → {cm['speaker_top1_correct_n']}/32` "
+            f"(margin `{cb['speaker_top1_margin_mean']} → {cm['speaker_top1_margin_mean']}`).",
+        ]
     lines += [
-        "",
-        f"Clone speaker top-1 accuracy: `{cb['speaker_top1_correct_n']}/32 → {cm['speaker_top1_correct_n']}/32` "
-        f"(margin `{cb['speaker_top1_margin_mean']} → {cm['speaker_top1_margin_mean']}`).",
         "",
         "## Paired Deltas (Indic-Mio − IndicF5 Base, 95% Bootstrap CI, 5,000 resamples)",
         "",

@@ -84,8 +84,11 @@ def main() -> int:
     ap.add_argument("--max-new-tokens", type=int, default=1024)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top-p", type=float, default=0.9)
+    ap.add_argument("--repetition-penalty", type=float, default=1.0)
+    ap.add_argument("--greedy", action="store_true", help="Deterministic greedy decoding (do_sample=False)")
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--limit", type=int, default=0, help="Optional cap for quick smoke")
+    ap.add_argument("--ekman-only", action="store_true", help="Run only the 6 Ekman-emotion style probes (48 clips)")
     ap.add_argument("--disable-emotion-tags", action="store_true")
     ap.add_argument("--include-22lang", action="store_true")
     ap.add_argument("--skip-existing", action="store_true")
@@ -146,14 +149,18 @@ def main() -> int:
         torch.cuda.synchronize()
         t0 = time.time()
         with torch.inference_mode():
-            out_ids = lm.generate(
-                **inputs,
-                max_new_tokens=args.max_new_tokens,
-                do_sample=True,
-                temperature=args.temperature,
-                top_p=args.top_p,
-                pad_token_id=tokenizer.eos_token_id,
-            )
+            gen_kwargs = {
+                "max_new_tokens": args.max_new_tokens,
+                "pad_token_id": tokenizer.eos_token_id,
+                "repetition_penalty": args.repetition_penalty,
+            }
+            if args.greedy:
+                gen_kwargs["do_sample"] = False
+            else:
+                gen_kwargs["do_sample"] = True
+                gen_kwargs["temperature"] = args.temperature
+                gen_kwargs["top_p"] = args.top_p
+            out_ids = lm.generate(**inputs, **gen_kwargs)
             gen_ids = out_ids[0][inputs["input_ids"].shape[1]:].tolist()
             audio_codes = [
                 tid - SPEECH_OFFSET
@@ -192,6 +199,8 @@ def main() -> int:
         }
 
     probes = json.loads(pathlib.Path(args.probes).read_text(encoding="utf-8"))
+    if args.ekman_only:
+        probes = [p for p in probes if p["kind"] == "style" and p["style"].strip().upper() in EMOTION_TAG_MAP]
     if args.limit > 0:
         probes = probes[: args.limit]
 
@@ -286,8 +295,11 @@ def main() -> int:
         "torch_version": torch.__version__,
         "load_elapsed_s": load_s,
         "emotion_tags_enabled": not args.disable_emotion_tags,
-        "temperature": args.temperature,
-        "top_p": args.top_p,
+        "ekman_only": args.ekman_only,
+        "greedy": args.greedy,
+        "temperature": 0.0 if args.greedy else args.temperature,
+        "top_p": None if args.greedy else args.top_p,
+        "repetition_penalty": args.repetition_penalty,
         "seed": args.seed,
         "probes_total": len(probes),
         "probes_ok": ok_n,
