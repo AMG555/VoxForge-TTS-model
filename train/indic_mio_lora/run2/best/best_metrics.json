@@ -1,0 +1,11 @@
+{
+  "epoch": 2,
+  "opt_step": 678,
+  "dev_loss": 5.445525,
+  "dev_ppl": 231.719,
+  "dev_tokens": 11537,
+  "best": true,
+  "elapsed_s": 1752.1,
+  "peak_vram_alloc_gb": 9.558,
+  "peak_vram_reserved_gb": 10.799
+}

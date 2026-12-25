@@ -1,0 +1,4354 @@
+[
+  {
+    "probe_id": "style_happy_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 10.621,
+    "rtf": 1.8311,
+    "output_duration_s": 5.8,
+    "asr_transcript": "എന്നെ ഒരു ബോഡിംഗ് സ്കൂളിൽ ചേർക്കുന്നതിനെക്കുറിച്ച് നിങ്ങൾ ചിന്തിക്കുന്നില്ലെങ്കിൽ എനിക്കത് വലിയ ആശ്വ�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.09,
+    "asr_char_sim": 0.9479,
+    "speaker_cos_gen_ref": 0.9078,
+    "speaker_cos_gen_target_real": 0.902,
+    "feat": {
+      "duration_s": 5.8,
+      "peak": 0.369,
+      "rms_dbfs": -26.11,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.814,
+      "energy_std_db": 6.49,
+      "f0_mean_hz": 255.67,
+      "f0_mean_st": 15.55,
+      "f0_std_st": 5.28
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.93,
+      "abs_f0_mean_st": 0.52,
+      "abs_energy_std_db": 0.01,
+      "rate_rel_err": 0.1638
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.79,
+      "duration_ratio_gen_target": 0.8823
+    }
+  },
+  {
+    "probe_id": "style_happy_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 9.441,
+    "rtf": 1.4569,
+    "output_duration_s": 6.48,
+    "asr_transcript": "അങ്ങനെ ഒടുവിൽ ഈ സിനിമ കാണാൻ ഞാൻ വളരെ തൃല്ലിലാ ആഴ്ചകളായി ഞാൻ അതിനു വേണ്ടി കാത്തിരിക്കുകയ്ക്കായിരുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0568,
+    "asr_char_sim": 0.9659,
+    "speaker_cos_gen_ref": 0.8414,
+    "speaker_cos_gen_target_real": 0.8764,
+    "feat": {
+      "duration_s": 6.48,
+      "peak": 0.34231,
+      "rms_dbfs": -26.33,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.772,
+      "energy_std_db": 5.53,
+      "f0_mean_hz": 253.5,
+      "f0_mean_st": 15.55,
+      "f0_std_st": 4.58
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.85,
+      "abs_f0_mean_st": 0.55,
+      "abs_energy_std_db": 0.39,
+      "rate_rel_err": 0.6711
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.27,
+      "duration_ratio_gen_target": 0.8871
+    }
+  },
+  {
+    "probe_id": "style_happy_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 9.882,
+    "rtf": 1.5538,
+    "output_duration_s": 6.36,
+    "asr_transcript": "ഹലോ സഹോദരാ ഇന്ന് ഞാൻ വളരെ നല്ല മൂടില ദയവായി എന്റെ താടിയും കൂടി വൃത്തിയാക്കും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0462,
+    "asr_char_sim": 0.9692,
+    "speaker_cos_gen_ref": 0.8949,
+    "speaker_cos_gen_target_real": 0.8796,
+    "feat": {
+      "duration_s": 6.36,
+      "peak": 0.32057,
+      "rms_dbfs": -26.67,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.755,
+      "energy_std_db": 5.72,
+      "f0_mean_hz": 255.42,
+      "f0_mean_st": 15.82,
+      "f0_std_st": 4.02
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.43,
+      "abs_f0_mean_st": 0.36,
+      "abs_energy_std_db": 0.71,
+      "rate_rel_err": 0.1325
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.28,
+      "duration_ratio_gen_target": 1.0885
+    }
+  },
+  {
+    "probe_id": "style_happy_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 11.326,
+    "rtf": 1.573,
+    "output_duration_s": 7.2,
+    "asr_transcript": "അവരുടെ വിവാഹ വാർഷികം ആഘോഷിക്കാൻ ഞങ്ങൾ അവരെ ഡിന്നറിനു കൊണ്ടു പോയപ്പോൾ എന്റെ അച്ഛനും അമ്മക്കും വളരെ സന്തോഷ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0619,
+    "asr_char_sim": 0.9681,
+    "speaker_cos_gen_ref": 0.8619,
+    "speaker_cos_gen_target_real": 0.8531,
+    "feat": {
+      "duration_s": 7.2,
+      "peak": 0.35475,
+      "rms_dbfs": -26.52,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.806,
+      "energy_std_db": 6.09,
+      "f0_mean_hz": 267.47,
+      "f0_mean_st": 16.64,
+      "f0_std_st": 3.94
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.07,
+      "abs_f0_mean_st": 0.26,
+      "abs_energy_std_db": 0.22,
+      "rate_rel_err": 0.0988
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.17,
+      "duration_ratio_gen_target": 0.9275
+    }
+  },
+  {
+    "probe_id": "style_happy_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.03,
+    "rtf": 1.5757,
+    "output_duration_s": 7.0,
+    "asr_transcript": "യുവരാജ് സിംഗ് സ്റ്റുവെട്ട് ബോർഡിനെ ഒരു ഓവറിൽ ആറു സിക്സറുകൾ അടിച്ചപ്പോൾ ക്രിക്കറ്റ് ലോകം മുഴുവൻ ആവേശത്�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0968,
+    "asr_char_sim": 0.9399,
+    "speaker_cos_gen_ref": 0.8447,
+    "speaker_cos_gen_target_real": 0.8786,
+    "feat": {
+      "duration_s": 7.0,
+      "peak": 0.23914,
+      "rms_dbfs": -30.13,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.806,
+      "energy_std_db": 6.52,
+      "f0_mean_hz": 161.71,
+      "f0_mean_st": 7.24,
+      "f0_std_st": 6.06
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.09,
+      "abs_f0_mean_st": 0.0,
+      "abs_energy_std_db": 0.54,
+      "rate_rel_err": 0.3916
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.33,
+      "duration_ratio_gen_target": 1.0643
+    }
+  },
+  {
+    "probe_id": "style_happy_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.605,
+    "rtf": 1.5902,
+    "output_duration_s": 6.04,
+    "asr_transcript": "എന്റെ ആരോഗ്യ റിപ്പോർട്ടിൽ ഡോക്ടർ ഡോക്ടർ വലരെ ഹാപ്പിയായിരുന്നു എന്ന് ഒരു വ്യായാമം എന്തായാലും തുടരണം എന്ന�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2614,
+    "asr_char_sim": 0.8444,
+    "speaker_cos_gen_ref": 0.8716,
+    "speaker_cos_gen_target_real": 0.8391,
+    "feat": {
+      "duration_s": 6.04,
+      "peak": 0.36464,
+      "rms_dbfs": -24.74,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.828,
+      "energy_std_db": 5.64,
+      "f0_mean_hz": 141.26,
+      "f0_mean_st": 5.28,
+      "f0_std_st": 4.77
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.02,
+      "abs_f0_mean_st": 0.2,
+      "abs_energy_std_db": 0.28,
+      "rate_rel_err": 0.1801
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 2.14,
+      "duration_ratio_gen_target": 0.9937
+    }
+  },
+  {
+    "probe_id": "style_happy_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 12.367,
+    "rtf": 1.5155,
+    "output_duration_s": 8.16,
+    "asr_transcript": "ഐ. ടി. സി ഹോട്ടൽ മാനേജർ അവരുടെ മികച്ച കോട്ടോ റിസൾട്ടുകൾ പ്രഖ്യാപിച്ചതിന് ശേഷം സന്തോഷത്തോട് ഡാൻസ് ചെയ്യുന",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1765,
+    "asr_char_sim": 0.8901,
+    "speaker_cos_gen_ref": 0.9129,
+    "speaker_cos_gen_target_real": 0.8861,
+    "feat": {
+      "duration_s": 8.16,
+      "peak": 0.31848,
+      "rms_dbfs": -26.79,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.811,
+      "energy_std_db": 6.08,
+      "f0_mean_hz": 153.62,
+      "f0_mean_st": 6.46,
+      "f0_std_st": 5.69
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.07,
+      "abs_f0_mean_st": 0.42,
+      "abs_energy_std_db": 0.2,
+      "rate_rel_err": 0.3602
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.29,
+      "duration_ratio_gen_target": 1.0838
+    }
+  },
+  {
+    "probe_id": "style_happy_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "HAPPY",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.081,
+    "rtf": 1.6034,
+    "output_duration_s": 5.04,
+    "asr_transcript": "അവസാനം ഞങ്ങൾക്ക് വേണ്ടി സംസാരിക്കാൻ നിങ്ങൾ തയ്യാറായതിൽ എനിക്ക് സന്തോഷമുണ്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8753,
+    "speaker_cos_gen_target_real": 0.8781,
+    "feat": {
+      "duration_s": 5.04,
+      "peak": 0.35225,
+      "rms_dbfs": -26.47,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.802,
+      "energy_std_db": 6.38,
+      "f0_mean_hz": 139.63,
+      "f0_mean_st": 5.09,
+      "f0_std_st": 4.89
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.07,
+      "abs_f0_mean_st": 0.16,
+      "abs_energy_std_db": 0.1,
+      "rate_rel_err": 0.1911
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.18,
+      "duration_ratio_gen_target": 1.2014
+    }
+  },
+  {
+    "probe_id": "style_anger_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 6.517,
+    "rtf": 1.4678,
+    "output_duration_s": 4.44,
+    "asr_transcript": "എന്റെ ഭാര്യയെ കലിയാക്കരുത് സൂക്ഷിച്ച് സംസാരിക്കുന്നതാ തനിക്ക് നല്ലത്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0484,
+    "asr_char_sim": 0.9516,
+    "speaker_cos_gen_ref": 0.8602,
+    "speaker_cos_gen_target_real": 0.7965,
+    "feat": {
+      "duration_s": 4.44,
+      "peak": 0.3026,
+      "rms_dbfs": -26.61,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.766,
+      "energy_std_db": 6.07,
+      "f0_mean_hz": 300.97,
+      "f0_mean_st": 18.66,
+      "f0_std_st": 4.03
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.98,
+      "abs_f0_mean_st": 1.36,
+      "abs_energy_std_db": 0.19,
+      "rate_rel_err": 0.4818
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.89,
+      "duration_ratio_gen_target": 1.0874
+    }
+  },
+  {
+    "probe_id": "style_anger_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.389,
+    "rtf": 1.7104,
+    "output_duration_s": 4.32,
+    "asr_transcript": "എന്ത് കഴിഞ്ഞു രണ്ട് മാസായിട്ട് നിങ്ങൾ വാടുകാടിക്കാത്തത് കാര്യം പറഫ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1404,
+    "asr_char_sim": 0.906,
+    "speaker_cos_gen_ref": 0.8527,
+    "speaker_cos_gen_target_real": 0.7982,
+    "feat": {
+      "duration_s": 4.32,
+      "peak": 0.44605,
+      "rms_dbfs": -24.93,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.755,
+      "energy_std_db": 5.55,
+      "f0_mean_hz": 283.7,
+      "f0_mean_st": 17.57,
+      "f0_std_st": 4.27
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.38,
+      "abs_f0_mean_st": 0.15,
+      "abs_energy_std_db": 0.43,
+      "rate_rel_err": 0.1465
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.12,
+      "duration_ratio_gen_target": 1.0129
+    }
+  },
+  {
+    "probe_id": "style_anger_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 8.453,
+    "rtf": 1.6509,
+    "output_duration_s": 5.12,
+    "asr_transcript": "നമ്മൾ ഇതൊക്കെ ചർച്ച ചെയ്തതാണ് മീരെ ഒരേ ചോദ്യങ്ങൾ വീണ്ടും വീണ്ടും ചോദിക്കുന്നത് ഒന്ന് നിർത്തോ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0125,
+    "asr_char_sim": 0.9938,
+    "speaker_cos_gen_ref": 0.8381,
+    "speaker_cos_gen_target_real": 0.8726,
+    "feat": {
+      "duration_s": 5.12,
+      "peak": 0.37465,
+      "rms_dbfs": -26.16,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.777,
+      "energy_std_db": 5.48,
+      "f0_mean_hz": 295.05,
+      "f0_mean_st": 18.43,
+      "f0_std_st": 3.44
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.0,
+      "abs_f0_mean_st": 0.01,
+      "abs_energy_std_db": 0.55,
+      "rate_rel_err": 0.0965
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.88,
+      "duration_ratio_gen_target": 0.936
+    }
+  },
+  {
+    "probe_id": "style_anger_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 9.631,
+    "rtf": 1.5049,
+    "output_duration_s": 6.4,
+    "asr_transcript": "ജോലി സ്ഥലത്തെ എന്റെ സ്ട്രെസ്സും ഉൽക്കണ്ഠയും നിയന്ത്രിക്കാൻ ശ്രമിക്കുമ്പോഴെല്ലാം എനിക്ക് കലിപ്പും നിരാ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1635,
+    "asr_char_sim": 0.9082,
+    "speaker_cos_gen_ref": 0.8616,
+    "speaker_cos_gen_target_real": 0.881,
+    "feat": {
+      "duration_s": 6.4,
+      "peak": 0.39075,
+      "rms_dbfs": -26.68,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.753,
+      "energy_std_db": 6.31,
+      "f0_mean_hz": 277.57,
+      "f0_mean_st": 17.42,
+      "f0_std_st": 3.01
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.27,
+      "abs_f0_mean_st": 0.22,
+      "abs_energy_std_db": 0.44,
+      "rate_rel_err": 0.0386
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.06,
+      "duration_ratio_gen_target": 1.0011
+    }
+  },
+  {
+    "probe_id": "style_anger_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 10.047,
+    "rtf": 1.5998,
+    "output_duration_s": 6.28,
+    "asr_transcript": "ഇപ്പാ് ദേ റീഫണ്ട് നൽകുന്നതിന് പകരം അധികി നികുതിയടക്കാൻ ഇൻകംപ് ടാക്സ് അധികാരികൾ എന്നോട് ആവശ്യപ്പെടുക",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1163,
+    "asr_char_sim": 0.931,
+    "speaker_cos_gen_ref": 0.902,
+    "speaker_cos_gen_target_real": 0.8628,
+    "feat": {
+      "duration_s": 6.28,
+      "peak": 0.34597,
+      "rms_dbfs": -27.57,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.809,
+      "energy_std_db": 5.64,
+      "f0_mean_hz": 164.96,
+      "f0_mean_st": 7.91,
+      "f0_std_st": 5.04
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.34,
+      "abs_f0_mean_st": 0.37,
+      "abs_energy_std_db": 0.3,
+      "rate_rel_err": 0.361
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.06,
+      "duration_ratio_gen_target": 1.02
+    }
+  },
+  {
+    "probe_id": "style_anger_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 7.784,
+    "rtf": 1.5445,
+    "output_duration_s": 5.04,
+    "asr_transcript": "എന്റെ ജോലി സ്ഥലത്ത് പ്രൊഫഷണലുകളുടെ കഴിവില്ലായ്മയുമായി ഞാൻ എന്റെ ക്ഷമയുടെ നെല്ലപടി കണ്ടും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0494,
+    "asr_char_sim": 0.975,
+    "speaker_cos_gen_ref": 0.8907,
+    "speaker_cos_gen_target_real": 0.9051,
+    "feat": {
+      "duration_s": 5.04,
+      "peak": 0.28603,
+      "rms_dbfs": -28.09,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.841,
+      "energy_std_db": 5.64,
+      "f0_mean_hz": 123.28,
+      "f0_mean_st": 3.38,
+      "f0_std_st": 2.85
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.03,
+      "abs_f0_mean_st": 0.11,
+      "abs_energy_std_db": 0.37,
+      "rate_rel_err": 0.1232
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.48,
+      "duration_ratio_gen_target": 1.0135
+    }
+  },
+  {
+    "probe_id": "style_anger_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.427,
+    "rtf": 1.5526,
+    "output_duration_s": 7.36,
+    "asr_transcript": "വാട്ടർ ഫിൽത്തറിനു വേണ്ടി ഞാൻ എൻറെ എ എം സി പുതുക്കിയതാ, പക്ഷേ ഒരു മാസം കഴിഞ്ഞിട്ടും ഫിൽത്തറുകൾ മാറ്റിവെക്കാ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2202,
+    "asr_char_sim": 0.85,
+    "speaker_cos_gen_ref": 0.896,
+    "speaker_cos_gen_target_real": 0.8771,
+    "feat": {
+      "duration_s": 7.36,
+      "peak": 0.45369,
+      "rms_dbfs": -24.56,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.788,
+      "energy_std_db": 6.29,
+      "f0_mean_hz": 142.06,
+      "f0_mean_st": 5.25,
+      "f0_std_st": 5.09
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.36,
+      "abs_f0_mean_st": 0.59,
+      "abs_energy_std_db": 0.05,
+      "rate_rel_err": 0.3822
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.33,
+      "duration_ratio_gen_target": 0.9647
+    }
+  },
+  {
+    "probe_id": "style_anger_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "ANGER",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.299,
+    "rtf": 1.7497,
+    "output_duration_s": 3.6,
+    "asr_transcript": "നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്ത മോഡുലാർ കിച്ചൺ എനിക്ക് തീരെ ഇഷ്ടമായില്ല",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8862,
+    "speaker_cos_gen_target_real": 0.8296,
+    "feat": {
+      "duration_s": 3.6,
+      "peak": 0.37158,
+      "rms_dbfs": -24.31,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.794,
+      "energy_std_db": 5.75,
+      "f0_mean_hz": 138.99,
+      "f0_mean_st": 4.96,
+      "f0_std_st": 4.79
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.03,
+      "abs_f0_mean_st": 0.47,
+      "abs_energy_std_db": 0.4,
+      "rate_rel_err": 0.9947
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.21,
+      "duration_ratio_gen_target": 1.0474
+    }
+  },
+  {
+    "probe_id": "style_sad_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 8.56,
+    "rtf": 1.446,
+    "output_duration_s": 5.92,
+    "asr_transcript": "വാതിൽ തുറക്കാനാവാതെ ഞാൻ ഹോട്ടൽ മുറിക്ക് പുറത്തു കുടുങ്ങി എനിക്കാകെ നിരാശയായി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0147,
+    "asr_char_sim": 0.9853,
+    "speaker_cos_gen_ref": 0.8731,
+    "speaker_cos_gen_target_real": 0.8283,
+    "feat": {
+      "duration_s": 5.92,
+      "peak": 0.16266,
+      "rms_dbfs": -31.87,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.709,
+      "energy_std_db": 6.12,
+      "f0_mean_hz": 225.68,
+      "f0_mean_st": 13.96,
+      "f0_std_st": 2.19
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.29,
+      "abs_f0_mean_st": 0.08,
+      "abs_energy_std_db": 0.51,
+      "rate_rel_err": 0.3265
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.32,
+      "duration_ratio_gen_target": 1.0205
+    }
+  },
+  {
+    "probe_id": "style_sad_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 6.231,
+    "rtf": 1.7308,
+    "output_duration_s": 3.6,
+    "asr_transcript": "ഞങ്ങളുടെ കടയിലെ ഉൽപ്പന്നങ്ങൾക്കൊന്നും ഒരു പുതുമയുമില്ല",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0816,
+    "asr_char_sim": 0.9293,
+    "speaker_cos_gen_ref": 0.8524,
+    "speaker_cos_gen_target_real": 0.8414,
+    "feat": {
+      "duration_s": 3.6,
+      "peak": 0.22061,
+      "rms_dbfs": -30.48,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.728,
+      "energy_std_db": 5.81,
+      "f0_mean_hz": 219.3,
+      "f0_mean_st": 13.48,
+      "f0_std_st": 1.99
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.12,
+      "abs_f0_mean_st": 0.1,
+      "abs_energy_std_db": 0.04,
+      "rate_rel_err": 0.7342
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.26,
+      "duration_ratio_gen_target": 1.0141
+    }
+  },
+  {
+    "probe_id": "style_sad_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 5.983,
+    "rtf": 1.4382,
+    "output_duration_s": 4.16,
+    "asr_transcript": "ഞങ്ങൾ വളർത്തിയിരുന്ന അന്നാനെ കഴിഞ്ഞയാഴ്ച കാട്ടിലേക്ക് വിടേണ്ടിവന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0323,
+    "asr_char_sim": 0.9677,
+    "speaker_cos_gen_ref": 0.9045,
+    "speaker_cos_gen_target_real": 0.8725,
+    "feat": {
+      "duration_s": 4.16,
+      "peak": 0.1412,
+      "rms_dbfs": -32.63,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.721,
+      "energy_std_db": 5.6,
+      "f0_mean_hz": 208.45,
+      "f0_mean_st": 12.55,
+      "f0_std_st": 2.45
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.16,
+      "abs_f0_mean_st": 0.08,
+      "abs_energy_std_db": 0.3,
+      "rate_rel_err": 0.6096
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.18,
+      "duration_ratio_gen_target": 0.9828
+    }
+  },
+  {
+    "probe_id": "style_sad_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 11.684,
+    "rtf": 1.5875,
+    "output_duration_s": 7.36,
+    "asr_transcript": "അത് നിരാശാജനകമാണ് എന്റെ ആവശ്യങ്ങൾക്ക് അനുസരിച്ച് ക്വാളിറ്റി ഉള്ള ഫർണിച്ചറുകൾ കിട്ടുമെന്ന് ഞാൻ പ്രതീക്ഷ�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1068,
+    "asr_char_sim": 0.9388,
+    "speaker_cos_gen_ref": 0.8848,
+    "speaker_cos_gen_target_real": 0.8655,
+    "feat": {
+      "duration_s": 7.36,
+      "peak": 0.1685,
+      "rms_dbfs": -33.2,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.739,
+      "energy_std_db": 6.46,
+      "f0_mean_hz": 207.35,
+      "f0_mean_st": 12.51,
+      "f0_std_st": 2.01
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.16,
+      "abs_f0_mean_st": 0.13,
+      "abs_energy_std_db": 1.0,
+      "rate_rel_err": 0.3865
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.54,
+      "duration_ratio_gen_target": 0.9409
+    }
+  },
+  {
+    "probe_id": "style_sad_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.369,
+    "rtf": 1.6346,
+    "output_duration_s": 5.12,
+    "asr_transcript": "അത് ടാക്സ് ഓഫീസറുമാരോടെ തെറ്റാണ് നിങ്ങളോട് കൂടുതൽ ടാക്സ് അടക്കേണ്ടി വരുമെന്ന് പറയുന്നതിൽ വിഷമണ്ഠത്തിൽ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.093,
+    "asr_char_sim": 0.9379,
+    "speaker_cos_gen_ref": 0.8672,
+    "speaker_cos_gen_target_real": 0.8584,
+    "feat": {
+      "duration_s": 5.12,
+      "peak": 0.29412,
+      "rms_dbfs": -27.08,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.828,
+      "energy_std_db": 5.44,
+      "f0_mean_hz": 129.64,
+      "f0_mean_st": 4.29,
+      "f0_std_st": 2.65
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.03,
+      "abs_f0_mean_st": 0.32,
+      "abs_energy_std_db": 0.29,
+      "rate_rel_err": 0.2797
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.25,
+      "duration_ratio_gen_target": 0.7944
+    }
+  },
+  {
+    "probe_id": "style_sad_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 5.779,
+    "rtf": 1.4448,
+    "output_duration_s": 4.0,
+    "asr_transcript": "അത്താരത്തിന് പച്ചക്കറികൾ വാങ്ങാൻ മറന്നുപോയി ഇന്നിനെന്ത് ഉണ്ടാക്കും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0484,
+    "asr_char_sim": 0.9593,
+    "speaker_cos_gen_ref": 0.898,
+    "speaker_cos_gen_target_real": 0.8284,
+    "feat": {
+      "duration_s": 4.0,
+      "peak": 0.32281,
+      "rms_dbfs": -28.26,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.745,
+      "energy_std_db": 5.43,
+      "f0_mean_hz": 136.07,
+      "f0_mean_st": 4.77,
+      "f0_std_st": 4.11
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.02,
+      "abs_f0_mean_st": 0.36,
+      "abs_energy_std_db": 0.26,
+      "rate_rel_err": 0.5635
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.23,
+      "duration_ratio_gen_target": 0.8052
+    }
+  },
+  {
+    "probe_id": "style_sad_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.841,
+    "rtf": 1.583,
+    "output_duration_s": 7.48,
+    "asr_transcript": "തലമുറകളോളമുള്ള ഒരു കുടുംബപാരമ്പര്യമാണ് ഞാൻ പ്രതീക്ഷിച്ചിരുന്നത് ഒരു പകർപ്പിനെക്കുറിച്ചുള്ള ചിന്ത യോജി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1058,
+    "asr_char_sim": 0.9442,
+    "speaker_cos_gen_ref": 0.8207,
+    "speaker_cos_gen_target_real": 0.8178,
+    "feat": {
+      "duration_s": 7.48,
+      "peak": 0.33395,
+      "rms_dbfs": -27.63,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.767,
+      "energy_std_db": 5.71,
+      "f0_mean_hz": 137.56,
+      "f0_mean_st": 5.1,
+      "f0_std_st": 3.79
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.55,
+      "abs_f0_mean_st": 0.82,
+      "abs_energy_std_db": 0.45,
+      "rate_rel_err": 0.3807
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.63,
+      "duration_ratio_gen_target": 1.0196
+    }
+  },
+  {
+    "probe_id": "style_sad_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SAD",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.449,
+    "rtf": 1.5068,
+    "output_duration_s": 4.28,
+    "asr_transcript": "ഞാൻ ഒരു ട്രാൻസ്ഫർ ചെയ്യുമ്പോ എന്റെ കമ്പ്യൂട്ടർ ഷഡ്ഡൗണായി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0962,
+    "asr_char_sim": 0.9216,
+    "speaker_cos_gen_ref": 0.8865,
+    "speaker_cos_gen_target_real": 0.8262,
+    "feat": {
+      "duration_s": 4.28,
+      "peak": 0.31758,
+      "rms_dbfs": -26.19,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.71,
+      "energy_std_db": 6.24,
+      "f0_mean_hz": 123.51,
+      "f0_mean_st": 3.47,
+      "f0_std_st": 2.53
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.28,
+      "abs_f0_mean_st": 0.08,
+      "abs_energy_std_db": 0.28,
+      "rate_rel_err": 0.4089
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.46,
+      "duration_ratio_gen_target": 1.0852
+    }
+  },
+  {
+    "probe_id": "style_fear_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 8.164,
+    "rtf": 1.5821,
+    "output_duration_s": 5.16,
+    "asr_transcript": "ശ്മശാനത്തിൽ നിന്നു ഭയാനകമായ ഒരു നിലവിളി കേട്ടപ്പോൾ ഞാൻ ആകെ മരവിച്ചുപോയി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0476,
+    "asr_char_sim": 0.9524,
+    "speaker_cos_gen_ref": 0.8667,
+    "speaker_cos_gen_target_real": 0.9087,
+    "feat": {
+      "duration_s": 5.16,
+      "peak": 0.20441,
+      "rms_dbfs": -28.62,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.779,
+      "energy_std_db": 6.0,
+      "f0_mean_hz": 244.0,
+      "f0_mean_st": 15.22,
+      "f0_std_st": 2.85
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.74,
+      "abs_f0_mean_st": 0.23,
+      "abs_energy_std_db": 0.19,
+      "rate_rel_err": 0.332
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.5,
+      "duration_ratio_gen_target": 0.9004
+    }
+  },
+  {
+    "probe_id": "style_fear_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.165,
+    "rtf": 1.5576,
+    "output_duration_s": 4.6,
+    "asr_transcript": "നിങ്ങളെ മോശമാക്കാൻ ഞാൻ ആഗ്രഹിക്കുന്നില്ല ഞാൻ ക്ലൈന്റിനോട് സംസാരിക്കട്ടെ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0154,
+    "asr_char_sim": 0.9846,
+    "speaker_cos_gen_ref": 0.9209,
+    "speaker_cos_gen_target_real": 0.8231,
+    "feat": {
+      "duration_s": 4.6,
+      "peak": 0.22094,
+      "rms_dbfs": -26.92,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.796,
+      "energy_std_db": 5.69,
+      "f0_mean_hz": 259.21,
+      "f0_mean_st": 16.34,
+      "f0_std_st": 2.31
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.69,
+      "abs_f0_mean_st": 0.31,
+      "abs_energy_std_db": 0.02,
+      "rate_rel_err": 0.0489
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.49,
+      "duration_ratio_gen_target": 0.8288
+    }
+  },
+  {
+    "probe_id": "style_fear_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.383,
+    "rtf": 1.5511,
+    "output_duration_s": 4.76,
+    "asr_transcript": "ഇന്നത്തെ മത്സരത്തിൽ ഞാൻ നന്നായി ഓടിയില്ലെങ്കിൽ കോച്ച് എന്നെ അടിക്കും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.895,
+    "speaker_cos_gen_target_real": 0.8918,
+    "feat": {
+      "duration_s": 4.76,
+      "peak": 0.18507,
+      "rms_dbfs": -29.14,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.672,
+      "energy_std_db": 5.82,
+      "f0_mean_hz": 230.34,
+      "f0_mean_st": 14.26,
+      "f0_std_st": 2.55
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.71,
+      "abs_f0_mean_st": 0.75,
+      "abs_energy_std_db": 0.36,
+      "rate_rel_err": 0.4571
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.08,
+      "duration_ratio_gen_target": 1.037
+    }
+  },
+  {
+    "probe_id": "style_fear_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.921,
+    "rtf": 1.5842,
+    "output_duration_s": 5.0,
+    "asr_transcript": "എന്റെ സെക്കൻഡ് ഹാൻഡ് പുസ്തകത്തിന് പുസ്തക വില്പനക്കാരൻ ന്യായമായ വില നൽകുമോ എന്തോ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0282,
+    "asr_char_sim": 0.9787,
+    "speaker_cos_gen_ref": 0.9228,
+    "speaker_cos_gen_target_real": 0.917,
+    "feat": {
+      "duration_s": 5.0,
+      "peak": 0.20652,
+      "rms_dbfs": -27.83,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.804,
+      "energy_std_db": 6.15,
+      "f0_mean_hz": 229.63,
+      "f0_mean_st": 14.1,
+      "f0_std_st": 3.25
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.17,
+      "abs_f0_mean_st": 0.08,
+      "abs_energy_std_db": 0.18,
+      "rate_rel_err": 0.2836
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.2,
+      "duration_ratio_gen_target": 0.9569
+    }
+  },
+  {
+    "probe_id": "style_fear_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.369,
+    "rtf": 1.437,
+    "output_duration_s": 6.52,
+    "asr_transcript": "ജി ഡി പി ഗ്രോത്ത് കുറയുന്നത് എനിക്ക് ചില അസ്വസ്ഥതകൾ ഉണ്ടാക്കുന്നു കാരണം അതെന്റെ ചെലവിനെ ബാധിക്കും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0233,
+    "asr_char_sim": 0.9825,
+    "speaker_cos_gen_ref": 0.8999,
+    "speaker_cos_gen_target_real": 0.8832,
+    "feat": {
+      "duration_s": 6.52,
+      "peak": 0.43556,
+      "rms_dbfs": -23.89,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.721,
+      "energy_std_db": 5.68,
+      "f0_mean_hz": 132.62,
+      "f0_mean_st": 4.65,
+      "f0_std_st": 2.84
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.47,
+      "abs_f0_mean_st": 0.16,
+      "abs_energy_std_db": 1.0,
+      "rate_rel_err": 0.2822
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.2,
+      "duration_ratio_gen_target": 0.8458
+    }
+  },
+  {
+    "probe_id": "style_fear_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.838,
+    "rtf": 1.6247,
+    "output_duration_s": 5.44,
+    "asr_transcript": "എനിക്ക് ഒരു പത്രം കൂടി കൊണ്ടു വരാമോ അല്ലെങ്കിൽ എന്റെ കുടുംബാംഗങ്ങൾ വഴക്കടിക്കുമോ എനിക്ക് ഒരു പത്രം കൂടി �",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.3,
+    "asr_char_sim": 0.8696,
+    "speaker_cos_gen_ref": 0.7975,
+    "speaker_cos_gen_target_real": 0.8343,
+    "feat": {
+      "duration_s": 5.44,
+      "peak": 0.4139,
+      "rms_dbfs": -24.58,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.658,
+      "energy_std_db": 6.22,
+      "f0_mean_hz": 135.37,
+      "f0_mean_st": 4.98,
+      "f0_std_st": 2.98
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.08,
+      "abs_f0_mean_st": 0.15,
+      "abs_energy_std_db": 0.55,
+      "rate_rel_err": 0.4631
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.25,
+      "duration_ratio_gen_target": 0.9878
+    }
+  },
+  {
+    "probe_id": "style_fear_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.528,
+    "rtf": 1.5468,
+    "output_duration_s": 6.16,
+    "asr_transcript": "നെറ്റ്ഫ്ലിക്സിൽ സിനിമകൾ കാണുമ്പോൾ വി പി എൻ ഉപയോഗിക്കരുത് അങ്ങനെ ചെയ്താൽ ചിലപ്പോൾ നിങ്ങൾക്ക് പിഴ കിട്ടു�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0222,
+    "asr_char_sim": 0.9834,
+    "speaker_cos_gen_ref": 0.9117,
+    "speaker_cos_gen_target_real": 0.8692,
+    "feat": {
+      "duration_s": 6.16,
+      "peak": 0.38356,
+      "rms_dbfs": -24.13,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.744,
+      "energy_std_db": 5.65,
+      "f0_mean_hz": 122.08,
+      "f0_mean_st": 3.2,
+      "f0_std_st": 2.96
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.04,
+      "abs_f0_mean_st": 0.05,
+      "abs_energy_std_db": 0.26,
+      "rate_rel_err": 0.4203
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.03,
+      "duration_ratio_gen_target": 1.0021
+    }
+  },
+  {
+    "probe_id": "style_fear_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "FEAR",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.273,
+    "rtf": 1.4936,
+    "output_duration_s": 4.2,
+    "asr_transcript": "സോദരി നിങ്ങൾ ഭക്ഷണം കഴിക്കുന്നത് കുറച്ചാൽ ക്ഷീണിക്കും ടോണ്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0769,
+    "asr_char_sim": 0.9434,
+    "speaker_cos_gen_ref": 0.9074,
+    "speaker_cos_gen_target_real": 0.8505,
+    "feat": {
+      "duration_s": 4.2,
+      "peak": 0.29246,
+      "rms_dbfs": -26.91,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.71,
+      "energy_std_db": 5.86,
+      "f0_mean_hz": 126.34,
+      "f0_mean_st": 3.69,
+      "f0_std_st": 3.35
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.29,
+      "abs_f0_mean_st": 0.4,
+      "abs_energy_std_db": 0.0,
+      "rate_rel_err": 0.6362
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.34,
+      "duration_ratio_gen_target": 1.0479
+    }
+  },
+  {
+    "probe_id": "style_surprise_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 11.895,
+    "rtf": 1.5735,
+    "output_duration_s": 7.56,
+    "asr_transcript": "ഈ സ്മാർട്ട് ഹോം സെക്യൂരിറ്റി സിസ്റ്റത്തിന് ഫേഷൽ റെക്നിഷൻ ഉണ്ടാകുമെന്ന് ഞാൻ പ്രതീക്ഷിച്ചിരുന്നില്ല അത�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1429,
+    "asr_char_sim": 0.9184,
+    "speaker_cos_gen_ref": 0.8054,
+    "speaker_cos_gen_target_real": 0.8625,
+    "feat": {
+      "duration_s": 7.56,
+      "peak": 0.2401,
+      "rms_dbfs": -30.06,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.709,
+      "energy_std_db": 6.89,
+      "f0_mean_hz": 255.21,
+      "f0_mean_st": 15.89,
+      "f0_std_st": 3.57
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.45,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.47,
+      "rate_rel_err": 0.3795
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.31,
+      "duration_ratio_gen_target": 0.9685
+    }
+  },
+  {
+    "probe_id": "style_surprise_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.245,
+    "rtf": 1.4846,
+    "output_duration_s": 4.88,
+    "asr_transcript": "പ്രസംഗത്തിനിടയിൽ സംഘാടകർ മൈക്ക് സ്വിച്ച് ഓഫ് ചെയ്തപ്പോൾ ഞാൻ ഞെട്ടിപ്പോയി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0303,
+    "asr_char_sim": 0.9771,
+    "speaker_cos_gen_ref": 0.8754,
+    "speaker_cos_gen_target_real": 0.8004,
+    "feat": {
+      "duration_s": 4.88,
+      "peak": 0.30941,
+      "rms_dbfs": -25.47,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.742,
+      "energy_std_db": 6.71,
+      "f0_mean_hz": 289.85,
+      "f0_mean_st": 18.13,
+      "f0_std_st": 3.21
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.51,
+      "abs_f0_mean_st": 0.38,
+      "abs_energy_std_db": 0.2,
+      "rate_rel_err": 0.0748
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.27,
+      "duration_ratio_gen_target": 0.9658
+    }
+  },
+  {
+    "probe_id": "style_surprise_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 10.957,
+    "rtf": 1.5134,
+    "output_duration_s": 7.24,
+    "asr_transcript": "എന്റെ കുട്ടി ശ്രദ്ധയുള്ളവനാണ് അപ്പോ ഒരു പെർഫോമൻസിൽ അവൻ സ്റ്റേജിൽ അസ്വസ്ഥനാകുന്നത് കണ്ട് ഞാൻ അമ്പരുന്�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.117,
+    "asr_char_sim": 0.913,
+    "speaker_cos_gen_ref": 0.9075,
+    "speaker_cos_gen_target_real": 0.8044,
+    "feat": {
+      "duration_s": 7.24,
+      "peak": 0.25628,
+      "rms_dbfs": -29.85,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.71,
+      "energy_std_db": 6.7,
+      "f0_mean_hz": 267.55,
+      "f0_mean_st": 16.63,
+      "f0_std_st": 3.81
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.22,
+      "abs_f0_mean_st": 0.37,
+      "abs_energy_std_db": 0.4,
+      "rate_rel_err": 0.2305
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.71,
+      "duration_ratio_gen_target": 0.912
+    }
+  },
+  {
+    "probe_id": "style_surprise_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 9.301,
+    "rtf": 1.6036,
+    "output_duration_s": 5.8,
+    "asr_transcript": "ഒരു ദശലക്ഷത്തലധികം ആളുകൾ ഈ ഗെയിം കലിച്ചിട്ടുണ്ട് എന്നിട്ടും നിങ്ങൾക്ക് ഇതിനെ കുറിച്ചറിയില്ലേ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0805,
+    "asr_char_sim": 0.9529,
+    "speaker_cos_gen_ref": 0.8788,
+    "speaker_cos_gen_target_real": 0.8641,
+    "feat": {
+      "duration_s": 5.8,
+      "peak": 0.29588,
+      "rms_dbfs": -24.09,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.748,
+      "energy_std_db": 6.05,
+      "f0_mean_hz": 294.2,
+      "f0_mean_st": 18.47,
+      "f0_std_st": 2.79
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.28,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.25,
+      "rate_rel_err": 0.0579
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.04,
+      "duration_ratio_gen_target": 0.8634
+    }
+  },
+  {
+    "probe_id": "style_surprise_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.121,
+    "rtf": 1.5264,
+    "output_duration_s": 5.32,
+    "asr_transcript": "ഇസ്രായിൽ ഗവൺമെന്റ് സുപ്രീം കോടതിയുടെ മേൽ കൈവയ്ക്കുമെന്ന് ഞാൻ സ്വപ്നത്തിൽ പോലും പ്രതീക്ഷില്ലാം",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1059,
+    "asr_char_sim": 0.9231,
+    "speaker_cos_gen_ref": 0.9055,
+    "speaker_cos_gen_target_real": 0.8867,
+    "feat": {
+      "duration_s": 5.32,
+      "peak": 0.35658,
+      "rms_dbfs": -26.29,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.827,
+      "energy_std_db": 5.48,
+      "f0_mean_hz": 145.31,
+      "f0_mean_st": 6.02,
+      "f0_std_st": 4.0
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.14,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.49,
+      "rate_rel_err": 0.2867
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.0,
+      "duration_ratio_gen_target": 0.966
+    }
+  },
+  {
+    "probe_id": "style_surprise_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.825,
+    "rtf": 1.6097,
+    "output_duration_s": 4.24,
+    "asr_transcript": "ഞങ്ങളുടെ ഗാലറിക്ക് വേണ്ടി ഞാൻ എന്താ നേടിയെന്ന് നിങ്ങൾ വിശ്വസിക്കില്ലോ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0656,
+    "asr_char_sim": 0.9431,
+    "speaker_cos_gen_ref": 0.8865,
+    "speaker_cos_gen_target_real": 0.7922,
+    "feat": {
+      "duration_s": 4.24,
+      "peak": 0.34398,
+      "rms_dbfs": -25.99,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.863,
+      "energy_std_db": 6.0,
+      "f0_mean_hz": 138.79,
+      "f0_mean_st": 5.06,
+      "f0_std_st": 4.7
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.11,
+      "abs_f0_mean_st": 0.14,
+      "abs_energy_std_db": 0.61,
+      "rate_rel_err": 0.4108
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.57,
+      "duration_ratio_gen_target": 1.0007
+    }
+  },
+  {
+    "probe_id": "style_surprise_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.602,
+    "rtf": 1.5594,
+    "output_duration_s": 7.44,
+    "asr_transcript": "എല്ലാ ദിവസവും പുലർച്ച രണ്ട് മണിക്ക് കോയമ്പേട് മാർക്കിറ്റിലേക്ക് പോകുന്ന പൂഖിച്ചവടക്കാരുടെ കഠിനാധ്വാനം �",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2542,
+    "asr_char_sim": 0.8436,
+    "speaker_cos_gen_ref": 0.8459,
+    "speaker_cos_gen_target_real": 0.8553,
+    "feat": {
+      "duration_s": 7.44,
+      "peak": 0.34651,
+      "rms_dbfs": -26.83,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.806,
+      "energy_std_db": 6.23,
+      "f0_mean_hz": 156.03,
+      "f0_mean_st": 7.2,
+      "f0_std_st": 4.12
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.37,
+      "abs_f0_mean_st": 0.12,
+      "abs_energy_std_db": 1.05,
+      "rate_rel_err": 0.2757
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.58,
+      "duration_ratio_gen_target": 1.0391
+    }
+  },
+  {
+    "probe_id": "style_surprise_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "SURPRISE",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.681,
+    "rtf": 1.4939,
+    "output_duration_s": 6.48,
+    "asr_transcript": "രണ്ടായിരം രൂപയുടെ നോട്ടുകൾ സർക്കാർ പിൻവലിച്ചപ്പോൾ പൊതുജനങ്ങളും ക്രിമിനലുകളും ഒരുപോലെ ഞെറ്റി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0241,
+    "asr_char_sim": 0.9759,
+    "speaker_cos_gen_ref": 0.9016,
+    "speaker_cos_gen_target_real": 0.8099,
+    "feat": {
+      "duration_s": 6.48,
+      "peak": 0.40666,
+      "rms_dbfs": -23.76,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.778,
+      "energy_std_db": 4.98,
+      "f0_mean_hz": 136.73,
+      "f0_mean_st": 5.17,
+      "f0_std_st": 2.91
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.27,
+      "abs_f0_mean_st": 0.08,
+      "abs_energy_std_db": 0.39,
+      "rate_rel_err": 0.1378
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.14,
+      "duration_ratio_gen_target": 1.1447
+    }
+  },
+  {
+    "probe_id": "style_disgust_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.719,
+    "rtf": 1.7385,
+    "output_duration_s": 4.44,
+    "asr_transcript": "അയാൾ കപ്പലണ്ടിയുടെ തൊലി അവിടെ എല്ലാമിട്ടു ഒരു ബോധമില്ലാത്തവന് അപ്പോൾ അയാൾ കപ്പലണ്ടിയുടെ തൊലി അവിടെ എല്ലാ�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.7719,
+    "asr_char_sim": 0.68,
+    "speaker_cos_gen_ref": 0.8775,
+    "speaker_cos_gen_target_real": 0.8349,
+    "feat": {
+      "duration_s": 4.44,
+      "peak": 0.34769,
+      "rms_dbfs": -25.63,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.752,
+      "energy_std_db": 4.67,
+      "f0_mean_hz": 251.64,
+      "f0_mean_st": 15.52,
+      "f0_std_st": 4.21
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.94,
+      "abs_f0_mean_st": 0.15,
+      "abs_energy_std_db": 0.73,
+      "rate_rel_err": 0.4831
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.74,
+      "duration_ratio_gen_target": 0.9043
+    }
+  },
+  {
+    "probe_id": "style_disgust_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 9.395,
+    "rtf": 1.6199,
+    "output_duration_s": 5.8,
+    "asr_transcript": "എനിക്ക് ഈ പ്ലാറ്റ്ഫോം ഇഷ്ടമല്ല വീഡിയോസ് ഉണ്ടാക്കുന്നവർക്ക് അവർ വളരെ കുറച്ച് കാശെ കൊടുക്കൂ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0253,
+    "asr_char_sim": 0.9747,
+    "speaker_cos_gen_ref": 0.8786,
+    "speaker_cos_gen_target_real": 0.8807,
+    "feat": {
+      "duration_s": 5.8,
+      "peak": 0.19337,
+      "rms_dbfs": -29.77,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.769,
+      "energy_std_db": 6.65,
+      "f0_mean_hz": 264.11,
+      "f0_mean_st": 16.25,
+      "f0_std_st": 4.51
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.3,
+      "abs_f0_mean_st": 0.37,
+      "abs_energy_std_db": 1.43,
+      "rate_rel_err": 0.2841
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.81,
+      "duration_ratio_gen_target": 0.9362
+    }
+  },
+  {
+    "probe_id": "style_disgust_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 10.313,
+    "rtf": 1.4732,
+    "output_duration_s": 7.0,
+    "asr_transcript": "ഞാൻ ഗാരേജിലേക്ക് നറന്നു അകത്തു മുഴുവൻ ചെലിയും വഴിവഴുപ്പുമായതിനൽ അത് ചവിട്ടാതെ അവിടെ നിൽക്കാൻ കഴിയില്ല",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0769,
+    "asr_char_sim": 0.9282,
+    "speaker_cos_gen_ref": 0.8704,
+    "speaker_cos_gen_target_real": 0.8356,
+    "feat": {
+      "duration_s": 7.0,
+      "peak": 0.35273,
+      "rms_dbfs": -27.14,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.794,
+      "energy_std_db": 6.07,
+      "f0_mean_hz": 271.48,
+      "f0_mean_st": 17.04,
+      "f0_std_st": 2.94
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.32,
+      "abs_f0_mean_st": 0.1,
+      "abs_energy_std_db": 0.15,
+      "rate_rel_err": 0.323
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.71,
+      "duration_ratio_gen_target": 0.9849
+    }
+  },
+  {
+    "probe_id": "style_disgust_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 8.833,
+    "rtf": 1.5442,
+    "output_duration_s": 5.72,
+    "asr_transcript": "ആളുകളി ഇറങ്ങാൻ കാത്തുനിൽക്കാതെ ഓടിക്കയറിയ മെട്രോ യാത്രക്കാരോട് എനിക്ക് വെറുപ്പ് തോന്നി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.026,
+    "asr_char_sim": 0.9806,
+    "speaker_cos_gen_ref": 0.8289,
+    "speaker_cos_gen_target_real": 0.8245,
+    "feat": {
+      "duration_s": 5.72,
+      "peak": 0.28781,
+      "rms_dbfs": -28.55,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.773,
+      "energy_std_db": 6.41,
+      "f0_mean_hz": 258.42,
+      "f0_mean_st": 15.82,
+      "f0_std_st": 4.75
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.17,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.14,
+      "rate_rel_err": 0.4194
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.39,
+      "duration_ratio_gen_target": 0.9657
+    }
+  },
+  {
+    "probe_id": "style_disgust_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.487,
+    "rtf": 1.5899,
+    "output_duration_s": 4.08,
+    "asr_transcript": "ഈ പൂവൊരു ഭംഗിയുമില്ല പിന്നെങ്ങനെ ആരെങ്കിലും ഇത് വാങ്ങുക",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1569,
+    "asr_char_sim": 0.88,
+    "speaker_cos_gen_ref": 0.8769,
+    "speaker_cos_gen_target_real": 0.8155,
+    "feat": {
+      "duration_s": 4.08,
+      "peak": 0.20498,
+      "rms_dbfs": -32.3,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.824,
+      "energy_std_db": 5.92,
+      "f0_mean_hz": 127.38,
+      "f0_mean_st": 3.67,
+      "f0_std_st": 4.31
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.15,
+      "abs_f0_mean_st": 0.33,
+      "abs_energy_std_db": 0.74,
+      "rate_rel_err": 0.8819
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.17,
+      "duration_ratio_gen_target": 1.0218
+    }
+  },
+  {
+    "probe_id": "style_disgust_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.176,
+    "rtf": 1.5029,
+    "output_duration_s": 5.44,
+    "asr_transcript": "അയാൾ സംസാരിക്കുന്നതിനിടയിൽ തുമ്മി കൊണ്ടിരിക്കുകയായിരുന്നു എനിക്ക് വല്ലാത്ത അസ്വസ്ഥത തോന്നിയില്‍",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0941,
+    "asr_char_sim": 0.9419,
+    "speaker_cos_gen_ref": 0.9373,
+    "speaker_cos_gen_target_real": 0.841,
+    "feat": {
+      "duration_s": 5.44,
+      "peak": 0.13028,
+      "rms_dbfs": -34.06,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.794,
+      "energy_std_db": 5.85,
+      "f0_mean_hz": 118.8,
+      "f0_mean_st": 2.48,
+      "f0_std_st": 4.15
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.06,
+      "abs_f0_mean_st": 0.28,
+      "abs_energy_std_db": 0.63,
+      "rate_rel_err": 0.4524
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.54,
+      "duration_ratio_gen_target": 0.8383
+    }
+  },
+  {
+    "probe_id": "style_disgust_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.254,
+    "rtf": 1.6178,
+    "output_duration_s": 5.72,
+    "asr_transcript": "ആ കടക്കാരൻ ദുരിയൻ പഴം മുറിച്ചപ്പോൾ എനിക്ക് ഓക്കാനം വന്നു അമ്മാതിരി മനമായിരുന്നു അതിനു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0267,
+    "asr_char_sim": 0.9733,
+    "speaker_cos_gen_ref": 0.92,
+    "speaker_cos_gen_target_real": 0.8612,
+    "feat": {
+      "duration_s": 5.72,
+      "peak": 0.14573,
+      "rms_dbfs": -32.24,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.776,
+      "energy_std_db": 5.13,
+      "f0_mean_hz": 117.59,
+      "f0_mean_st": 2.38,
+      "f0_std_st": 3.78
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.41,
+      "abs_f0_mean_st": 0.21,
+      "abs_energy_std_db": 0.86,
+      "rate_rel_err": 0.2696
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.37,
+      "duration_ratio_gen_target": 1.0447
+    }
+  },
+  {
+    "probe_id": "style_disgust_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "DISGUST",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.427,
+    "rtf": 1.5526,
+    "output_duration_s": 7.36,
+    "asr_transcript": "ഞങ്ങൾക്ക് ഒന്നുമറിയാത്ത ഈ ഉൽപ്പന്നം ഞങ്ങൾ പ്രൊമോട്ട് ചെയ്യണമെന്ന് ആ ഉൽപ്പന്ന ഉടമകൾ പ്രതീക്ഷിക്കുന്നത�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1275,
+    "asr_char_sim": 0.9223,
+    "speaker_cos_gen_ref": 0.8827,
+    "speaker_cos_gen_target_real": 0.795,
+    "feat": {
+      "duration_s": 7.36,
+      "peak": 0.26799,
+      "rms_dbfs": -30.03,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.788,
+      "energy_std_db": 5.6,
+      "f0_mean_hz": 126.52,
+      "f0_mean_st": 3.42,
+      "f0_std_st": 4.68
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.02,
+      "abs_f0_mean_st": 0.24,
+      "abs_energy_std_db": 0.69,
+      "rate_rel_err": 0.4735
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.04,
+      "duration_ratio_gen_target": 1.2218
+    }
+  },
+  {
+    "probe_id": "style_conv_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 6.275,
+    "rtf": 1.4262,
+    "output_duration_s": 4.4,
+    "asr_transcript": "ഇത് ദുർഗാമാതാവിന്റെ അവതാരമായ മാതാ കരണിക്ക് സമർപ്പിക്കപ്പെട്ടതല്ലേ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0484,
+    "asr_char_sim": 0.9672,
+    "speaker_cos_gen_ref": 0.9174,
+    "speaker_cos_gen_target_real": 0.8575,
+    "feat": {
+      "duration_s": 4.4,
+      "peak": 0.27767,
+      "rms_dbfs": -26.07,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.832,
+      "energy_std_db": 5.54,
+      "f0_mean_hz": 248.94,
+      "f0_mean_st": 15.59,
+      "f0_std_st": 2.67
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.18,
+      "abs_f0_mean_st": 0.11,
+      "abs_energy_std_db": 0.28,
+      "rate_rel_err": 0.4868
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.12,
+      "duration_ratio_gen_target": 0.8894
+    }
+  },
+  {
+    "probe_id": "style_conv_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 4.527,
+    "rtf": 1.509,
+    "output_duration_s": 3.0,
+    "asr_transcript": "ഞാൻ ഉദ്ദേശിക്കുന്നത് ക്രിക്കറ്റിൽ അല്ലെങ്കിൽ ബാഡ്മിന്റാണെന്ന് ഞാൻ ഉദ്ദേശിക്കുന്നത് ക്രിക്കറ്റൽ അല്ല�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.7358,
+    "asr_char_sim": 0.731,
+    "speaker_cos_gen_ref": 0.8745,
+    "speaker_cos_gen_target_real": 0.8498,
+    "feat": {
+      "duration_s": 3.0,
+      "peak": 0.25067,
+      "rms_dbfs": -29.64,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.787,
+      "energy_std_db": 6.1,
+      "f0_mean_hz": 227.71,
+      "f0_mean_st": 14.14,
+      "f0_std_st": 1.95
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.59,
+      "abs_f0_mean_st": 0.25,
+      "abs_energy_std_db": 0.34,
+      "rate_rel_err": 0.235
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.15,
+      "duration_ratio_gen_target": 0.9413
+    }
+  },
+  {
+    "probe_id": "style_conv_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 8.231,
+    "rtf": 1.5708,
+    "output_duration_s": 5.24,
+    "asr_transcript": "നിങ്ങൾ അഞ്ചു വർഷത്തിൽ കൂടുതൽ കാലത്തേക്ക് നിക്ഷേപിച്ചാൽ നിങ്ങൾക്ക് നല്ല പലിശ മാത്രമേ ലഭിക്കൂ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0123,
+    "asr_char_sim": 0.9877,
+    "speaker_cos_gen_ref": 0.8508,
+    "speaker_cos_gen_target_real": 0.7727,
+    "feat": {
+      "duration_s": 5.24,
+      "peak": 0.30165,
+      "rms_dbfs": -27.24,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.821,
+      "energy_std_db": 5.99,
+      "f0_mean_hz": 234.02,
+      "f0_mean_st": 14.64,
+      "f0_std_st": 1.71
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.55,
+      "abs_f0_mean_st": 0.38,
+      "abs_energy_std_db": 0.24,
+      "rate_rel_err": 0.4813
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.6,
+      "duration_ratio_gen_target": 0.9562
+    }
+  },
+  {
+    "probe_id": "style_conv_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 11.488,
+    "rtf": 1.5694,
+    "output_duration_s": 7.32,
+    "asr_transcript": "നാളെ രണ്ടായിരത്തി ഇരുപത്തിരണ്ട് മാർച്ച് ഇരുപത്തിരണ്ടിൻ ഹോസ്റ്റൽ അനുവിമുക്തമാക്കാൻ കോളേജ് അഡ്മിനിസ്ട്ര",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2288,
+    "asr_char_sim": 0.8626,
+    "speaker_cos_gen_ref": 0.865,
+    "speaker_cos_gen_target_real": 0.8695,
+    "feat": {
+      "duration_s": 7.32,
+      "peak": 0.28158,
+      "rms_dbfs": -27.75,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.779,
+      "energy_std_db": 6.43,
+      "f0_mean_hz": 241.42,
+      "f0_mean_st": 15.04,
+      "f0_std_st": 2.78
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.42,
+      "abs_f0_mean_st": 0.24,
+      "abs_energy_std_db": 0.2,
+      "rate_rel_err": 0.5318
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.49,
+      "duration_ratio_gen_target": 0.9103
+    }
+  },
+  {
+    "probe_id": "style_conv_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.668,
+    "rtf": 1.4842,
+    "output_duration_s": 5.84,
+    "asr_transcript": "നദികളെക്കുറിച്ച് വിശദമായി നിങ്ങൾക്ക് നല്ല ധാരണയുണ്ടെന്ന് കണ്ടതിൽ ഞാൻ ശരിക്കും സന്തോഷിക്കുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0241,
+    "asr_char_sim": 0.9881,
+    "speaker_cos_gen_ref": 0.8751,
+    "speaker_cos_gen_target_real": 0.8753,
+    "feat": {
+      "duration_s": 5.84,
+      "peak": 0.44446,
+      "rms_dbfs": -25.39,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.836,
+      "energy_std_db": 6.28,
+      "f0_mean_hz": 135.73,
+      "f0_mean_st": 4.94,
+      "f0_std_st": 3.5
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.17,
+      "abs_f0_mean_st": 0.14,
+      "abs_energy_std_db": 0.44,
+      "rate_rel_err": 0.4396
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.19,
+      "duration_ratio_gen_target": 1.1717
+    }
+  },
+  {
+    "probe_id": "style_conv_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.772,
+    "rtf": 1.5174,
+    "output_duration_s": 6.44,
+    "asr_transcript": "കൊഹിമയിൽ നിന്ന് പന്ത്രണ്ട് കിലോമീറ്റർ അകലെയുള്ള കിസാമയിലെ നാഗഹെരിറ്റേജ് വില്ലേജിലാണ് ഇത് ആഘോഷിക്കുന്നത",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0213,
+    "asr_char_sim": 0.984,
+    "speaker_cos_gen_ref": 0.8557,
+    "speaker_cos_gen_target_real": 0.8518,
+    "feat": {
+      "duration_s": 6.44,
+      "peak": 0.30975,
+      "rms_dbfs": -27.54,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.901,
+      "energy_std_db": 5.44,
+      "f0_mean_hz": 121.64,
+      "f0_mean_st": 3.14,
+      "f0_std_st": 2.93
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.03,
+      "abs_f0_mean_st": 0.28,
+      "abs_energy_std_db": 0.1,
+      "rate_rel_err": 0.4266
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.55,
+      "duration_ratio_gen_target": 1.0624
+    }
+  },
+  {
+    "probe_id": "style_conv_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 3.987,
+    "rtf": 1.5575,
+    "output_duration_s": 2.56,
+    "asr_transcript": "അത് തീർച്ചയായും സർ വളരെ നന്ദി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.04,
+    "asr_char_sim": 0.96,
+    "speaker_cos_gen_ref": 0.8451,
+    "speaker_cos_gen_target_real": 0.7752,
+    "feat": {
+      "duration_s": 2.56,
+      "peak": 0.37956,
+      "rms_dbfs": -27.25,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.633,
+      "energy_std_db": 5.71,
+      "f0_mean_hz": 138.12,
+      "f0_mean_st": 4.91,
+      "f0_std_st": 4.63
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.32,
+      "abs_f0_mean_st": 0.35,
+      "abs_energy_std_db": 0.28,
+      "rate_rel_err": 0.1199
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.63,
+      "duration_ratio_gen_target": 0.9805
+    }
+  },
+  {
+    "probe_id": "style_conv_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "CONV",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 5.013,
+    "rtf": 1.6709,
+    "output_duration_s": 3.0,
+    "asr_transcript": "സ്കോളർഷിപ്പിന് അപേക്ഷിക്കാൻ പ്രി അക്കൗണ്ടിന് ആവശ്യമുണ്ടോ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0741,
+    "asr_char_sim": 0.9434,
+    "speaker_cos_gen_ref": 0.912,
+    "speaker_cos_gen_target_real": 0.772,
+    "feat": {
+      "duration_s": 3.0,
+      "peak": 0.35557,
+      "rms_dbfs": -26.01,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.867,
+      "energy_std_db": 6.5,
+      "f0_mean_hz": 111.78,
+      "f0_mean_st": 1.76,
+      "f0_std_st": 2.41
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.46,
+      "abs_f0_mean_st": 0.11,
+      "abs_energy_std_db": 1.55,
+      "rate_rel_err": 0.0907
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.25,
+      "duration_ratio_gen_target": 0.9791
+    }
+  },
+  {
+    "probe_id": "style_news_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 6.728,
+    "rtf": 1.4253,
+    "output_duration_s": 4.72,
+    "asr_transcript": "ആദ്യ മണിക്കൂറിൽ ഇരുപത്തിയഞ്ച് ശതമാനത്തോളം വോട്ട് രേഖപ്പെടുത്തിയെന്നാണ് റിപ്പോർട്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0132,
+    "asr_char_sim": 0.9868,
+    "speaker_cos_gen_ref": 0.8219,
+    "speaker_cos_gen_target_real": 0.8598,
+    "feat": {
+      "duration_s": 4.72,
+      "peak": 0.4269,
+      "rms_dbfs": -30.22,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.767,
+      "energy_std_db": 6.13,
+      "f0_mean_hz": 235.42,
+      "f0_mean_st": 14.66,
+      "f0_std_st": 2.37
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.04,
+      "abs_f0_mean_st": 0.47,
+      "abs_energy_std_db": 0.54,
+      "rate_rel_err": 0.125
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.45,
+      "duration_ratio_gen_target": 0.9572
+    }
+  },
+  {
+    "probe_id": "style_news_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.103,
+    "rtf": 1.6441,
+    "output_duration_s": 4.32,
+    "asr_transcript": "സാമ്പത്തികവർഷത്തെ ബജറ്റിനെ സംബന്ധിക്കുന്ന ധനവിനിയോഗബിൽ സഭയിൽ അവതരിപ്പിക്കണം",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0143,
+    "asr_char_sim": 0.9857,
+    "speaker_cos_gen_ref": 0.8418,
+    "speaker_cos_gen_target_real": 0.853,
+    "feat": {
+      "duration_s": 4.32,
+      "peak": 0.33804,
+      "rms_dbfs": -28.49,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.843,
+      "energy_std_db": 7.44,
+      "f0_mean_hz": 238.99,
+      "f0_mean_st": 14.98,
+      "f0_std_st": 1.91
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.89,
+      "abs_f0_mean_st": 0.29,
+      "abs_energy_std_db": 0.89,
+      "rate_rel_err": 0.544
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.14,
+      "duration_ratio_gen_target": 0.7531
+    }
+  },
+  {
+    "probe_id": "style_news_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 5.401,
+    "rtf": 1.4364,
+    "output_duration_s": 3.76,
+    "asr_transcript": "നൂറ്റി മുപ്പത് കിലോ കഞ്ചാവുമായി മൂന്ന് യുവാക്കൾ പിടിയിലായി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8296,
+    "speaker_cos_gen_target_real": 0.8298,
+    "feat": {
+      "duration_s": 3.76,
+      "peak": 0.22823,
+      "rms_dbfs": -28.88,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.83,
+      "energy_std_db": 6.19,
+      "f0_mean_hz": 230.59,
+      "f0_mean_st": 14.26,
+      "f0_std_st": 2.77
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.26,
+      "abs_f0_mean_st": 0.11,
+      "abs_energy_std_db": 0.05,
+      "rate_rel_err": 0.8604
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.47,
+      "duration_ratio_gen_target": 0.9407
+    }
+  },
+  {
+    "probe_id": "style_news_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.495,
+    "rtf": 1.6436,
+    "output_duration_s": 4.56,
+    "asr_transcript": "ഇന്നലെ രണ്ടായിരത്തി ഏഴുന്നൂറ്റി തൊണ്ണൂറ്റിയൊന്ന് പേർക്ക് കോവിഡ് പത്തൊൻപത് സ്ഥിരീകരിച്ചു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.038,
+    "asr_char_sim": 0.9686,
+    "speaker_cos_gen_ref": 0.8384,
+    "speaker_cos_gen_target_real": 0.8333,
+    "feat": {
+      "duration_s": 4.56,
+      "peak": 0.42542,
+      "rms_dbfs": -28.7,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.798,
+      "energy_std_db": 6.49,
+      "f0_mean_hz": 220.66,
+      "f0_mean_st": 13.6,
+      "f0_std_st": 1.92
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.08,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.46,
+      "rate_rel_err": 0.1353
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.12,
+      "duration_ratio_gen_target": 0.8554
+    }
+  },
+  {
+    "probe_id": "style_news_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 5.194,
+    "rtf": 1.4755,
+    "output_duration_s": 3.52,
+    "asr_transcript": "ഷോപ്പിങ് മാളുകളും വ്യാപാര സമുച്ചയങ്ങളും അടഞ്ഞുകിടക്കും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8969,
+    "speaker_cos_gen_target_real": 0.8236,
+    "feat": {
+      "duration_s": 3.52,
+      "peak": 0.24658,
+      "rms_dbfs": -31.02,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.818,
+      "energy_std_db": 5.98,
+      "f0_mean_hz": 116.45,
+      "f0_mean_st": 2.19,
+      "f0_std_st": 3.86
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.52,
+      "abs_f0_mean_st": 0.04,
+      "abs_energy_std_db": 0.26,
+      "rate_rel_err": 0.8401
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.01,
+      "duration_ratio_gen_target": 1.169
+    }
+  },
+  {
+    "probe_id": "style_news_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.331,
+    "rtf": 1.5395,
+    "output_duration_s": 7.36,
+    "asr_transcript": "ഗ്രൂപ്പയിലെ അവസാന മത്സരത്തിൽ ശ്രീലങ്ക ഉയർത്തിയ നൂറ്റിപത്തൊൻപത് റൺസ് വിജയ ലക്ഷ്യം മുപ്പത്തിരണ്ട് പന്ത് �",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2308,
+    "asr_char_sim": 0.8612,
+    "speaker_cos_gen_ref": 0.9084,
+    "speaker_cos_gen_target_real": 0.9035,
+    "feat": {
+      "duration_s": 7.36,
+      "peak": 0.4184,
+      "rms_dbfs": -29.55,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.864,
+      "energy_std_db": 6.13,
+      "f0_mean_hz": 111.1,
+      "f0_mean_st": 1.16,
+      "f0_std_st": 4.43
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.42,
+      "abs_f0_mean_st": 0.48,
+      "abs_energy_std_db": 0.06,
+      "rate_rel_err": 0.6365
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.38,
+      "duration_ratio_gen_target": 0.9534
+    }
+  },
+  {
+    "probe_id": "style_news_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 8.374,
+    "rtf": 1.5393,
+    "output_duration_s": 5.44,
+    "asr_transcript": "അതിനിടെ പ്രളയ ദുരിതാശ്വാസത്തിനു പ്രവാസി മലയാലികളുടെ സഹായം തേടി വിദേശത്തേക്ക് പോവാനു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0541,
+    "asr_char_sim": 0.953,
+    "speaker_cos_gen_ref": 0.903,
+    "speaker_cos_gen_target_real": 0.9039,
+    "feat": {
+      "duration_s": 5.44,
+      "peak": 0.25092,
+      "rms_dbfs": -32.58,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.871,
+      "energy_std_db": 5.79,
+      "f0_mean_hz": 125.74,
+      "f0_mean_st": 3.42,
+      "f0_std_st": 4.33
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.08,
+      "abs_f0_mean_st": 0.18,
+      "abs_energy_std_db": 0.87,
+      "rate_rel_err": 0.17
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.73,
+      "duration_ratio_gen_target": 1.153
+    }
+  },
+  {
+    "probe_id": "style_news_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "NEWS",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.886,
+    "rtf": 1.5235,
+    "output_duration_s": 4.52,
+    "asr_transcript": "മരിച്ച് രാജ്കുമാറിന്റെ കുടുംബത്തെ ഗവൺമെന്റ് സഹായിക്കണമെന്നും അവർ പറഞ്ഞു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8699,
+    "speaker_cos_gen_target_real": 0.833,
+    "feat": {
+      "duration_s": 4.52,
+      "peak": 0.33792,
+      "rms_dbfs": -28.21,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.836,
+      "energy_std_db": 6.03,
+      "f0_mean_hz": 132.83,
+      "f0_mean_st": 4.32,
+      "f0_std_st": 4.34
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.58,
+      "abs_f0_mean_st": 0.32,
+      "abs_energy_std_db": 0.94,
+      "rate_rel_err": 0.5108
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.22,
+      "duration_ratio_gen_target": 1.222
+    }
+  },
+  {
+    "probe_id": "style_wiki_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 10.584,
+    "rtf": 1.594,
+    "output_duration_s": 6.64,
+    "asr_transcript": "കലാകാരന്മാർക്കോ പേറ്റൻഡ് ഉടമകൾക്കോ വിൽപ്പന ഉപയോഗം പേയ്മെന്റുകൾ എന്നിവയുടെ തെലിവ് ആവശ്യപ്പെടാം",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0682,
+    "asr_char_sim": 0.948,
+    "speaker_cos_gen_ref": 0.8606,
+    "speaker_cos_gen_target_real": 0.889,
+    "feat": {
+      "duration_s": 6.64,
+      "peak": 0.46055,
+      "rms_dbfs": -27.21,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.78,
+      "energy_std_db": 6.68,
+      "f0_mean_hz": 234.55,
+      "f0_mean_st": 14.6,
+      "f0_std_st": 2.33
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.07,
+      "abs_f0_mean_st": 0.17,
+      "abs_energy_std_db": 0.41,
+      "rate_rel_err": 0.2029
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.34,
+      "duration_ratio_gen_target": 0.9301
+    }
+  },
+  {
+    "probe_id": "style_wiki_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 3.976,
+    "rtf": 1.4201,
+    "output_duration_s": 2.8,
+    "asr_transcript": "മൃദംഗത്തിന് സമാനമായ രീതിയിലാണ് ഇത് വായിക്കുന്നത്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.7787,
+    "speaker_cos_gen_target_real": 0.8635,
+    "feat": {
+      "duration_s": 2.8,
+      "peak": 0.29301,
+      "rms_dbfs": -29.17,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.857,
+      "energy_std_db": 6.23,
+      "f0_mean_hz": 231.55,
+      "f0_mean_st": 14.34,
+      "f0_std_st": 2.63
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.09,
+      "abs_f0_mean_st": 0.2,
+      "abs_energy_std_db": 1.03,
+      "rate_rel_err": 0.5268
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.64,
+      "duration_ratio_gen_target": 0.8847
+    }
+  },
+  {
+    "probe_id": "style_wiki_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 9.208,
+    "rtf": 1.5876,
+    "output_duration_s": 5.8,
+    "asr_transcript": "ചന്ദെട്ട് തവനയും രൂപസിങ് പത്തു തവനയും ഗുർമിതസിങ് അഞ്ചു തവനയും പിന്നീകർ ഒരു തവനയും സ്കോർ ചെയ്തു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1724,
+    "asr_char_sim": 0.8521,
+    "speaker_cos_gen_ref": 0.8476,
+    "speaker_cos_gen_target_real": 0.8305,
+    "feat": {
+      "duration_s": 5.8,
+      "peak": 0.41079,
+      "rms_dbfs": -28.88,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.803,
+      "energy_std_db": 7.22,
+      "f0_mean_hz": 237.6,
+      "f0_mean_st": 14.84,
+      "f0_std_st": 2.21
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.37,
+      "abs_f0_mean_st": 0.17,
+      "abs_energy_std_db": 0.24,
+      "rate_rel_err": 0.2519
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.76,
+      "duration_ratio_gen_target": 0.7855
+    }
+  },
+  {
+    "probe_id": "style_wiki_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.167,
+    "rtf": 1.4449,
+    "output_duration_s": 4.96,
+    "asr_transcript": "ഒരു സവിശേഷമായ യവനശൈലിയിൽ മാലാഖമാർ കയ്യേന്തിയ ഒരു പൂമാല രംഗത്തു വരുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0492,
+    "asr_char_sim": 0.9593,
+    "speaker_cos_gen_ref": 0.9275,
+    "speaker_cos_gen_target_real": 0.9284,
+    "feat": {
+      "duration_s": 4.96,
+      "peak": 0.3642,
+      "rms_dbfs": -24.74,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.855,
+      "energy_std_db": 6.09,
+      "f0_mean_hz": 232.49,
+      "f0_mean_st": 14.42,
+      "f0_std_st": 2.57
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.35,
+      "abs_f0_mean_st": 0.05,
+      "abs_energy_std_db": 0.14,
+      "rate_rel_err": 0.0865
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.56,
+      "duration_ratio_gen_target": 0.8359
+    }
+  },
+  {
+    "probe_id": "style_wiki_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.195,
+    "rtf": 1.5963,
+    "output_duration_s": 5.76,
+    "asr_transcript": "ഐക്യനാടികളിൽ ഉടനീളമുള്ള ആയിരക്കണക്കിനു ബിസിനസുകളെക്കുറിച്ചുള്ള വിവരങ്ങൾ ബറ്റർ ബിസിനസിന്റെ പക്കിലുണ്ടാണ�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1327,
+    "asr_char_sim": 0.9072,
+    "speaker_cos_gen_ref": 0.9211,
+    "speaker_cos_gen_target_real": 0.9184,
+    "feat": {
+      "duration_s": 5.76,
+      "peak": 0.31481,
+      "rms_dbfs": -27.71,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.872,
+      "energy_std_db": 5.27,
+      "f0_mean_hz": 104.83,
+      "f0_mean_st": 0.56,
+      "f0_std_st": 2.92
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.22,
+      "abs_f0_mean_st": 0.38,
+      "abs_energy_std_db": 0.06,
+      "rate_rel_err": 0.1089
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.19,
+      "duration_ratio_gen_target": 0.8943
+    }
+  },
+  {
+    "probe_id": "style_wiki_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 6.866,
+    "rtf": 1.4798,
+    "output_duration_s": 4.64,
+    "asr_transcript": "ക്ലോക്ക് നിർത്താൻ ഒരു ശബ്ദസിഗ്നൽ മുഴുക്കി ടൈൻ കീപ്പറുടെന്തന്നെ ഗെയിമിനെ തരസപരുത്തുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.175,
+    "asr_char_sim": 0.8734,
+    "speaker_cos_gen_ref": 0.9126,
+    "speaker_cos_gen_target_real": 0.8944,
+    "feat": {
+      "duration_s": 4.64,
+      "peak": 0.41114,
+      "rms_dbfs": -29.08,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.832,
+      "energy_std_db": 6.23,
+      "f0_mean_hz": 116.3,
+      "f0_mean_st": 2.23,
+      "f0_std_st": 3.48
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.33,
+      "abs_f0_mean_st": 0.59,
+      "abs_energy_std_db": 0.01,
+      "rate_rel_err": 0.2248
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.28,
+      "duration_ratio_gen_target": 0.9075
+    }
+  },
+  {
+    "probe_id": "style_wiki_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 11.444,
+    "rtf": 1.5382,
+    "output_duration_s": 7.44,
+    "asr_transcript": "അംഗത്തും വാങ്ങുന്നതിനു മുമ്പ് നിങ്ങൾ കോസ്റ്റ്കോയിൽ എത്ര പണം ചെലവരിക്കാൻ പോകുന്നു എന്നതിനെക്കുറിച്ച് ന",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2522,
+    "asr_char_sim": 0.8447,
+    "speaker_cos_gen_ref": 0.9182,
+    "speaker_cos_gen_target_real": 0.8472,
+    "feat": {
+      "duration_s": 7.44,
+      "peak": 0.45804,
+      "rms_dbfs": -25.56,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.815,
+      "energy_std_db": 5.77,
+      "f0_mean_hz": 123.33,
+      "f0_mean_st": 3.32,
+      "f0_std_st": 3.33
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.17,
+      "abs_f0_mean_st": 0.37,
+      "abs_energy_std_db": 0.63,
+      "rate_rel_err": 0.2305
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.08,
+      "duration_ratio_gen_target": 1.1281
+    }
+  },
+  {
+    "probe_id": "style_wiki_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "WIKI",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 12.652,
+    "rtf": 1.5354,
+    "output_duration_s": 8.24,
+    "asr_transcript": "ആയിരത്തി തൊള്ളായിരത്തി എൺപത്തിയേഴ് മാർച്ച് ഇരുപത്തിമൂന്നിന് ജനിച്ച കങ്കണ റൺഔട്ട് ഒരു ഇന്ത്യൻ നടിയും ചലച�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2232,
+    "asr_char_sim": 0.8585,
+    "speaker_cos_gen_ref": 0.9105,
+    "speaker_cos_gen_target_real": 0.8694,
+    "feat": {
+      "duration_s": 8.24,
+      "peak": 0.30091,
+      "rms_dbfs": -30.58,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.813,
+      "energy_std_db": 6.15,
+      "f0_mean_hz": 106.83,
+      "f0_mean_st": 0.23,
+      "f0_std_st": 4.84
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.27,
+      "abs_f0_mean_st": 0.02,
+      "abs_energy_std_db": 0.15,
+      "rate_rel_err": 0.1336
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.92,
+      "duration_ratio_gen_target": 1.1637
+    }
+  },
+  {
+    "probe_id": "style_book_female_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 4.843,
+    "rtf": 1.5724,
+    "output_duration_s": 3.08,
+    "asr_transcript": "ലക്ഷ്മിക്കരികലായി മാനൂലിയുടെ പുതിയ കോടയ്ക്കം സ്ഥാനം കെട്ടേ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0909,
+    "asr_char_sim": 0.9259,
+    "speaker_cos_gen_ref": 0.836,
+    "speaker_cos_gen_target_real": 0.7504,
+    "feat": {
+      "duration_s": 3.08,
+      "peak": 0.22362,
+      "rms_dbfs": -29.1,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.831,
+      "energy_std_db": 6.34,
+      "f0_mean_hz": 244.17,
+      "f0_mean_st": 15.29,
+      "f0_std_st": 2.35
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.13,
+      "abs_f0_mean_st": 0.09,
+      "abs_energy_std_db": 1.1,
+      "rate_rel_err": 0.3237
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.19,
+      "duration_ratio_gen_target": 0.7612
+    }
+  },
+  {
+    "probe_id": "style_book_female_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 7.317,
+    "rtf": 1.6188,
+    "output_duration_s": 4.52,
+    "asr_transcript": "കണ്ട ആളുകളെല്ലാം അയാൽ ജാത്യാൽ ഒരു നമ്പൂതിരിയായിരുന്നതുകൊണ്ട് ആശ്ചരിപ്പെടുകയും ചെയ്തു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0649,
+    "asr_char_sim": 0.9481,
+    "speaker_cos_gen_ref": 0.9183,
+    "speaker_cos_gen_target_real": 0.9141,
+    "feat": {
+      "duration_s": 4.52,
+      "peak": 0.16519,
+      "rms_dbfs": -31.26,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.881,
+      "energy_std_db": 6.05,
+      "f0_mean_hz": 226.54,
+      "f0_mean_st": 14.07,
+      "f0_std_st": 1.69
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.05,
+      "abs_f0_mean_st": 0.12,
+      "abs_energy_std_db": 0.07,
+      "rate_rel_err": 0.0591
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.19,
+      "duration_ratio_gen_target": 0.799
+    }
+  },
+  {
+    "probe_id": "style_book_female_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 3.879,
+    "rtf": 1.4694,
+    "output_duration_s": 2.64,
+    "asr_transcript": "കാര്യം എന്തെന്നാൽ അവന്റെ മനസ്സാക്ഷി ഉണർത്തപ്പെട്ടു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0217,
+    "asr_char_sim": 0.9783,
+    "speaker_cos_gen_ref": 0.8664,
+    "speaker_cos_gen_target_real": 0.7268,
+    "feat": {
+      "duration_s": 2.64,
+      "peak": 0.17923,
+      "rms_dbfs": -29.37,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.826,
+      "energy_std_db": 6.35,
+      "f0_mean_hz": 239.41,
+      "f0_mean_st": 15.02,
+      "f0_std_st": 1.83
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.12,
+      "abs_f0_mean_st": 0.03,
+      "abs_energy_std_db": 0.12,
+      "rate_rel_err": 0.7345
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.0,
+      "duration_ratio_gen_target": 0.8676
+    }
+  },
+  {
+    "probe_id": "style_book_female_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_female",
+    "gender": "Female",
+    "synth_elapsed_s": 11.627,
+    "rtf": 1.5628,
+    "output_duration_s": 7.44,
+    "asr_transcript": "അതിന്റെ ശേഷം പ്രാർത്ഥിച്ച ആള് തന്നെ പുരുഷന്മാരും സ്ത്രീകളുമായിട്ട് പത്തു മുപ്പത് പേരോളും ഉണ്ടായിരുന്ന",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1982,
+    "asr_char_sim": 0.8812,
+    "speaker_cos_gen_ref": 0.897,
+    "speaker_cos_gen_target_real": 0.9369,
+    "feat": {
+      "duration_s": 7.44,
+      "peak": 0.36986,
+      "rms_dbfs": -26.8,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.817,
+      "energy_std_db": 5.9,
+      "f0_mean_hz": 230.68,
+      "f0_mean_st": 14.29,
+      "f0_std_st": 2.5
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.48,
+      "abs_f0_mean_st": 0.37,
+      "abs_energy_std_db": 0.48,
+      "rate_rel_err": 0.614
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.08,
+      "duration_ratio_gen_target": 0.9537
+    }
+  },
+  {
+    "probe_id": "style_book_male_00",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 5.603,
+    "rtf": 1.8432,
+    "output_duration_s": 3.04,
+    "asr_transcript": "ഉടനെ അവരെല്ലാവരും ആ വല്യ മുറിയിൽ ചെന്നിരുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8782,
+    "speaker_cos_gen_target_real": 0.722,
+    "feat": {
+      "duration_s": 3.04,
+      "peak": 0.25304,
+      "rms_dbfs": -29.24,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.822,
+      "energy_std_db": 4.37,
+      "f0_mean_hz": 106.68,
+      "f0_mean_st": 0.9,
+      "f0_std_st": 2.81
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.31,
+      "abs_f0_mean_st": 0.12,
+      "abs_energy_std_db": 0.99,
+      "rate_rel_err": 0.4905
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.17,
+      "duration_ratio_gen_target": 1.114
+    }
+  },
+  {
+    "probe_id": "style_book_male_01",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 4.163,
+    "rtf": 1.6261,
+    "output_duration_s": 2.56,
+    "asr_transcript": "എന്നാൽ എല്ലാം ചൊവ്വാകും എന്നു മാത്രം പറഞ്ഞു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8362,
+    "speaker_cos_gen_target_real": 0.8394,
+    "feat": {
+      "duration_s": 2.56,
+      "peak": 0.35702,
+      "rms_dbfs": -26.14,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.875,
+      "energy_std_db": 6.12,
+      "f0_mean_hz": 116.36,
+      "f0_mean_st": 2.33,
+      "f0_std_st": 3.15
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.07,
+      "abs_f0_mean_st": 0.06,
+      "abs_energy_std_db": 0.1,
+      "rate_rel_err": 0.716
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.91,
+      "duration_ratio_gen_target": 0.903
+    }
+  },
+  {
+    "probe_id": "style_book_male_02",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 3.754,
+    "rtf": 1.4666,
+    "output_duration_s": 2.56,
+    "asr_transcript": "അപ്പോൾ മറിയും വിലക്കീ എല്ലാവരും മിണ്ടാതെയിരുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0465,
+    "asr_char_sim": 0.9655,
+    "speaker_cos_gen_ref": 0.8774,
+    "speaker_cos_gen_target_real": 0.7908,
+    "feat": {
+      "duration_s": 2.56,
+      "peak": 0.29908,
+      "rms_dbfs": -28.47,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.742,
+      "energy_std_db": 5.81,
+      "f0_mean_hz": 116.69,
+      "f0_mean_st": 2.45,
+      "f0_std_st": 2.77
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.43,
+      "abs_f0_mean_st": 0.06,
+      "abs_energy_std_db": 1.21,
+      "rate_rel_err": 1.5137
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.29,
+      "duration_ratio_gen_target": 0.7772
+    }
+  },
+  {
+    "probe_id": "style_book_male_03",
+    "kind": "style",
+    "model": "indic_mio",
+    "style": "BOOK",
+    "speaker_id": "rasa_male",
+    "gender": "Male",
+    "synth_elapsed_s": 9.705,
+    "rtf": 1.5962,
+    "output_duration_s": 6.08,
+    "asr_transcript": "അയാൾ കൃഷി ചെയ്തുണ്ടാക്കിയതും മൂത്തുപഴുത്തതുമായ മധുരിക്കുന്ന വാഴപ്പടങ്ങളൊന്നും ആർക്കും വേണ്ടായിരുന്ന�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0215,
+    "asr_char_sim": 0.9785,
+    "speaker_cos_gen_ref": 0.823,
+    "speaker_cos_gen_target_real": 0.86,
+    "feat": {
+      "duration_s": 6.08,
+      "peak": 0.29924,
+      "rms_dbfs": -27.93,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.793,
+      "energy_std_db": 5.71,
+      "f0_mean_hz": 120.46,
+      "f0_mean_st": 2.92,
+      "f0_std_st": 3.21
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.19,
+      "abs_f0_mean_st": 0.02,
+      "abs_energy_std_db": 0.66,
+      "rate_rel_err": 0.2311
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.14,
+      "duration_ratio_gen_target": 1.0945
+    }
+  },
+  {
+    "probe_id": "clone_S4256324400328999_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4256324400328999",
+    "gender": "Male",
+    "synth_elapsed_s": 3.292,
+    "rtf": 1.4438,
+    "output_duration_s": 2.28,
+    "asr_transcript": "പിടിച്ച കഴിഞ്ഞട്ടെയും എല്ലാവരെയും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2143,
+    "asr_char_sim": 0.8814,
+    "speaker_cos_gen_ref": 0.7639,
+    "speaker_cos_gen_target_real": 0.7731,
+    "feat": {
+      "duration_s": 2.28,
+      "peak": 0.24575,
+      "rms_dbfs": -28.75,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.754,
+      "energy_std_db": 6.3,
+      "f0_mean_hz": 108.22,
+      "f0_mean_st": 1.29,
+      "f0_std_st": 1.58
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.52,
+      "abs_f0_mean_st": 0.15,
+      "abs_energy_std_db": 0.57,
+      "rate_rel_err": 0.0465
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.82,
+      "duration_ratio_gen_target": 0.8899
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 2,
+    "speaker_top1_margin": 0.0023
+  },
+  {
+    "probe_id": "clone_S4256324400328999_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4256324400328999",
+    "gender": "Male",
+    "synth_elapsed_s": 7.853,
+    "rtf": 1.5706,
+    "output_duration_s": 5.0,
+    "asr_transcript": "വലകെട്ടാനുള്ള ആ കഴിവ് ഞാൻ അത് വേറെ ആൾക്ക് പകർന്നു കൊടുക്കുകയും ചെയ്തിരുന്നു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0152,
+    "asr_char_sim": 0.9848,
+    "speaker_cos_gen_ref": 0.8086,
+    "speaker_cos_gen_target_real": 0.6628,
+    "feat": {
+      "duration_s": 5.0,
+      "peak": 0.28654,
+      "rms_dbfs": -30.31,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.876,
+      "energy_std_db": 6.65,
+      "f0_mean_hz": 124.18,
+      "f0_mean_st": 3.56,
+      "f0_std_st": 2.35
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.36,
+      "abs_f0_mean_st": 0.13,
+      "abs_energy_std_db": 0.4,
+      "rate_rel_err": 0.1232
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.53,
+      "duration_ratio_gen_target": 0.9707
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 7,
+    "speaker_top1_margin": 0.0271
+  },
+  {
+    "probe_id": "clone_S4256368500328803_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4256368500328803",
+    "gender": "Male",
+    "synth_elapsed_s": 4.182,
+    "rtf": 1.4522,
+    "output_duration_s": 2.88,
+    "asr_transcript": "ഇന്ത്യ പാകിസ്താൻ ഓസ്ട്രേലിയ അഫ്ഗാനിസ്താൻ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0541,
+    "asr_char_sim": 0.9459,
+    "speaker_cos_gen_ref": 0.7211,
+    "speaker_cos_gen_target_real": 0.6604,
+    "feat": {
+      "duration_s": 2.88,
+      "peak": 0.42216,
+      "rms_dbfs": -23.45,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.847,
+      "energy_std_db": 6.47,
+      "f0_mean_hz": 137.17,
+      "f0_mean_st": 5.23,
+      "f0_std_st": 2.67
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.4,
+      "abs_f0_mean_st": 0.47,
+      "abs_energy_std_db": 0.84,
+      "rate_rel_err": 0.3222
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.52,
+      "duration_ratio_gen_target": 1.0127
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 3,
+    "speaker_top1_margin": 0.0173
+  },
+  {
+    "probe_id": "clone_S4256368500328803_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Read",
+    "speaker_id": "S4256368500328803",
+    "gender": "Male",
+    "synth_elapsed_s": 4.531,
+    "rtf": 1.4159,
+    "output_duration_s": 3.2,
+    "asr_transcript": "ഒല്ലി എന്താണ് മുട്ടയ്ക്ക് പകരമുള്ള നല്ല സസ്യാഹാരം",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0227,
+    "asr_char_sim": 0.9773,
+    "speaker_cos_gen_ref": 0.8592,
+    "speaker_cos_gen_target_real": 0.7189,
+    "feat": {
+      "duration_s": 3.2,
+      "peak": 0.65358,
+      "rms_dbfs": -22.6,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.794,
+      "energy_std_db": 6.69,
+      "f0_mean_hz": 171.07,
+      "f0_mean_st": 9.09,
+      "f0_std_st": 2.7
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.8,
+      "abs_f0_mean_st": 0.25,
+      "abs_energy_std_db": 0.62,
+      "rate_rel_err": 0.1041
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.1,
+      "duration_ratio_gen_target": 0.9834
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 9,
+    "speaker_top1_margin": 0.0573
+  },
+  {
+    "probe_id": "clone_S4257213200305882_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4257213200305882",
+    "gender": "Male",
+    "synth_elapsed_s": 3.856,
+    "rtf": 1.6622,
+    "output_duration_s": 2.32,
+    "asr_transcript": "അഭിജദ് അശ്വൻ അനുരാഗ് അനുരാധാ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2143,
+    "asr_char_sim": 0.8679,
+    "speaker_cos_gen_ref": 0.773,
+    "speaker_cos_gen_target_real": 0.6534,
+    "feat": {
+      "duration_s": 2.32,
+      "peak": 0.61993,
+      "rms_dbfs": -19.84,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.836,
+      "energy_std_db": 5.41,
+      "f0_mean_hz": 137.79,
+      "f0_mean_st": 5.43,
+      "f0_std_st": 2.12
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.04,
+      "abs_f0_mean_st": 0.16,
+      "abs_energy_std_db": 0.64,
+      "rate_rel_err": 0.228
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.29,
+      "duration_ratio_gen_target": 0.4867
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.012
+  },
+  {
+    "probe_id": "clone_S4257213200305882_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4257213200305882",
+    "gender": "Male",
+    "synth_elapsed_s": 9.555,
+    "rtf": 1.4655,
+    "output_duration_s": 6.52,
+    "asr_transcript": "ഞാൻ ഇതൊക്കെ വരയ്ക്കാൻ വേണ്ടിയിട്ടും ഇതൊക്കെ ഇങ്ങനത്തെ കലാരൂപങ്ങൾ ഉണ്ടാക്കാൻ വേണ്ടിയിട്ടൊക്കെ ഞാൻ എന്ത",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0816,
+    "asr_char_sim": 0.9524,
+    "speaker_cos_gen_ref": 0.8829,
+    "speaker_cos_gen_target_real": 0.7898,
+    "feat": {
+      "duration_s": 6.52,
+      "peak": 1.01459,
+      "rms_dbfs": -14.96,
+      "clipped_samples": 6,
+      "speech_frame_ratio": 0.88,
+      "energy_std_db": 5.7,
+      "f0_mean_hz": 130.11,
+      "f0_mean_st": 4.3,
+      "f0_std_st": 2.85
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.5,
+      "abs_f0_mean_st": 0.46,
+      "abs_energy_std_db": 1.08,
+      "rate_rel_err": 0.2098
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.0,
+      "duration_ratio_gen_target": 1.2474
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 2,
+    "speaker_top1_margin": 0.063
+  },
+  {
+    "probe_id": "clone_S4258010700366114_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4258010700366114",
+    "gender": "Female",
+    "synth_elapsed_s": 7.636,
+    "rtf": 1.5908,
+    "output_duration_s": 4.8,
+    "asr_transcript": "അത് പിന്നെ പിന്നെ അത് പയറിന് അടിച്ചതിനു ശേഷം പിന്നെ പുഴു വന്നിത്തൊന്നുള്ളാം",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0938,
+    "asr_char_sim": 0.9231,
+    "speaker_cos_gen_ref": 0.7719,
+    "speaker_cos_gen_target_real": 0.7563,
+    "feat": {
+      "duration_s": 4.8,
+      "peak": 0.36637,
+      "rms_dbfs": -28.01,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.767,
+      "energy_std_db": 5.19,
+      "f0_mean_hz": 177.63,
+      "f0_mean_st": 9.87,
+      "f0_std_st": 1.64
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.38,
+      "abs_f0_mean_st": 0.23,
+      "abs_energy_std_db": 0.13,
+      "rate_rel_err": 0.1673
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 2.2,
+      "duration_ratio_gen_target": 0.9983
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0234
+  },
+  {
+    "probe_id": "clone_S4258010700366114_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4258010700366114",
+    "gender": "Female",
+    "synth_elapsed_s": 8.828,
+    "rtf": 1.4331,
+    "output_duration_s": 6.16,
+    "asr_transcript": "നമ്മൾ മൊത്തത്തിലുള്ള ഇരുപതിനായിരം രൂപ മാത്രം കൊടുത്താൽ മതി അങ്ങനെ ഞങ്ങൾ മേടിച്ച് വീട്ടിൽ കൊണ്ടുവന്ന്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0333,
+    "asr_char_sim": 0.9721,
+    "speaker_cos_gen_ref": 0.7527,
+    "speaker_cos_gen_target_real": 0.6935,
+    "feat": {
+      "duration_s": 6.16,
+      "peak": 0.22621,
+      "rms_dbfs": -31.04,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.786,
+      "energy_std_db": 6.14,
+      "f0_mean_hz": 188.52,
+      "f0_mean_st": 10.9,
+      "f0_std_st": 1.58
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.41,
+      "abs_f0_mean_st": 0.05,
+      "abs_energy_std_db": 0.14,
+      "rate_rel_err": 0.125
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.71,
+      "duration_ratio_gen_target": 1.0754
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 2,
+    "speaker_top1_margin": 0.0144
+  },
+  {
+    "probe_id": "clone_S4258813000306083_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4258813000306083",
+    "gender": "Male",
+    "synth_elapsed_s": 5.392,
+    "rtf": 1.6849,
+    "output_duration_s": 3.2,
+    "asr_transcript": "ബിഡ് ജില്ലയിൽ എനിക്ക് പെയ്ഡ് വാക്സൻ എവിടെ നിന്ന് ലഭിക്കും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0566,
+    "asr_char_sim": 0.9709,
+    "speaker_cos_gen_ref": 0.7584,
+    "speaker_cos_gen_target_real": 0.6925,
+    "feat": {
+      "duration_s": 3.2,
+      "peak": 0.50674,
+      "rms_dbfs": -20.67,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.856,
+      "energy_std_db": 6.5,
+      "f0_mean_hz": 160.11,
+      "f0_mean_st": 8.05,
+      "f0_std_st": 1.9
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.3,
+      "abs_f0_mean_st": 0.58,
+      "abs_energy_std_db": 0.05,
+      "rate_rel_err": 0.0797
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 2.99,
+      "duration_ratio_gen_target": 0.8734
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.015
+  },
+  {
+    "probe_id": "clone_S4258813000306083_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4258813000306083",
+    "gender": "Male",
+    "synth_elapsed_s": 8.395,
+    "rtf": 1.4575,
+    "output_duration_s": 5.76,
+    "asr_transcript": "ആ അതിന് ഫിഫ്റ്റി പേഴ്സെന്റജ് ഓഫ് എന്ന് പറഞ്ഞ് കാണിച്ചായിരുന്നു നെക്സ്റ്റ് ഓര്ഡർ ന്ന് പറഞ്ഞിട്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0602,
+    "asr_char_sim": 0.9581,
+    "speaker_cos_gen_ref": 0.8003,
+    "speaker_cos_gen_target_real": 0.5971,
+    "feat": {
+      "duration_s": 5.76,
+      "peak": 0.31477,
+      "rms_dbfs": -25.21,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.83,
+      "energy_std_db": 6.92,
+      "f0_mean_hz": 149.79,
+      "f0_mean_st": 6.78,
+      "f0_std_st": 2.77
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.29,
+      "abs_f0_mean_st": 0.25,
+      "abs_energy_std_db": 0.65,
+      "rate_rel_err": 0.2056
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.63,
+      "duration_ratio_gen_target": 1.1388
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 3,
+    "speaker_top1_margin": 0.0718
+  },
+  {
+    "probe_id": "clone_S4259267700356708_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259267700356708",
+    "gender": "Female",
+    "synth_elapsed_s": 8.516,
+    "rtf": 1.554,
+    "output_duration_s": 5.48,
+    "asr_transcript": "ഒരുപാട് മാറിയിട്ടുണ്ട് എങ്കിൽ പോലും മൊത്തത്തിൽ മാറിയിട്ടില്ല നമ്മൾ തന്നെയാണ് മാറ്റിയെടുക്കേണ്ടത്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0225,
+    "asr_char_sim": 0.9831,
+    "speaker_cos_gen_ref": 0.6861,
+    "speaker_cos_gen_target_real": 0.6438,
+    "feat": {
+      "duration_s": 5.48,
+      "peak": 0.32957,
+      "rms_dbfs": -23.17,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.821,
+      "energy_std_db": 5.1,
+      "f0_mean_hz": 245.86,
+      "f0_mean_st": 15.46,
+      "f0_std_st": 2.01
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 2.2,
+      "abs_f0_mean_st": 1.4,
+      "abs_energy_std_db": 0.24,
+      "rate_rel_err": 0.5022
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.15,
+      "duration_ratio_gen_target": 1.0637
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 6,
+    "speaker_top1_margin": 0.0447
+  },
+  {
+    "probe_id": "clone_S4259267700356708_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259267700356708",
+    "gender": "Female",
+    "synth_elapsed_s": 5.614,
+    "rtf": 1.462,
+    "output_duration_s": 3.84,
+    "asr_transcript": "അതുപോലെ ടിവിയിലും അതുപോലെ മാധ്യമമാധ്യമങ്ങളിലും അതുപോലെ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8071,
+    "speaker_cos_gen_target_real": 0.6707,
+    "feat": {
+      "duration_s": 3.84,
+      "peak": 0.29008,
+      "rms_dbfs": -26.29,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.828,
+      "energy_std_db": 5.38,
+      "f0_mean_hz": 207.2,
+      "f0_mean_st": 12.46,
+      "f0_std_st": 2.41
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.16,
+      "abs_f0_mean_st": 0.23,
+      "abs_energy_std_db": 0.26,
+      "rate_rel_err": 0.4219
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.22,
+      "duration_ratio_gen_target": 0.671
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 14,
+    "speaker_top1_margin": 0.0076
+  },
+  {
+    "probe_id": "clone_S4259278700356316_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259278700356316",
+    "gender": "Female",
+    "synth_elapsed_s": 8.439,
+    "rtf": 1.5744,
+    "output_duration_s": 5.36,
+    "asr_transcript": "അത് നിറയ്ക്കുന്നതിനായിട്ട് ചിലവാകുന്നുണ്ട് അതൊരു വലിയ ബുദ്ധിമുട്ട് തന്നെയാണ് ഇന്ന് നേരിടുന്നത്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8739,
+    "speaker_cos_gen_target_real": 0.7105,
+    "feat": {
+      "duration_s": 5.36,
+      "peak": 0.6421,
+      "rms_dbfs": -23.14,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.832,
+      "energy_std_db": 6.19,
+      "f0_mean_hz": 200.95,
+      "f0_mean_st": 11.97,
+      "f0_std_st": 2.12
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.46,
+      "abs_f0_mean_st": 0.55,
+      "abs_energy_std_db": 0.39,
+      "rate_rel_err": 0.1642
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 3.6,
+      "duration_ratio_gen_target": 0.9251
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0075
+  },
+  {
+    "probe_id": "clone_S4259278700356316_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259278700356316",
+    "gender": "Female",
+    "synth_elapsed_s": 7.533,
+    "rtf": 1.5436,
+    "output_duration_s": 4.88,
+    "asr_transcript": "വളരെ സമയലാഭം ഗ്യാസിന് കിട്ടുന്നുണ്ട് അല്ലാതെ അതിനാൽത്തന്നെ കൂടുതൽ പൈസ വളരെ സമയലാഭം ഗ്യാസിന് കിട്ടുന്നുണ�",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.55,
+    "asr_char_sim": 0.7843,
+    "speaker_cos_gen_ref": 0.8402,
+    "speaker_cos_gen_target_real": 0.6752,
+    "feat": {
+      "duration_s": 4.88,
+      "peak": 0.54855,
+      "rms_dbfs": -20.95,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.816,
+      "energy_std_db": 6.16,
+      "f0_mean_hz": 180.72,
+      "f0_mean_st": 10.12,
+      "f0_std_st": 2.31
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.18,
+      "abs_f0_mean_st": 0.32,
+      "abs_energy_std_db": 0.38,
+      "rate_rel_err": 0.2389
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 4.13,
+      "duration_ratio_gen_target": 0.6066
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 2,
+    "speaker_top1_margin": 0.0113
+  },
+  {
+    "probe_id": "clone_S4259451300377433_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Read",
+    "speaker_id": "S4259451300377433",
+    "gender": "Female",
+    "synth_elapsed_s": 6.656,
+    "rtf": 1.4725,
+    "output_duration_s": 4.52,
+    "asr_transcript": "എന്താണെന്ന് വച്ചാൽ ഇപ്പോൾ നാട്ടുവൈദ്യം എന്ന് വച്ചാൽ ഈന്തപ്പഴം വിരകിയത്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0159,
+    "asr_char_sim": 0.9841,
+    "speaker_cos_gen_ref": 0.7793,
+    "speaker_cos_gen_target_real": 0.7063,
+    "feat": {
+      "duration_s": 4.52,
+      "peak": 0.47316,
+      "rms_dbfs": -18.84,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.916,
+      "energy_std_db": 6.5,
+      "f0_mean_hz": 215.64,
+      "f0_mean_st": 13.22,
+      "f0_std_st": 1.76
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.59,
+      "abs_f0_mean_st": 0.05,
+      "abs_energy_std_db": 1.93,
+      "rate_rel_err": 0.3108
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.27,
+      "duration_ratio_gen_target": 0.8608
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 2,
+    "speaker_top1_margin": 0.0023
+  },
+  {
+    "probe_id": "clone_S4259451300377433_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Read",
+    "speaker_id": "S4259451300377433",
+    "gender": "Female",
+    "synth_elapsed_s": 5.118,
+    "rtf": 1.4707,
+    "output_duration_s": 3.48,
+    "asr_transcript": "ചോറും ചമ്മന്തി വടുകുണക്കമേൻ പൊരിച്ചത് ഇതൊക്കെയാണ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0652,
+    "asr_char_sim": 0.9451,
+    "speaker_cos_gen_ref": 0.8843,
+    "speaker_cos_gen_target_real": 0.6824,
+    "feat": {
+      "duration_s": 3.48,
+      "peak": 0.81793,
+      "rms_dbfs": -13.23,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.954,
+      "energy_std_db": 6.09,
+      "f0_mean_hz": 208.3,
+      "f0_mean_st": 12.67,
+      "f0_std_st": 1.16
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.03,
+      "abs_f0_mean_st": 0.01,
+      "abs_energy_std_db": 0.75,
+      "rate_rel_err": 0.5899
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.58,
+      "duration_ratio_gen_target": 0.5879
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0546
+  },
+  {
+    "probe_id": "clone_S4259485400386489_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259485400386489",
+    "gender": "Male",
+    "synth_elapsed_s": 7.41,
+    "rtf": 1.57,
+    "output_duration_s": 4.72,
+    "asr_transcript": "വളം ഇട്ടുകൊടുക്കുക അങ്ങനത്തെ കാര്യങ്ങൾ ഒക്കെ അവളാണ് കൂടുതലായിട്ടും ചെയ്യാറ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.7647,
+    "speaker_cos_gen_target_real": 0.7596,
+    "feat": {
+      "duration_s": 4.72,
+      "peak": 0.40167,
+      "rms_dbfs": -27.44,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.852,
+      "energy_std_db": 6.28,
+      "f0_mean_hz": 129.26,
+      "f0_mean_st": 4.34,
+      "f0_std_st": 1.96
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.48,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.21,
+      "rate_rel_err": 0.4578
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.45,
+      "duration_ratio_gen_target": 1.6033
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0036
+  },
+  {
+    "probe_id": "clone_S4259485400386489_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259485400386489",
+    "gender": "Male",
+    "synth_elapsed_s": 3.443,
+    "rtf": 1.4346,
+    "output_duration_s": 2.4,
+    "asr_transcript": "ഈ മലയാള മനോരമ ദേശാഭിമാനി",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.7973,
+    "speaker_cos_gen_target_real": 0.614,
+    "feat": {
+      "duration_s": 2.4,
+      "peak": 0.2341,
+      "rms_dbfs": -27.46,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.892,
+      "energy_std_db": 6.66,
+      "f0_mean_hz": 135.58,
+      "f0_mean_st": 5.17,
+      "f0_std_st": 1.92
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.2,
+      "abs_f0_mean_st": 0.04,
+      "abs_energy_std_db": 0.18,
+      "rate_rel_err": 0.2637
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.46,
+      "duration_ratio_gen_target": 0.7638
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0765
+  },
+  {
+    "probe_id": "clone_S4259502200366806_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259502200366806",
+    "gender": "Female",
+    "synth_elapsed_s": 6.469,
+    "rtf": 1.6502,
+    "output_duration_s": 3.92,
+    "asr_transcript": "ആ ഒക്കെ ഒക്കെ ഞാൻ ലൊക്കേഷൻ ഒക്കെ ഞാൻ വാട്സ്അപ്പ് ചെയ്യാട്ടോ ഒക്കെ",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1552,
+    "asr_char_sim": 0.8596,
+    "speaker_cos_gen_ref": 0.6979,
+    "speaker_cos_gen_target_real": 0.7044,
+    "feat": {
+      "duration_s": 3.92,
+      "peak": 0.25201,
+      "rms_dbfs": -28.53,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.832,
+      "energy_std_db": 6.32,
+      "f0_mean_hz": 260.61,
+      "f0_mean_st": 16.44,
+      "f0_std_st": 2.33
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.47,
+      "abs_f0_mean_st": 0.12,
+      "abs_energy_std_db": 0.62,
+      "rate_rel_err": 0.4454
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.52,
+      "duration_ratio_gen_target": 1.3311
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0069
+  },
+  {
+    "probe_id": "clone_S4259502200366806_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259502200366806",
+    "gender": "Female",
+    "synth_elapsed_s": 9.962,
+    "rtf": 1.4071,
+    "output_duration_s": 7.08,
+    "asr_transcript": "എങ്ങനെയാണ് ഏത് രീതിയിൽ ആണ് വെക്കണ്ടതെന്നുള്ള ഒരു ടെൻഷൻ നമുക്ക് എപ്പോഴും ഉണ്ടാകും കാരണമെന്ന് വച്ചിട്ടു",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.217,
+    "asr_char_sim": 0.8571,
+    "speaker_cos_gen_ref": 0.8013,
+    "speaker_cos_gen_target_real": 0.7672,
+    "feat": {
+      "duration_s": 7.08,
+      "peak": 0.42094,
+      "rms_dbfs": -26.79,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.797,
+      "energy_std_db": 6.42,
+      "f0_mean_hz": 246.08,
+      "f0_mean_st": 15.55,
+      "f0_std_st": 1.18
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.08,
+      "abs_f0_mean_st": 0.28,
+      "abs_energy_std_db": 0.39,
+      "rate_rel_err": 0.5256
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.12,
+      "duration_ratio_gen_target": 1.7529
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 5,
+    "speaker_top1_margin": 0.0143
+  },
+  {
+    "probe_id": "clone_S4259564300366216_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Read",
+    "speaker_id": "S4259564300366216",
+    "gender": "Male",
+    "synth_elapsed_s": 4.125,
+    "rtf": 1.7779,
+    "output_duration_s": 2.32,
+    "asr_transcript": "ഹായ് ഇന്ന് കാലാവസ്ഥ എങ്ങനെയുണ്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.8017,
+    "speaker_cos_gen_target_real": 0.7145,
+    "feat": {
+      "duration_s": 2.32,
+      "peak": 0.43438,
+      "rms_dbfs": -24.42,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.802,
+      "energy_std_db": 5.24,
+      "f0_mean_hz": 145.68,
+      "f0_mean_st": 6.34,
+      "f0_std_st": 2.47
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.57,
+      "abs_f0_mean_st": 0.13,
+      "abs_energy_std_db": 0.38,
+      "rate_rel_err": 0.0517
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.43,
+      "duration_ratio_gen_target": 0.9416
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 2,
+    "speaker_top1_margin": 0.0224
+  },
+  {
+    "probe_id": "clone_S4259564300366216_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259564300366216",
+    "gender": "Male",
+    "synth_elapsed_s": 6.976,
+    "rtf": 1.4294,
+    "output_duration_s": 4.88,
+    "asr_transcript": "ഇപ്പോൾ രണ്ടു പേർ പിന്നിൽ ആരെങ്കിലും ഉണ്ടെങ്കിൽ ഹെൽമറ്റ് രണ്ടെണ്ണം അറേഞ്ച് ചെയ്യാറുണ്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0128,
+    "asr_char_sim": 0.9935,
+    "speaker_cos_gen_ref": 0.8386,
+    "speaker_cos_gen_target_real": 0.794,
+    "feat": {
+      "duration_s": 4.88,
+      "peak": 0.78465,
+      "rms_dbfs": -18.93,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.836,
+      "energy_std_db": 5.49,
+      "f0_mean_hz": 173.55,
+      "f0_mean_st": 9.19,
+      "f0_std_st": 3.44
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.53,
+      "abs_f0_mean_st": 0.19,
+      "abs_energy_std_db": 0.01,
+      "rate_rel_err": 0.4752
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.74,
+      "duration_ratio_gen_target": 1.2815
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 7,
+    "speaker_top1_margin": 0.0539
+  },
+  {
+    "probe_id": "clone_S4259627600301041_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259627600301041",
+    "gender": "Male",
+    "synth_elapsed_s": 3.073,
+    "rtf": 1.4776,
+    "output_duration_s": 2.08,
+    "asr_transcript": "എനിക്കപ്പോൾ താല്പര്യം ഉള്ള ഒരു ട്രെൻഡ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1765,
+    "asr_char_sim": 0.8529,
+    "speaker_cos_gen_ref": 0.7815,
+    "speaker_cos_gen_target_real": 0.773,
+    "feat": {
+      "duration_s": 2.08,
+      "peak": 0.53708,
+      "rms_dbfs": -20.56,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.923,
+      "energy_std_db": 6.68,
+      "f0_mean_hz": 166.53,
+      "f0_mean_st": 8.8,
+      "f0_std_st": 1.07
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.31,
+      "abs_f0_mean_st": 0.25,
+      "abs_energy_std_db": 1.21,
+      "rate_rel_err": 0.0457
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.82,
+      "duration_ratio_gen_target": 0.9559
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0414
+  },
+  {
+    "probe_id": "clone_S4259627600301041_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259627600301041",
+    "gender": "Male",
+    "synth_elapsed_s": 5.437,
+    "rtf": 1.7425,
+    "output_duration_s": 3.12,
+    "asr_transcript": "ഒൻപത് അഞ്ചായിരത്തി തൊള്ളായിരത്തി തൊണ്ണൂറ്റിയൊന്ന്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1277,
+    "asr_char_sim": 0.9032,
+    "speaker_cos_gen_ref": 0.7585,
+    "speaker_cos_gen_target_real": 0.6319,
+    "feat": {
+      "duration_s": 3.12,
+      "peak": 0.5793,
+      "rms_dbfs": -19.63,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.917,
+      "energy_std_db": 5.94,
+      "f0_mean_hz": 171.18,
+      "f0_mean_st": 9.26,
+      "f0_std_st": 1.21
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.07,
+      "abs_f0_mean_st": 0.15,
+      "abs_energy_std_db": 0.55,
+      "rate_rel_err": 0.149
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.31,
+      "duration_ratio_gen_target": 1.0729
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.1159
+  },
+  {
+    "probe_id": "clone_S4259631200357141_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259631200357141",
+    "gender": "Male",
+    "synth_elapsed_s": 3.199,
+    "rtf": 1.4282,
+    "output_duration_s": 2.24,
+    "asr_transcript": "അവസാന അദ്ദേഹം എന്നെ കാണിക്കുക",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1786,
+    "asr_char_sim": 0.8519,
+    "speaker_cos_gen_ref": 0.7772,
+    "speaker_cos_gen_target_real": 0.6325,
+    "feat": {
+      "duration_s": 2.24,
+      "peak": 0.40649,
+      "rms_dbfs": -25.04,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.866,
+      "energy_std_db": 5.45,
+      "f0_mean_hz": 157.09,
+      "f0_mean_st": 7.78,
+      "f0_std_st": 1.19
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.35,
+      "abs_f0_mean_st": 0.11,
+      "abs_energy_std_db": 0.85,
+      "rate_rel_err": 0.117
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 3.45,
+      "duration_ratio_gen_target": 1.11
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0157
+  },
+  {
+    "probe_id": "clone_S4259631200357141_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259631200357141",
+    "gender": "Male",
+    "synth_elapsed_s": 3.535,
+    "rtf": 1.4254,
+    "output_duration_s": 2.48,
+    "asr_transcript": "സെക്കൻഡ് നമ്മുടെ ഇന്ത്യയിലെ തന്നെ കാശ്മിയാണ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.1351,
+    "asr_char_sim": 0.9091,
+    "speaker_cos_gen_ref": 0.7614,
+    "speaker_cos_gen_target_real": 0.5223,
+    "feat": {
+      "duration_s": 2.48,
+      "peak": 0.3677,
+      "rms_dbfs": -23.35,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.887,
+      "energy_std_db": 6.56,
+      "f0_mean_hz": 141.58,
+      "f0_mean_st": 5.29,
+      "f0_std_st": 4.62
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 4.01,
+      "abs_f0_mean_st": 1.45,
+      "abs_energy_std_db": 0.11,
+      "rate_rel_err": 0.1371
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.56,
+      "duration_ratio_gen_target": 1.1126
+    },
+    "speaker_top1_correct": true,
+    "speaker_top1_rank": 1,
+    "speaker_top1_margin": 0.0208
+  },
+  {
+    "probe_id": "clone_S4259695500301137_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259695500301137",
+    "gender": "Female",
+    "synth_elapsed_s": 5.232,
+    "rtf": 1.7212,
+    "output_duration_s": 3.04,
+    "asr_transcript": "അവരുടെയൊക്കെ മുന്നിൽ ഇപ്പോൾ എനിക്ക് നിവർന്ന് നിൽക്കാൻ പറ്റും",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0,
+    "asr_char_sim": 1.0,
+    "speaker_cos_gen_ref": 0.7464,
+    "speaker_cos_gen_target_real": 0.7029,
+    "feat": {
+      "duration_s": 3.04,
+      "peak": 0.41145,
+      "rms_dbfs": -22.74,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.783,
+      "energy_std_db": 5.8,
+      "f0_mean_hz": 229.82,
+      "f0_mean_st": 14.35,
+      "f0_std_st": 1.35
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.8,
+      "abs_f0_mean_st": 0.27,
+      "abs_energy_std_db": 0.5,
+      "rate_rel_err": 0.222
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 4.04,
+      "duration_ratio_gen_target": 0.7933
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 4,
+    "speaker_top1_margin": 0.0029
+  },
+  {
+    "probe_id": "clone_S4259695500301137_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259695500301137",
+    "gender": "Female",
+    "synth_elapsed_s": 5.368,
+    "rtf": 1.4127,
+    "output_duration_s": 3.8,
+    "asr_transcript": "പിന്നെ പറയുകയാണെങ്കിൽ ത്രക്ക് ഇങ്ങനു പോകാനുള്ള സൗകര്യമുണ്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0926,
+    "asr_char_sim": 0.9259,
+    "speaker_cos_gen_ref": 0.7904,
+    "speaker_cos_gen_target_real": 0.7313,
+    "feat": {
+      "duration_s": 3.8,
+      "peak": 0.41879,
+      "rms_dbfs": -26.79,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.832,
+      "energy_std_db": 5.71,
+      "f0_mean_hz": 230.63,
+      "f0_mean_st": 14.07,
+      "f0_std_st": 3.99
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.8,
+      "abs_f0_mean_st": 0.47,
+      "abs_energy_std_db": 1.02,
+      "rate_rel_err": 0.1382
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 2.87,
+      "duration_ratio_gen_target": 0.7242
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 5,
+    "speaker_top1_margin": 0.0081
+  },
+  {
+    "probe_id": "clone_S4259786000304613_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Read",
+    "speaker_id": "S4259786000304613",
+    "gender": "Female",
+    "synth_elapsed_s": 5.048,
+    "rtf": 1.4341,
+    "output_duration_s": 3.52,
+    "asr_transcript": "നമുക്ക് ബിരിയാനി മതി അവിടത്തെ സ്പെഷ്യൽ ബിരിയാനി അല്ലേ?",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0833,
+    "asr_char_sim": 0.9263,
+    "speaker_cos_gen_ref": 0.7731,
+    "speaker_cos_gen_target_real": 0.6602,
+    "feat": {
+      "duration_s": 3.52,
+      "peak": 0.36422,
+      "rms_dbfs": -24.33,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.869,
+      "energy_std_db": 4.79,
+      "f0_mean_hz": 237.63,
+      "f0_mean_st": 14.93,
+      "f0_std_st": 1.48
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.63,
+      "abs_f0_mean_st": 0.07,
+      "abs_energy_std_db": 0.36,
+      "rate_rel_err": 0.4159
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.41,
+      "duration_ratio_gen_target": 1.6184
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 11,
+    "speaker_top1_margin": 0.0551
+  },
+  {
+    "probe_id": "clone_S4259786000304613_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259786000304613",
+    "gender": "Female",
+    "synth_elapsed_s": 4.87,
+    "rtf": 1.6452,
+    "output_duration_s": 2.96,
+    "asr_transcript": "കാനഡ ഇറ്റലി ജർമ്മണി അമേരിക്ക ദുബായ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0323,
+    "asr_char_sim": 0.9677,
+    "speaker_cos_gen_ref": 0.7427,
+    "speaker_cos_gen_target_real": 0.7676,
+    "feat": {
+      "duration_s": 2.96,
+      "peak": 0.30373,
+      "rms_dbfs": -25.54,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.838,
+      "energy_std_db": 5.98,
+      "f0_mean_hz": 246.76,
+      "f0_mean_st": 15.53,
+      "f0_std_st": 1.97
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 0.02,
+      "abs_f0_mean_st": 0.01,
+      "abs_energy_std_db": 0.46,
+      "rate_rel_err": 0.0057
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 0.84,
+      "duration_ratio_gen_target": 0.9854
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 6,
+    "speaker_top1_margin": 0.0289
+  },
+  {
+    "probe_id": "clone_S4259900100347536_00",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259900100347536",
+    "gender": "Female",
+    "synth_elapsed_s": 4.115,
+    "rtf": 1.3901,
+    "output_duration_s": 2.96,
+    "asr_transcript": "അവർ ചെയ്യുന്നത് പോലെ ഞാൻ അനുകരിച്ച ചെയ്യാറുണ്ട്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.0233,
+    "asr_char_sim": 0.9882,
+    "speaker_cos_gen_ref": 0.8485,
+    "speaker_cos_gen_target_real": 0.7689,
+    "feat": {
+      "duration_s": 2.96,
+      "peak": 0.5612,
+      "rms_dbfs": -18.04,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.858,
+      "energy_std_db": 6.15,
+      "f0_mean_hz": 201.34,
+      "f0_mean_st": 11.73,
+      "f0_std_st": 4.06
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 2.57,
+      "abs_f0_mean_st": 1.04,
+      "abs_energy_std_db": 1.27,
+      "rate_rel_err": 0.0355
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 2.45,
+      "duration_ratio_gen_target": 0.9167
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 6,
+    "speaker_top1_margin": 0.008
+  },
+  {
+    "probe_id": "clone_S4259900100347536_01",
+    "kind": "clone",
+    "model": "indic_mio",
+    "style": "Extempore",
+    "speaker_id": "S4259900100347536",
+    "gender": "Female",
+    "synth_elapsed_s": 7.994,
+    "rtf": 1.5862,
+    "output_duration_s": 5.04,
+    "asr_transcript": "അധികമില്ല എന്ന് പറഞ്ഞിട്ട് ഞാൻ മീറ്റർ റീഡിങ് നോക്കുമ്പോൾ വളരെയധികം കൂടിയിട്ടാന്നുള്ളതാണ്",
+    "asr_got_script": "MALAYALAM",
+    "asr_cer": 0.2,
+    "asr_char_sim": 0.85,
+    "speaker_cos_gen_ref": 0.8411,
+    "speaker_cos_gen_target_real": 0.7088,
+    "feat": {
+      "duration_s": 5.04,
+      "peak": 0.44688,
+      "rms_dbfs": -21.47,
+      "clipped_samples": 0,
+      "speech_frame_ratio": 0.782,
+      "energy_std_db": 6.52,
+      "f0_mean_hz": 192.16,
+      "f0_mean_st": 11.21,
+      "f0_std_st": 2.0
+    },
+    "style_vs_ref": {
+      "abs_f0_std_st": 1.11,
+      "abs_f0_mean_st": 0.34,
+      "abs_energy_std_db": 1.24,
+      "rate_rel_err": 0.022
+    },
+    "style_vs_target_real": {
+      "abs_f0_std_st": 1.13,
+      "duration_ratio_gen_target": 0.9783
+    },
+    "speaker_top1_correct": false,
+    "speaker_top1_rank": 3,
+    "speaker_top1_margin": 0.0331
+  }
+]
