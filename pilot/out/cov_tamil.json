@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 204.88,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_tamil.wav",
+  "output_bytes": 95036,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\tamil_ref.wav",
+  "language": "ta",
+  "text": "போலீஸ் டிபார்ட்மெண்டில் வேலை கிடைச்சுச்சு.",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 1.979,
+    "peak": 0.67618,
+    "peak_dbfs": -3.4,
+    "rms": 0.11616,
+    "rms_dbfs": -18.7,
+    "speech_frame_ratio": 0.837,
+    "clipped_samples": 0
+  }
+}

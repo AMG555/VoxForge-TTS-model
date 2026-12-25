@@ -1,0 +1,29 @@
+name: "Language Benchmark / Recipe"
+description: "Propose or submit a fine-tuning run for one of the 11 IndicF5 languages"
+title: "[Language]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: "IndicF5 Language"
+      options:
+        - "Assamese (as)"
+        - "Bengali (bn)"
+        - "Gujarati (gu)"
+        - "Hindi (hi)"
+        - "Kannada (kn)"
+        - "Malayalam (ml)"
+        - "Marathi (mr)"
+        - "Odia (or)"
+        - "Punjabi (pa)"
+        - "Tamil (ta)"
+        - "Telugu (te)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details (ASR grader, slice size, GPU budget, or benchmark findings)"
+    validations:
+      required: true

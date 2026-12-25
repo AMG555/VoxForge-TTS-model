@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 297.14,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_bengali.wav",
+  "output_bytes": 124604,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\bengali_ref.wav",
+  "language": "bn",
+  "text": "খুশির খবরটা শুনে তার চোখ দুটো জ্বলজ্বল করে উঠল।",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.595,
+    "peak": 0.66974,
+    "peak_dbfs": -3.48,
+    "rms": 0.12719,
+    "rms_dbfs": -17.91,
+    "speech_frame_ratio": 0.853,
+    "clipped_samples": 0
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "started_at": "2026-12-24T10:06:26.371987+00:00",
+  "args": {
+    "workdir": "/content/voxforge-smoke",
+    "train_dir": null,
+    "base_repo": "Aditya02/IndicF5",
+    "base_dir": null,
+    "language": "Malayalam",
+    "train_clips": 12,
+    "eval_clips": 4,
+    "phase1_steps": 2,
+    "total_steps": 4,
+    "max_minutes_phase": 8.0,
+    "sample_batch_size": 2,
+    "grad_accum": 2,
+    "lr": 1e-05,
+    "warmup_steps": 2,
+    "seed": 666,
+    "amp": "bf16",
+    "dry_run": false,
+    "token_provided": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu_name": "Tesla T4",
+    "total_vram_gb": 14.56
+  },
+  "stages": {
+    "repo": {
+      "repo": "https://github.com/ai4bharat/IndicF5.git",
+      "commit": "13f7c4d627cc10111aea8fe9c0039462cacacdc7"
+    },
+    "fetch_train": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/fetch_slice.py",
+        "--source",
+        "rasa-rows",
+        "--kind",
+        "rasa",
+        "--dataset",
+        "ai4bharat/Rasa",
+        "--config",
+        "Malayalam",
+        "--split",
+        "train",
+        "--language",
+        "Malayalam",
+        "--out",
+        "/content/voxforge-smoke/data/malayalam_rasa_train",
+        "--max-clips",
+        "12",
+        "--scan-pages",
+        "4",
+        "--min-duration",
+        "2.0",
+        "--max-duration",
+        "8.0",
+        "--styles",
+        "HAPPY,ANGER,SAD,FEAR,SURPRISE,DISGUST,CONV,NEWS,WIKI,BOOK",
+        "--seed",
+        "666",
+        "--require-full"
+      ],
+      "returncode": 0,
+      "elapsed_s": 7.0
+    },
+    "fetch_eval": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/fetch_slice.py",
+        "--source",
+        "rasa-rows",
+        "--kind",
+        "rasa",
+        "--dataset",
+        "ai4bharat/Rasa",
+        "--config",
+        "Malayalam",
+        "--split",
+        "test",
+        "--language",
+        "Malayalam",
+        "--out",
+        "/content/voxforge-smoke/data/malayalam_rasa_eval",
+        "--max-clips",
+        "4",
+        "--scan-pages",
+        "2",
+        "--min-duration",
+        "2.0",
+        "--max-duration",
+        "8.0",
+        "--exclude-text-hashes",
+        "/content/voxforge-smoke/data/malayalam_rasa_train/metadata.jsonl",
+        "--seed",
+        "667",
+        "--require-full"
+      ],
+      "returncode": 0,
+      "elapsed_s": 4.14
+    },
+    "prepare_train": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/prepare_dataset.py",
+        "--input",
+        "/content/voxforge-smoke/data/malayalam_rasa_train",
+        "--out",
+        "/content/voxforge-smoke/prepared/train"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.55
+    },
+    "prepare_eval": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/prepare_dataset.py",
+        "--input",
+        "/content/voxforge-smoke/data/malayalam_rasa_eval",
+        "--out",
+        "/content/voxforge-smoke/prepared/eval",
+        "--exclude-metadata",
+        "/content/voxforge-smoke/prepared/train/metadata.jsonl"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.5
+    },
+    "train_phase1": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/indicf5_finetune.py",
+        "--f5-src",
+        "/content/voxforge-smoke/IndicF5",
+        "--data-dir",
+        "/content/voxforge-smoke/prepared/train",
+        "--output-dir",
+        "/content/voxforge-smoke/run",
+        "--vocab",
+        "/content/voxforge-smoke/base_model/checkpoints/vocab.txt",
+        "--batch-size-type",
+        "sample",
+        "--sample-batch-size",
+        "2",
+        "--grad-accum",
+        "2",
+        "--lr",
+        "1e-05",
+        "--warmup-steps",
+        "2",
+        "--amp",
+        "bf16",
+        "--grad-checkpointing",
+        "--ema",
+        "--seed",
+        "666",
+        "--schedule-steps",
+        "4",
+        "--max-minutes",
+        "8.0",
+        "--init-safetensors",
+        "/content/voxforge-smoke/base_model/model.safetensors",
+        "--max-steps",
+        "2",
+        "--save-every",
+        "0"
+      ],
+      "returncode": 0,
+      "elapsed_s": 194.35
+    },
+    "train_phase2_resume": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/indicf5_finetune.py",
+        "--f5-src",
+        "/content/voxforge-smoke/IndicF5",
+        "--data-dir",
+        "/content/voxforge-smoke/prepared/train",
+        "--output-dir",
+        "/content/voxforge-smoke/run",
+        "--vocab",
+        "/content/voxforge-smoke/base_model/checkpoints/vocab.txt",
+        "--batch-size-type",
+        "sample",
+        "--sample-batch-size",
+        "2",
+        "--grad-accum",
+        "2",
+        "--lr",
+        "1e-05",
+        "--warmup-steps",
+        "2",
+        "--amp",
+        "bf16",
+        "--grad-checkpointing",
+        "--ema",
+        "--seed",
+        "666",
+        "--schedule-steps",
+        "4",
+        "--max-minutes",
+        "8.0",
+        "--resume",
+        "--max-steps",
+        "4",
+        "--save-every",
+        "0"
+      ],
+      "returncode": 0,
+      "elapsed_s": 217.11
+    },
+    "export": {
+      "cmd": [
+        "/usr/bin/python3",
+        "/content/train/export_indicf5.py",
+        "--checkpoint",
+        "/content/voxforge-smoke/run/model_last.pt",
+        "--base-dir",
+        "/content/voxforge-smoke/base_model",
+        "--out-dir",
+        "/content/voxforge-smoke/export",
+        "--weights",
+        "online"
+      ],
+      "returncode": 0,
+      "elapsed_s": 106.51
+    }
+  },
+  "base_model": {
+    "repo_id": "Aditya02/IndicF5",
+    "repo_sha": "2e5d2a01831de19cad0255fb4ce89e0fcd2c377e",
+    "source": "existing_dir",
+    "base_dir": "/content/voxforge-smoke/base_model",
+    "model_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+    "model_bytes": 1402789408,
+    "matches_known_base_sha256": true,
+    "license_warning": "Official AI4Bharat/IndicF5 is gated MIT; datasets are CC-BY-4.0. Confirm weight provenance before release."
+  },
+  "data": {
+    "train": {
+      "input_dir": "/content/voxforge-smoke/data/malayalam_rasa_train",
+      "out_dir": "/content/voxforge-smoke/prepared/train",
+      "input_rows": 12,
+      "rows": 12,
+      "dropped": {},
+      "exclusion_filter": {
+        "exclude_metadata": null,
+        "exclude_text_hashes": 0,
+        "exclude_speaker_overlap": false,
+        "exclude_speakers": 0
+      },
+      "total_seconds": 60.93,
+      "total_hours": 0.0169,
+      "duration_s": {
+        "min": 2.291,
+        "max": 7.752,
+        "mean": 5.078
+      },
+      "unique_texts": 12,
+      "unique_speakers": 1,
+      "unique_districts": 0,
+      "unique_states": 0,
+      "styles": {
+        "ANGER": 2,
+        "BOOK": 2,
+        "CONV": 1,
+        "DISGUST": 1,
+        "FEAR": 1,
+        "HAPPY": 1,
+        "NEWS": 1,
+        "SAD": 1,
+        "SURPRISE": 1,
+        "WIKI": 1
+      },
+      "genders": {
+        "Female": 12
+      },
+      "languages": {
+        "Malayalam": 12
+      },
+      "text_chars": {
+        "min": 30,
+        "max": 126,
+        "mean": 76.8
+      },
+      "source_datasets": [
+        "ai4bharat/Rasa"
+      ],
+      "source_shards": [
+        "rows-api"
+      ],
+      "sample_rate": 24000,
+      "channels": 1,
+      "f5_layout": {
+        "raw_dir": "/content/voxforge-smoke/prepared/train/raw",
+        "duration_json": "/content/voxforge-smoke/prepared/train/duration.json",
+        "columns": [
+          "audio_path",
+          "text",
+          "duration"
+        ]
+      },
+      "metadata_sha256": "9450970e723ebd9201dd8d6a45e0e8ff388c5790e0a1c202bae23ddd958021ef"
+    },
+    "eval": {
+      "input_dir": "/content/voxforge-smoke/data/malayalam_rasa_eval",
+      "out_dir": "/content/voxforge-smoke/prepared/eval",
+      "input_rows": 4,
+      "rows": 4,
+      "dropped": {},
+      "exclusion_filter": {
+        "exclude_metadata": "/content/voxforge-smoke/prepared/train/metadata.jsonl",
+        "exclude_text_hashes": 12,
+        "exclude_speaker_overlap": false,
+        "exclude_speakers": 1
+      },
+      "total_seconds": 17.59,
+      "total_hours": 0.0049,
+      "duration_s": {
+        "min": 2.291,
+        "max": 7.747,
+        "mean": 4.398
+      },
+      "unique_texts": 4,
+      "unique_speakers": 1,
+      "unique_districts": 0,
+      "unique_states": 0,
+      "styles": {
+        "ALEXA": 1,
+        "ANGER": 1,
+        "BOOK": 1,
+        "CONV": 1
+      },
+      "genders": {
+        "Female": 4
+      },
+      "languages": {
+        "Malayalam": 4
+      },
+      "text_chars": {
+        "min": 36,
+        "max": 118,
+        "mean": 71.2
+      },
+      "source_datasets": [
+        "ai4bharat/Rasa"
+      ],
+      "source_shards": [
+        "rows-api"
+      ],
+      "sample_rate": 24000,
+      "channels": 1,
+      "f5_layout": {
+        "raw_dir": "/content/voxforge-smoke/prepared/eval/raw",
+        "duration_json": "/content/voxforge-smoke/prepared/eval/duration.json",
+        "columns": [
+          "audio_path",
+          "text",
+          "duration"
+        ]
+      },
+      "metadata_sha256": "c63ccbb666364676d82e646079902055b79475967a58e3647ee67427a33602b2"
+    }
+  },
+  "train": {
+    "phase1_summary": {
+      "status": "ok",
+      "stop_reason": "max_steps",
+      "device": "cuda",
+      "gpu_name": "Tesla T4",
+      "total_vram_gb": 14.56,
+      "start_step": 0,
+      "end_step": 2,
+      "start_micro_batches": 0,
+      "end_micro_batches": 4,
+      "new_steps": 2,
+      "max_steps": 2,
+      "schedule_steps": 4,
+      "invocation_elapsed_s": 180.81,
+      "cumulative_train_elapsed_s": 180.81,
+      "sec_per_step": 90.407,
+      "peak_vram_alloc_gb": 7.585,
+      "peak_vram_reserved_gb": 7.971,
+      "first_step_loss": 0.4393793046474457,
+      "last_step_loss": 0.4277437925338745,
+      "losses": [
+        0.4393793046474457,
+        0.4277437925338745
+      ],
+      "nonfinite_losses": 0,
+      "amp_skipped_steps": 0,
+      "skipped_large_batches": 0,
+      "amp": "bf16",
+      "grad_checkpointing": true,
+      "ema": true,
+      "init": {
+        "path": "/content/voxforge-smoke/base_model/model.safetensors",
+        "source_tensor_keys": 447,
+        "loaded_transformer_keys": 364,
+        "skipped_non_transformer_keys": 83
+      },
+      "resumed_from": null,
+      "data": {
+        "rows_metadata": 12,
+        "rows_usable": 12,
+        "dropped": {
+          "missing_wav": 0,
+          "duration_out_of_range": 0
+        },
+        "total_hours": 0.0169,
+        "unique_speakers": 1,
+        "unique_styles": 10,
+        "unique_languages": 1
+      },
+      "checkpoint": "/content/voxforge-smoke/run/model_last.pt",
+      "config": {
+        "f5_src": "/content/voxforge-smoke/IndicF5",
+        "data_dir": "/content/voxforge-smoke/prepared/train",
+        "output_dir": "/content/voxforge-smoke/run",
+        "vocab": "/content/voxforge-smoke/base_model/checkpoints/vocab.txt",
+        "init_safetensors": "/content/voxforge-smoke/base_model/model.safetensors",
+        "init_ckpt": null,
+        "resume": false,
+        "max_steps": 2,
+        "schedule_steps": 4,
+        "max_minutes": 8.0,
+        "save_every": 0,
+        "batch_size_type": "sample",
+        "sample_batch_size": 2,
+        "batch_frames": 3200,
+        "max_samples": 8,
+        "max_batch_frames": 38000,
+        "grad_accum": 2,
+        "max_duration": 8.0,
+        "min_duration": 0.4,
+        "lr": 1e-05,
+        "warmup_steps": 2,
+        "min_lr_ratio": 0.1,
+        "max_grad_norm": 1.0,
+        "amp": "bf16",
+        "grad_checkpointing": true,
+        "ema": true,
+        "seed": 666,
+        "dim": 1024,
+        "depth": 22,
+        "heads": 16,
+        "ff_mult": 2,
+        "text_dim": 512,
+        "conv_layers": 4,
+        "mel_dim": 100,
+        "hop_length": 256,
+        "n_fft": 1024,
+        "win_length": 1024,
+        "sample_rate": 24000
+      }
+    },
+    "phase2_summary": {
+      "status": "ok",
+      "stop_reason": "max_steps",
+      "device": "cuda",
+      "gpu_name": "Tesla T4",
+      "total_vram_gb": 14.56,
+      "start_step": 2,
+      "end_step": 4,
+      "start_micro_batches": 4,
+      "end_micro_batches": 8,
+      "new_steps": 2,
+      "max_steps": 4,
+      "schedule_steps": 4,
+      "invocation_elapsed_s": 177.4,
+      "cumulative_train_elapsed_s": 183.76,
+      "sec_per_step": 88.7,
+      "peak_vram_alloc_gb": 7.581,
+      "peak_vram_reserved_gb": 7.732,
+      "first_step_loss": 1.5280168056488037,
+      "last_step_loss": 0.7939170002937317,
+      "losses": [
+        1.5280168056488037,
+        0.7939170002937317
+      ],
+      "nonfinite_losses": 0,
+      "amp_skipped_steps": 0,
+      "skipped_large_batches": 0,
+      "amp": "bf16",
+      "grad_checkpointing": true,
+      "ema": true,
+      "init": {
+        "resumed_from": "/content/voxforge-smoke/run/model_last.pt",
+        "resume_step": 2
+      },
+      "resumed_from": "/content/voxforge-smoke/run/model_last.pt",
+      "data": {
+        "rows_metadata": 12,
+        "rows_usable": 12,
+        "dropped": {
+          "missing_wav": 0,
+          "duration_out_of_range": 0
+        },
+        "total_hours": 0.0169,
+        "unique_speakers": 1,
+        "unique_styles": 10,
+        "unique_languages": 1
+      },
+      "checkpoint": "/content/voxforge-smoke/run/model_last.pt",
+      "config": {
+        "f5_src": "/content/voxforge-smoke/IndicF5",
+        "data_dir": "/content/voxforge-smoke/prepared/train",
+        "output_dir": "/content/voxforge-smoke/run",
+        "vocab": "/content/voxforge-smoke/base_model/checkpoints/vocab.txt",
+        "init_safetensors": null,
+        "init_ckpt": null,
+        "resume": true,
+        "max_steps": 4,
+        "schedule_steps": 4,
+        "max_minutes": 8.0,
+        "save_every": 0,
+        "batch_size_type": "sample",
+        "sample_batch_size": 2,
+        "batch_frames": 3200,
+        "max_samples": 8,
+        "max_batch_frames": 38000,
+        "grad_accum": 2,
+        "max_duration": 8.0,
+        "min_duration": 0.4,
+        "lr": 1e-05,
+        "warmup_steps": 2,
+        "min_lr_ratio": 0.1,
+        "max_grad_norm": 1.0,
+        "amp": "bf16",
+        "grad_checkpointing": true,
+        "ema": true,
+        "seed": 666,
+        "dim": 1024,
+        "depth": 22,
+        "heads": 16,
+        "ff_mult": 2,
+        "text_dim": 512,
+        "conv_layers": 4,
+        "mel_dim": 100,
+        "hop_length": 256,
+        "n_fft": 1024,
+        "win_length": 1024,
+        "sample_rate": 24000
+      }
+    },
+    "resume_verified": true
+  },
+  "training_gates": {
+    "passed": true,
+    "errors": []
+  },
+  "export": {
+    "created_at": "2026-12-24T10:14:47.742929+00:00",
+    "exported_for": "VoxForge IndicF5 sidecar (config.json + checkpoints/vocab.txt + model.safetensors)",
+    "base_dir": "/content/voxforge-smoke/base_model",
+    "base_safetensors_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+    "base_config_sha256": "9d2bc0d96078b6914e9d77d3b7236c473fa11220a12b7ac0e3fdd148d0533591",
+    "base_vocab_sha256": "d3a5ff6aac12ea4fb50628a66a97b20c1e83b9e5ca356e5afae17b511cda96df",
+    "checkpoint": "/content/voxforge-smoke/run/model_last.pt",
+    "checkpoint_sha256": "d64955d2cd3917a113e6b541718ea40abda9c4593551a04b85b27e27d7484a34",
+    "checkpoint_step": 4,
+    "checkpoint_train_elapsed_s": 13.497045695999986,
+    "weights_source": "model_state_dict",
+    "transformer_keys": 364,
+    "non_transformer_keys_copied": 83,
+    "total_output_keys": 447,
+    "output_safetensors_sha256": "bdfcd61ef2dc12048abf9570de1494cadaa0b4397a73599afcfb9bc7668ce0ce",
+    "output_safetensors_bytes": 1402789408,
+    "license_warning": "Do not release weights until the IndicF5 weight license/provenance chain is confirmed with AI4Bharat; datasets Rasa/IndicVoices-R/IndicVoices/Vaani are CC-BY-4.0 and need attribution."
+  },
+  "finished_at": "2026-12-24T10:15:24.200127+00:00",
+  "stage_elapsed_s": {
+    "repo": 0.0,
+    "fetch_train": 7.0,
+    "fetch_eval": 4.14,
+    "prepare_train": 1.55,
+    "prepare_eval": 1.5,
+    "train_phase1": 194.35,
+    "train_phase2_resume": 217.11,
+    "export": 106.51
+  },
+  "total_elapsed_s": 532.2
+}

@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 243.78,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_assamese.wav",
+  "output_bytes": 140348,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\assamese_ref.wav",
+  "language": "as",
+  "text": "মই তাইক ফূৰ্তিতে ৰাস্তাত নাচি থকা দেখিছিলোঁ",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.923,
+    "peak": 0.89124,
+    "peak_dbfs": -1.0,
+    "rms": 0.12629,
+    "rms_dbfs": -17.97,
+    "speech_frame_ratio": 0.733,
+    "clipped_samples": 0
+  }
+}

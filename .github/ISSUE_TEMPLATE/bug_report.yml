@@ -1,0 +1,37 @@
+name: "Bug Report"
+description: "Report a bug in slicing, training, export, or evaluation scripts"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: "What happened?"
+      description: "Describe the error and the exact command you ran."
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: "Hardware & Environment"
+      placeholder: "e.g., Colab Tesla T4 15 GB, PyTorch 2.14.1+cu130, Python 3.11"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Pipeline Stage"
+      options:
+        - "Slice manifest / fetch_slice.py"
+        - "Dataset prep / prepare_dataset.py"
+        - "Fine-tuning / indicf5_finetune.py"
+        - "Export / export_indicf5.py"
+        - "Colab smoke / colab_smoke.py"
+        - "Evaluation / pilot scripts"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / Traceback (redact tokens!)"
+      render: shell

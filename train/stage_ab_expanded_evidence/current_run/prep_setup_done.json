@@ -1,0 +1,30 @@
+{
+  "steps": {
+    "pip": {
+      "ok": true,
+      "elapsed_s": 101.8
+    },
+    "indicf5_clone": {
+      "ok": true,
+      "rev": "13f7c4d627cc10111aea8fe9c0039462cacacdc7"
+    },
+    "base_model": {
+      "ok": true,
+      "sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+      "elapsed_s": 34.5
+    },
+    "vegam": {
+      "ok": true,
+      "elapsed_s": 16.7,
+      "model_bytes": 784900980
+    },
+    "vocos": {
+      "ok": true,
+      "config": "/root/.cache/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml",
+      "weights": "/root/.cache/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin",
+      "config_sha": "da9033922f969a47f0c160010226919e59f27761fd5066f3828d46de6650b0fc",
+      "weights_sha": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a"
+    }
+  },
+  "ok": true
+}

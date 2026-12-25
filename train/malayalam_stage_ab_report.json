@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-24",
+  "status": "ok",
+  "verdict": "Bounded pipeline run succeeded (150 steps, bf16, export loads in sidecar). Held-out evaluation on 36 probe pairs shows no measurable clone/style improvement over the official base; several tiny metrics moved slightly worse. Do not claim quality improvement from this run.",
+  "run": {
+    "platform": "Google Colab free Tesla T4 (14.56 GiB), torch 2.14.1+cu130, CUDA 13.0",
+    "base_model": "AI4Bharat/IndicF5 official revision fb652a96e508091045890dae5bb99fe511facbcf, model.safetensors SHA-256 ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+    "upstream_source_commit": "13f7c4d627cc10111aea8fe9c0039462cacacdc7",
+    "status": "ok",
+    "stop_reason": "max_steps",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "total_vram_gb": 14.56,
+    "params": 337096804,
+    "vocab_size": 2545,
+    "start_step": 0,
+    "end_step": 150,
+    "start_micro_batches": 0,
+    "end_micro_batches": 300,
+    "new_steps": 150,
+    "max_steps": 150,
+    "schedule_steps": 150,
+    "invocation_elapsed_s": 432.66,
+    "cumulative_train_elapsed_s": 432.66,
+    "sec_per_step_including_checkpoint_write": 2.884,
+    "pure_step_time": {
+      "n": 150,
+      "mean_s": 2.674,
+      "median_s": 2.631,
+      "min_s": 1.669,
+      "max_s": 5.221,
+      "sum_s": 401.1
+    },
+    "peak_vram_alloc_gb": 7.613,
+    "peak_vram_reserved_gb": 9.016,
+    "amp": "bf16",
+    "grad_checkpointing": true,
+    "ema": true,
+    "save_every": 0,
+    "seed": 666,
+    "nonfinite_losses": 0,
+    "amp_skipped_steps": 0,
+    "skipped_large_batches": 0,
+    "losses": {
+      "first": 0.500234,
+      "last": 0.516084,
+      "mean": 0.6123,
+      "median": 0.5401,
+      "min": 0.378135,
+      "max": 2.203242,
+      "first_25_mean": 0.6157,
+      "mid_25_mean": 0.6126,
+      "last_25_mean": 0.5799
+    },
+    "args": {
+      "batch_size_type": "sample",
+      "sample_batch_size": 2,
+      "grad_accum": 2,
+      "max_duration": 10.0,
+      "lr": 1e-05,
+      "warmup_steps": 20,
+      "min_lr_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "amp": "bf16",
+      "grad_checkpointing": true,
+      "ema": true,
+      "save_every": 0,
+      "seed": 666,
+      "max_minutes": 25.0
+    },
+    "trainer_metadata": {
+      "rows_metadata": 721,
+      "rows_usable": 721,
+      "dropped": {"missing_wav": 0, "duration_out_of_range": 0},
+      "total_hours": 1.1304,
+      "unique_speakers": 132,
+      "unique_styles": 12,
+      "unique_language_tags": ["Malayalam", "ml"],
+      "language_tag_note": "Both tags are Malayalam (IndicVoices-R uses 'ml', Rasa uses 'Malayalam'); trainer loaded all 721 rows."
+    },
+    "data_detail": {
+      "stage_a_indicvoices_r": {"clips": 321, "hours": 0.5848, "speakers": 130, "styles": ["Extempore", "Read"], "shards": "train shards 0/1/2, text-deduped, max 4 clips/speaker"},
+      "stage_b_rasa": {"clips": 400, "hours": 0.5456, "voices": 2, "styles": 10, "shards": "train shards 0+28, 194 M / 206 F; per-style counts ANGER 30, BOOK 52, CONV 88, DISGUST 22, FEAR 34, HAPPY 17, NEWS 45, SAD 28, SURPRISE 22, WIKI 62"}
+    },
+    "init": {
+      "source_tensor_keys": 447,
+      "loaded_transformer_keys": 364,
+      "skipped_non_transformer_keys": 83
+    },
+    "checkpoint": {
+      "path": "/content/voxforge-ml/runs/malayalam-stage-ab/model_last.pt",
+      "bytes": 5394120264,
+      "sha256": "a54b5d5bbf8d0e4e7417d057555abe04a981661c1dab4dc08c701d8fa09b922c",
+      "step": 150
+    },
+    "export": {
+      "weights_source": "ema_model_state_dict",
+      "base_safetensors_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+      "base_config_sha256": "9d2bc0d96078b6914e9d77d3b7236c473fa11220a12b7ac0e3fdd148d0533591",
+      "base_vocab_sha256": "d3a5ff6aac12ea4fb50628a66a97b20c1e83b9e5ca356e5afae17b511cda96df",
+      "transformer_keys": 364,
+      "non_transformer_keys_copied": 83,
+      "total_output_keys": 447,
+      "out_safetensors_bytes": 1402789408,
+      "out_safetensors_sha256": "d36259f04df98152732b9cb5243c773e0f5e11316e17cf9d38ae22dc2cba0247",
+      "license_warning": "Do not release weights until the IndicF5 weight license/provenance chain is confirmed with AI4Bharat; datasets Rasa/IndicVoices-R/IndicVoices/Vaani are CC-BY-4.0 and need attribution."
+    }
+  },
+  "evaluation": {
+    "design": {
+      "clone_probes": 16,
+      "clone_source": "Malayalam IndicVoices-R test, 16 speakers (8 F / 8 M), 2 clips/speaker; clip A reference, clip B text target; speaker- and text-disjoint from Stage A.",
+      "style_probes": 20,
+      "style_source": "Rasa Malayalam test, 10 styles x 2 Rasa voices; clip A reference in same style/voice, clip B text target; sentence-disjoint from Stage B. Rasa voices are seen in Stage B (not speaker-disjoint).",
+      "probe_pairs_total": 36,
+      "synthesis": "VoxForge neural_sidecar.py (SHA-256 ba1bd0e56a9cf01ee24df888efb4d73def9590a412bc64b83bf09e86bdb8fcf5) loaded base_model and exports/malayalam-stage-ab separately; identical request payloads (text, reference audio/transcript, language ml, seed 1234); IndicF5 inline runtime default NFE 32. 36/36 status 200 for both models, 0 failures, 0 identical WAV hashes.",
+      "grading": "ASR: faster-whisper smcproject/vegam-whisper-medium-ml-int8 on CUDA int8 (same Malayalam ASR as pilot/VoxForge Malayalam path). Speaker: Resemblyzer VoiceEncoder on CUDA. Prosody: librosa.yin 16 kHz F0 and 20 ms RMS energy. CER over normalized Malayalam Unicode text (punctuation/ZWJ stripped)."
+    },
+    "summary": {
+      "base": {
+        "all": {"n": 36, "asr_cer_mean": 0.1484, "asr_char_sim_mean": 0.902, "speaker_cos_gen_ref_mean": 0.8794, "speaker_cos_gen_target_real_mean": 0.8219, "duration_s_mean": 5.77, "f0_std_st_mean": 2.7867, "energy_std_db_mean": 5.8958, "style_vs_ref_abs_f0_std_st": 0.5397, "style_vs_ref_abs_f0_mean_st": 0.9114, "style_vs_ref_abs_energy_std_db": 0.6267, "style_vs_ref_rate_rel_err": 0.4661, "clipped_clips": 0, "non_malayalam_script_clips": 0},
+        "clone": {"n": 16, "asr_cer_mean": 0.2375, "asr_char_sim_mean": 0.8417, "speaker_cos_gen_ref_mean": 0.8809, "speaker_cos_gen_target_real_mean": 0.7725, "duration_s_mean": 6.4885, "f0_std_st_mean": 2.2188, "energy_std_db_mean": 5.9675, "style_vs_ref_abs_f0_std_st": 0.6063, "style_vs_ref_abs_f0_mean_st": 0.73, "style_vs_ref_abs_energy_std_db": 0.7719, "style_vs_ref_rate_rel_err": 0.4158, "clipped_clips": 0, "non_malayalam_script_clips": 0},
+        "style": {"n": 20, "asr_cer_mean": 0.0772, "asr_char_sim_mean": 0.9503, "speaker_cos_gen_ref_mean": 0.8782, "speaker_cos_gen_target_real_mean": 0.8613, "duration_s_mean": 5.1952, "f0_std_st_mean": 3.241, "energy_std_db_mean": 5.8385, "style_vs_ref_abs_f0_std_st": 0.4865, "style_vs_ref_abs_f0_mean_st": 1.0565, "style_vs_ref_abs_energy_std_db": 0.5105, "style_vs_ref_rate_rel_err": 0.5064, "clipped_clips": 0, "non_malayalam_script_clips": 0}
+      },
+      "finetuned": {
+        "all": {"n": 36, "asr_cer_mean": 0.1485, "asr_char_sim_mean": 0.9026, "speaker_cos_gen_ref_mean": 0.8757, "speaker_cos_gen_target_real_mean": 0.8209, "duration_s_mean": 5.7967, "f0_std_st_mean": 2.9603, "energy_std_db_mean": 5.8497, "style_vs_ref_abs_f0_std_st": 0.6461, "style_vs_ref_abs_f0_mean_st": 1.0072, "style_vs_ref_abs_energy_std_db": 0.6089, "style_vs_ref_rate_rel_err": 0.4687, "clipped_clips": 0, "non_malayalam_script_clips": 0},
+        "clone": {"n": 16, "asr_cer_mean": 0.2325, "asr_char_sim_mean": 0.8457, "speaker_cos_gen_ref_mean": 0.8765, "speaker_cos_gen_target_real_mean": 0.769, "duration_s_mean": 6.496, "f0_std_st_mean": 2.3638, "energy_std_db_mean": 5.8762, "style_vs_ref_abs_f0_std_st": 0.7987, "style_vs_ref_abs_f0_mean_st": 0.73, "style_vs_ref_abs_energy_std_db": 0.6819, "style_vs_ref_rate_rel_err": 0.4161, "clipped_clips": 0, "non_malayalam_script_clips": 0},
+        "style": {"n": 20, "asr_cer_mean": 0.0812, "asr_char_sim_mean": 0.9481, "speaker_cos_gen_ref_mean": 0.8751, "speaker_cos_gen_target_real_mean": 0.8624, "duration_s_mean": 5.2372, "f0_std_st_mean": 3.4375, "energy_std_db_mean": 5.8285, "style_vs_ref_abs_f0_std_st": 0.524, "style_vs_ref_abs_f0_mean_st": 1.229, "style_vs_ref_abs_energy_std_db": 0.5505, "style_vs_ref_rate_rel_err": 0.5108, "clipped_clips": 0, "non_malayalam_script_clips": 0}
+      }
+    },
+    "paired_deltas": {
+      "all": {"n_pairs": 36, "delta_asr_cer": 0.0001, "delta_asr_char_sim": 0.0005, "delta_speaker_cos_gen_ref": -0.0037, "delta_speaker_cos_gen_target_real": -0.001, "improved_asr_cer_pairs": 10, "improved_speaker_cos_pairs": 14, "delta_style_abs_f0_std_st": 0.1064, "delta_style_abs_f0_mean_st": 0.0958, "delta_style_abs_energy_std_db": -0.0178},
+      "clone": {"n_pairs": 16, "delta_asr_cer": -0.0049, "ci95": [-0.0133, 0.0036], "delta_asr_char_sim": 0.0039, "ci95_char_sim": [-0.0043, 0.0115], "delta_speaker_cos_gen_ref": -0.0044, "ci95_speaker_cos_gen_ref": [-0.0089, -0.0002], "delta_speaker_cos_gen_target_real": -0.0035, "ci95_speaker_cos_gen_target_real": [-0.0091, 0.002], "improved_asr_cer_pairs": 7, "improved_speaker_cos_pairs": 6, "delta_style_abs_f0_std_st": 0.1925, "ci95_style_abs_f0_std_st": [0.0037, 0.4087], "delta_style_abs_f0_mean_st": 0.0, "ci95_style_abs_f0_mean_st": [-0.1594, 0.1719], "delta_style_abs_energy_std_db": -0.09, "ci95_style_abs_energy_std_db": [-0.2844, 0.0725], "delta_style_rate_rel_err": 0.0003, "ci95_style_rate_rel_err": [-0.0011, 0.0016]},
+      "style": {"n_pairs": 20, "delta_asr_cer": 0.004, "ci95": [-0.0053, 0.0128], "delta_asr_char_sim": -0.0022, "ci95_char_sim": [-0.0084, 0.0039], "delta_speaker_cos_gen_ref": -0.0032, "ci95_speaker_cos_gen_ref": [-0.0062, -0.0003], "delta_speaker_cos_gen_target_real": 0.001, "ci95_speaker_cos_gen_target_real": [-0.0028, 0.0052], "improved_asr_cer_pairs": 3, "improved_speaker_cos_pairs": 8, "delta_style_abs_f0_std_st": 0.0375, "ci95_style_abs_f0_std_st": [-0.1165, 0.2005], "delta_style_abs_f0_mean_st": 0.1725, "ci95_style_abs_f0_mean_st": [0.0345, 0.309], "delta_style_abs_energy_std_db": 0.04, "ci95_style_abs_energy_std_db": [-0.089, 0.159], "delta_style_rate_rel_err": 0.0044, "ci95_style_rate_rel_err": [0.0001, 0.0125]}
+    },
+    "synthesis_timing": {"base_mean_s": 15.81, "finetuned_mean_s": 16.17, "note": "Wall time varied with Colab load and shared GPU; not a model-speed benchmark."},
+    "per_style": {
+      "ANGER": {"base_cer": 0.1421, "ft_cer": 0.1421, "base_speaker_cos": 0.9424, "ft_speaker_cos": 0.9397, "base_abs_f0_std_st": 0.165, "ft_abs_f0_std_st": 0.51},
+      "BOOK": {"base_cer": 0.1465, "ft_cer": 0.1729, "base_speaker_cos": 0.8664, "ft_speaker_cos": 0.8648, "base_abs_f0_std_st": 0.19, "ft_abs_f0_std_st": 0.285},
+      "CONV": {"base_cer": 0.1081, "ft_cer": 0.1081, "base_speaker_cos": 0.8369, "ft_speaker_cos": 0.8385, "base_abs_f0_std_st": 0.65, "ft_abs_f0_std_st": 1.08},
+      "DISGUST": {"base_cer": 0.042, "ft_cer": 0.0551, "base_speaker_cos": 0.901, "ft_speaker_cos": 0.902, "base_abs_f0_std_st": 0.46, "ft_abs_f0_std_st": 0.565},
+      "FEAR": {"base_cer": 0.0843, "ft_cer": 0.0618, "base_speaker_cos": 0.8266, "ft_speaker_cos": 0.8147, "base_abs_f0_std_st": 0.17, "ft_abs_f0_std_st": 0.485},
+      "HAPPY": {"base_cer": 0.021, "ft_cer": 0.0298, "base_speaker_cos": 0.8937, "ft_speaker_cos": 0.8845, "base_abs_f0_std_st": 0.145, "ft_abs_f0_std_st": 0.235},
+      "NEWS": {"base_cer": 0.0, "ft_cer": 0.0, "base_speaker_cos": 0.8955, "ft_speaker_cos": 0.8923, "base_abs_f0_std_st": 0.66, "ft_abs_f0_std_st": 0.07},
+      "SAD": {"base_cer": 0.0, "ft_cer": 0.0403, "base_speaker_cos": 0.8656, "ft_speaker_cos": 0.8671, "base_abs_f0_std_st": 0.62, "ft_abs_f0_std_st": 0.355},
+      "SURPRISE": {"base_cer": 0.0413, "ft_cer": 0.0156, "base_speaker_cos": 0.8503, "ft_speaker_cos": 0.8387, "base_abs_f0_std_st": 1.0, "ft_abs_f0_std_st": 0.895},
+      "WIKI": {"base_cer": 0.1867, "ft_cer": 0.1867, "base_speaker_cos": 0.9041, "ft_speaker_cos": 0.9084, "base_abs_f0_std_st": 0.805, "ft_abs_f0_std_st": 0.76}
+    },
+    "limitations": [
+      "150 optimizer steps (300 micro-batches, batch 2 x accum 2 = 600 clip views) is <1 epoch over 721 rows; this is an underfit sanity run, not a quality run.",
+      "Held-out style set is sentence-disjoint only; Rasa has just 2 voices and both are in Stage B. Held-out speaker set is speaker/text-disjoint but only 16 speakers x 2 clips.",
+      "Style is graded with prosody proxies (F0 spread/mean, energy spread, speaking-rate error), not an emotion classifier or human listening panel.",
+      "No dialect/accent labels or listening panel; dialect gate remains open.",
+      "ASR is one Malayalam model; CER differences of a few points on short clips are noisy. Bootstrap CIs are unadjusted for multiple comparisons.",
+      "The fine-tuned export loaded and synthesized through the sidecar, but this run does not show a quality gain; most deltas are within noise and the few CIs excluding zero are small regressions (speaker cosine -0.003 to -0.004; clone F0 SD deviation +0.19 st; style F0 mean deviation +0.17 st; style rate error +0.004)."
+    ]
+  },
+  "license_gate": {
+    "datasets": "Rasa, IndicVoices-R (CC-BY-4.0; attribution required)",
+    "weights": "Base provenance matched official AI4Bharat/IndicF5 (sha ba7f...); weight release clearance still requires confirming chain with AI4Bharat. No uploads performed; temporary HF read token remains to be revoked after use."
+  },
+  "evidence_files": {
+    "export_manifest.json": {"bytes": 1220, "sha256": "e9d6d9d791390ec19e991977b1b52617dc19e9cb499a165cdd6a1e3aa65ae589"},
+    "grade_eval.py": {"bytes": 14969, "sha256": "6da91e2dc850b53a6939263a9b200bcc7baeb117e158a4189763e0b4ffca594b"},
+    "grade_summary.json": {"bytes": 11841, "sha256": "961dd69a51d6a075e1c7593482b43f71c680ffde2a6b967fb61c11d0af3cb8a1"},
+    "paired_bootstrap.json": {"bytes": 1714, "sha256": "93ff9e83f0d08bd5778c1b37c18614b3fb9e97b70189fbbdc7da19e673f3f1e5"},
+    "per_probe_metrics.json": {"bytes": 94569, "sha256": "74f694c8850a83ead203acaa8715b2d7b0d593c345367137797c2713e1b37979"},
+    "run_config.json": {"bytes": 1760, "sha256": "462741a5fdb49a29c3facff5655f8e76042b441ef5d88e5870c9149d598fa572"},
+    "run_summary.json": {"bytes": 5926, "sha256": "b2446cd1514be9ee835c22863f53187888c17a91f596c8d4deb9212016e66419"},
+    "run_synth.py": {"bytes": 3421, "sha256": "863ba39f65320122826d90a35d81df312193e8a0321e7b5ba471a87dd5900f5e"},
+    "train_log.jsonl": {"bytes": 30748, "sha256": "59ba414b15f6dfa863f479d342e6508a2687cbf8655e2f6fa005df09c5bec413"}
+  }
+}

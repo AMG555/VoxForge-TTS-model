@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 216.29,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_hindi.wav",
+  "output_bytes": 145964,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\hindi_ref.wav",
+  "language": "hi",
+  "text": "ठीक है, मैं ये बात दूसरों को भी बता दूँगी।",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 3.04,
+    "peak": 0.74911,
+    "peak_dbfs": -2.51,
+    "rms": 0.11217,
+    "rms_dbfs": -19.0,
+    "speech_frame_ratio": 0.829,
+    "clipped_samples": 0
+  }
+}

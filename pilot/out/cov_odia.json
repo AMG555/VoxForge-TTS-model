@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 249.7,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_odia.wav",
+  "output_bytes": 177404,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\odia_ref.wav",
+  "language": "or",
+  "text": "ମୁଁ ସନ୍ଧ୍ୟା ଛଅ ଟାରେ କାମରୁ ଅବ୍ୟାହତି ନେଇଥାଏ।",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 3.695,
+    "peak": 0.72116,
+    "peak_dbfs": -2.84,
+    "rms": 0.11215,
+    "rms_dbfs": -19.0,
+    "speech_frame_ratio": 0.75,
+    "clipped_samples": 0
+  }
+}

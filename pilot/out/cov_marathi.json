@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 212.83,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_marathi.wav",
+  "output_bytes": 122204,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\marathi_ref.wav",
+  "language": "mr",
+  "text": "डिस्कव्हरीवर ह्यांचंही चांगलं कलेक्शन आहे.",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.545,
+    "peak": 0.81778,
+    "peak_dbfs": -1.75,
+    "rms": 0.12318,
+    "rms_dbfs": -18.19,
+    "speech_frame_ratio": 0.882,
+    "clipped_samples": 0
+  }
+}

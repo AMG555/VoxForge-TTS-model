@@ -1,0 +1,15 @@
+# Dependencies for SPRINGLab/Indic-Mio vs IndicF5 head-to-head evaluation on Colab T4.
+# Do NOT install torch/torchaudio here: keep Colab's preinstalled CUDA PyTorch.
+transformers>=4.51.0
+accelerate>=0.33.0
+huggingface_hub>=0.25.0
+safetensors
+pyarrow
+soundfile
+scipy
+librosa
+numpy>=1.26
+faster-whisper>=1.0.0
+resemblyzer
+tqdm>=4.65.0
+miocodec @ git+https://github.com/Aratako/MioCodec.git

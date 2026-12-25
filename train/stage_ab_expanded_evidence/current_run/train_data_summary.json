@@ -1,0 +1,65 @@
+{
+  "rows": 3789,
+  "total_hours": 6.6191,
+  "unique_speakers": 296,
+  "unique_styles": 12,
+  "unique_languages": [
+    "ml"
+  ],
+  "stage_a": {
+    "rows": 3089,
+    "hours": 5.5836,
+    "speakers": 294,
+    "styles": {
+      "Extempore": 2699,
+      "Read": 390
+    }
+  },
+  "stage_b": {
+    "rows": 700,
+    "hours": 1.0354,
+    "speakers": 2,
+    "styles": {
+      "HAPPY": 70,
+      "ANGER": 70,
+      "SAD": 70,
+      "FEAR": 70,
+      "SURPRISE": 70,
+      "DISGUST": 70,
+      "CONV": 70,
+      "NEWS": 70,
+      "WIKI": 70,
+      "BOOK": 70
+    },
+    "gender_style": {
+      "HAPPY|Female": 35,
+      "HAPPY|Male": 35,
+      "ANGER|Female": 35,
+      "ANGER|Male": 35,
+      "SAD|Female": 35,
+      "SAD|Male": 35,
+      "FEAR|Female": 35,
+      "FEAR|Male": 35,
+      "SURPRISE|Female": 35,
+      "SURPRISE|Male": 35,
+      "DISGUST|Female": 35,
+      "DISGUST|Male": 35,
+      "CONV|Female": 35,
+      "CONV|Male": 35,
+      "NEWS|Female": 35,
+      "NEWS|Male": 35,
+      "WIKI|Female": 35,
+      "WIKI|Male": 35,
+      "BOOK|Female": 35,
+      "BOOK|Male": 35
+    }
+  },
+  "genders": {
+    "Female": 2410,
+    "Male": 1379
+  },
+  "source_datasets": [
+    "ai4bharat/Rasa",
+    "ai4bharat/indicvoices_r"
+  ]
+}

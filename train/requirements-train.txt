@@ -1,0 +1,27 @@
+# Extra dependencies for VoxForge IndicF5 fine-tune scripts.
+# Do NOT install torch/torchaudio here on Colab: Colab's preinstalled CUDA
+# torch must be kept. Tested locally with numpy 2.2.6, scipy 1.18.0,
+# datasets 5.2.0, x_transformers 2.35.20, ema_pytorch 0.8.5, pyarrow 27.0.0.
+accelerate>=0.33.0
+cached_path
+datasets>=2.18.0
+einops
+ema_pytorch>=0.5.2
+huggingface_hub
+hydra-core>=1.3.0
+jieba
+librosa
+numpy>=1.26
+omegaconf
+pandas
+pyarrow
+pypinyin
+pyyaml
+requests
+safetensors
+scipy
+soundfile
+tqdm>=4.65.0
+torchdiffeq
+wandb
+x_transformers>=1.31.14

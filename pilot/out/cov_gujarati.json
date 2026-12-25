@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 233.8,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_gujarati.wav",
+  "output_bytes": 150140,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\gujarati_ref.wav",
+  "language": "gu",
+  "text": "બસ ખૂબ જ આરામદાયક હતી અને હું બે કલાકમાં પહોંચી ગયો.",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 3.127,
+    "peak": 0.81821,
+    "peak_dbfs": -1.74,
+    "rms": 0.11915,
+    "rms_dbfs": -18.48,
+    "speech_frame_ratio": 0.84,
+    "clipped_samples": 0
+  }
+}

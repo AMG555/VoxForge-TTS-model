@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 160.48,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_malayalam.wav",
+  "output_bytes": 98588,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\malayalam_ref.wav",
+  "language": "ml",
+  "text": "ശരി. പാക്കേജിൽ ഞങ്ങൾക്ക് കിഴിവ് ലഭിക്കുമോ?",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.053,
+    "peak": 0.66934,
+    "peak_dbfs": -3.49,
+    "rms": 0.1131,
+    "rms_dbfs": -18.93,
+    "speech_frame_ratio": 0.804,
+    "clipped_samples": 0
+  }
+}

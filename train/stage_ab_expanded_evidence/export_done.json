@@ -1,0 +1,24 @@
+{
+  "rc": 0,
+  "elapsed_s": 78.9,
+  "export_dir": "/content/voxforge-ml/exports/malayalam-stage-ab-v2",
+  "manifest": {
+    "created_at": "2026-12-24T16:49:45.514386+00:00",
+    "exported_for": "VoxForge IndicF5 sidecar (config.json + checkpoints/vocab.txt + model.safetensors)",
+    "base_dir": "/content/voxforge-ml/base_model",
+    "base_safetensors_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+    "base_config_sha256": "9d2bc0d96078b6914e9d77d3b7236c473fa11220a12b7ac0e3fdd148d0533591",
+    "base_vocab_sha256": "d3a5ff6aac12ea4fb50628a66a97b20c1e83b9e5ca356e5afae17b511cda96df",
+    "checkpoint": "/content/voxforge-ml/runs/malayalam-stage-ab-v2/model_last.pt",
+    "checkpoint_sha256": "6a381121c4c07dbbffffea83b742f4fc9857e2120817c4d953857faf3f917eed",
+    "checkpoint_step": 1500,
+    "checkpoint_train_elapsed_s": 5322.509103099001,
+    "weights_source": "ema_model_state_dict",
+    "transformer_keys": 364,
+    "non_transformer_keys_copied": 83,
+    "total_output_keys": 447,
+    "output_safetensors_sha256": "e4bf784ddc50dc27a89dff4afd22dac2c2e6f20f0b6a1989d6bf47856c470dcc",
+    "output_safetensors_bytes": 1402789408,
+    "license_warning": "Do not release weights until the IndicF5 weight license/provenance chain is confirmed with AI4Bharat; datasets Rasa/IndicVoices-R/IndicVoices/Vaani are CC-BY-4.0 and need attribution."
+  }
+}

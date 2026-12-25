@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 279.68,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\style_ml_anger.wav",
+  "output_bytes": 111260,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\ml_anger_MAL_F_ANGER_00545.wav",
+  "language": "ml",
+  "text": "ശരി. പാക്കേജിൽ ഞങ്ങൾക്ക് കിഴിവ് ലഭിക്കുമോ?",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.317,
+    "peak": 0.8544,
+    "peak_dbfs": -1.37,
+    "rms": 0.11565,
+    "rms_dbfs": -18.74,
+    "speech_frame_ratio": 0.765,
+    "clipped_samples": 0
+  }
+}

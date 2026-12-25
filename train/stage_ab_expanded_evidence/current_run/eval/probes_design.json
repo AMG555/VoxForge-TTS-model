@@ -1,0 +1,45 @@
+{
+  "n_probes": 112,
+  "n_clone": 32,
+  "n_style": 80,
+  "clone": {
+    "source": "ai4bharat/indicvoices_r Malayalam/test-00000-of-00002.parquet + test-00001-of-00002.parquet",
+    "speakers": 16,
+    "probes_per_speaker": 2,
+    "clips_per_speaker": 4,
+    "speaker_disjoint_from_stage_a": true,
+    "genders": {
+      "Male": 16,
+      "Female": 16
+    }
+  },
+  "style": {
+    "source": "ai4bharat/Rasa Malayalam test parquet shards 0-6 of 7",
+    "styles": [
+      "HAPPY",
+      "ANGER",
+      "SAD",
+      "FEAR",
+      "SURPRISE",
+      "DISGUST",
+      "CONV",
+      "NEWS",
+      "WIKI",
+      "BOOK"
+    ],
+    "genders": [
+      "Female",
+      "Male"
+    ],
+    "probes_per_style_gender": 4,
+    "disjoint_clips_per_group": 8,
+    "target_text_disjoint_from_stage_b": true,
+    "ref_text_disjoint_from_stage_b": true
+  },
+  "exclusions": {
+    "stage_a_train_text_hashes": 3089,
+    "stage_b_train_text_hashes": 700,
+    "stage_a_train_speakers": 294
+  },
+  "created_unix": 1798149630.312924
+}

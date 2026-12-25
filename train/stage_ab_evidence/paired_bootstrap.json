@@ -1,0 +1,118 @@
+{
+ "clone": {
+  "delta_asr_cer": {
+   "mean": -0.0049,
+   "ci95": [
+    -0.0133,
+    0.0036
+   ]
+  },
+  "delta_asr_char_sim": {
+   "mean": 0.0039,
+   "ci95": [
+    -0.0043,
+    0.0115
+   ]
+  },
+  "delta_speaker_cos_gen_ref": {
+   "mean": -0.0044,
+   "ci95": [
+    -0.0089,
+    -0.0002
+   ]
+  },
+  "delta_speaker_cos_gen_target_real": {
+   "mean": -0.0035,
+   "ci95": [
+    -0.0091,
+    0.002
+   ]
+  },
+  "delta_style_abs_f0_std_st": {
+   "mean": 0.1925,
+   "ci95": [
+    0.0037,
+    0.4087
+   ]
+  },
+  "delta_style_abs_f0_mean_st": {
+   "mean": -0.0,
+   "ci95": [
+    -0.1594,
+    0.1719
+   ]
+  },
+  "delta_style_abs_energy_std_db": {
+   "mean": -0.09,
+   "ci95": [
+    -0.2844,
+    0.0725
+   ]
+  },
+  "delta_style_rate_rel_err": {
+   "mean": 0.0003,
+   "ci95": [
+    -0.0011,
+    0.0016
+   ]
+  }
+ },
+ "style": {
+  "delta_asr_cer": {
+   "mean": 0.004,
+   "ci95": [
+    -0.0053,
+    0.0128
+   ]
+  },
+  "delta_asr_char_sim": {
+   "mean": -0.0022,
+   "ci95": [
+    -0.0084,
+    0.0039
+   ]
+  },
+  "delta_speaker_cos_gen_ref": {
+   "mean": -0.0032,
+   "ci95": [
+    -0.0062,
+    -0.0003
+   ]
+  },
+  "delta_speaker_cos_gen_target_real": {
+   "mean": 0.001,
+   "ci95": [
+    -0.0028,
+    0.0052
+   ]
+  },
+  "delta_style_abs_f0_std_st": {
+   "mean": 0.0375,
+   "ci95": [
+    -0.1165,
+    0.2005
+   ]
+  },
+  "delta_style_abs_f0_mean_st": {
+   "mean": 0.1725,
+   "ci95": [
+    0.0345,
+    0.309
+   ]
+  },
+  "delta_style_abs_energy_std_db": {
+   "mean": 0.04,
+   "ci95": [
+    -0.089,
+    0.159
+   ]
+  },
+  "delta_style_rate_rel_err": {
+   "mean": 0.0044,
+   "ci95": [
+    0.0001,
+    0.0125
+   ]
+  }
+ }
+}

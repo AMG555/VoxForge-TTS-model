@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Discussions & Fine-Tuning Q&A"
+    url: "https://github.com/AMG555/VoxForge-TTS-model/discussions"
+    about: "Ask setup questions, share Colab runs, or compare Indic TTS recipes."
+  - name: "VoxForge Main App (Desktop Studio & Sidecar)"
+    url: "https://github.com/AMG555/VoxForge/issues"
+    about: "Report desktop studio, Tauri UI, Rust API, or MCP server issues."

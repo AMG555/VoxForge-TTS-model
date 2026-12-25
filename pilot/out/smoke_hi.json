@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 490.39,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\smoke_hi.wav",
+  "output_bytes": 284060,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\models\\indicf5-base\\prompts\\PAN_F_HAPPY_00001.wav",
+  "language": "hi",
+  "text": "नमस्ते! संगीत की तरह जीवन भी खूबसूरत होता है, बस इसे सही ताल में जीना आना चाहिए.",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 5.917,
+    "peak": 0.89124,
+    "peak_dbfs": -1.0,
+    "rms": 0.1146,
+    "rms_dbfs": -18.82,
+    "speech_frame_ratio": 0.79,
+    "clipped_samples": 0
+  }
+}

@@ -1,0 +1,68 @@
+# Local datasets, model weights, and generated artifacts (never commit)
+data/
+models/
+slices/
+prepared/
+runs/
+exports/
+outputs/
+tmp/
+
+# Audio files (excluded to avoid redistributing gated Rasa / unverified mirror audio)
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.aac
+*.opus
+
+# Model checkpoints & dataset shards
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.parquet
+*.arrow
+
+# Hugging Face / ML caches
+.cache/
+wandb/
+mlruns/
+tensorboard/
+*.tfevents*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Logs & local runtime state
+*.log
+pilot/out/batch_state.json
+pilot/out/subset_state.json
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*token*
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

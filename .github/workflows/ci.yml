@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python scripts
+        run: |
+          python - <<'PY'
+          import pathlib, py_compile
+          files = sorted(
+              list(pathlib.Path("train").rglob("*.py"))
+              + list(pathlib.Path("pilot").rglob("*.py"))
+              + list(pathlib.Path("eval_indic_mio").rglob("*.py"))
+          )
+          assert files, "No Python files found"
+          for path in files:
+              py_compile.compile(str(path), doraise=True)
+          print(f"Compiled {len(files)} Python files cleanly.")
+          PY
+
+      - name: Validate JSON files, notebooks & slice manifest schema
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          json_files = sorted(
+              list(pathlib.Path("train").rglob("*.json"))
+              + list(pathlib.Path("pilot").rglob("*.json"))
+              + list(pathlib.Path("eval_indic_mio").rglob("*.ipynb"))
+          )
+          assert json_files, "No JSON files found"
+          for path in json_files:
+              json.loads(path.read_text(encoding="utf-8"))
+          manifest = json.loads(pathlib.Path("train/slice_manifest.json").read_text(encoding="utf-8"))
+          for key in ("schema_version", "datasets", "profiles", "heldout_rules", "languages"):
+              assert key in manifest, f"Missing manifest key: {key}"
+          assert len(manifest["languages"]) == 11, f"Expected 11 languages, got {len(manifest['languages'])}"
+          print(f"Validated {len(json_files)} JSON files and 11-language slice manifest.")
+          PY
+
+      - name: Validate JSONL training logs & required scripts
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          required = [
+              "fetch_slice.py",
+              "prepare_dataset.py",
+              "indicf5_finetune.py",
+              "export_indicf5.py",
+              "colab_smoke.py",
+              "slice_manifest.json",
+          ]
+          missing = [name for name in required if not (pathlib.Path("train") / name).is_file()]
+          assert not missing, f"Missing required train files: {missing}"
+          jsonl_files = sorted(pathlib.Path("train").rglob("*.jsonl"))
+          assert jsonl_files, "No JSONL log files found"
+          total_rows = 0
+          for path in jsonl_files:
+              for line in path.read_text(encoding="utf-8").splitlines():
+                  if line.strip():
+                      json.loads(line)
+                      total_rows += 1
+          print(f"Verified {len(required)} required train files and {total_rows} JSONL records.")
+          PY
+
+      - name: Smoke CLI help check
+        run: python train/colab_smoke.py --help > /dev/null
+
+      - name: Verify no audio, weights, or parquet tracked
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          blocked_ext = (".wav", ".flac", ".mp3", ".ogg", ".parquet", ".safetensors", ".pt", ".pth", ".bin")
+          bad = [f for f in tracked if f.lower().endswith(blocked_ext)]
+          if bad:
+              print("Blocked binary files tracked:", bad, file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {len(tracked)} tracked files contain no audio, weights, or shards.")
+          PY

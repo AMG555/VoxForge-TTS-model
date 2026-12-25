@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 208.7,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_kannada.wav",
+  "output_bytes": 131180,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\kannada_ref.wav",
+  "language": "kn",
+  "text": "ನಮಸ್ಕಾರ, ಖಂಡಿತಾ ನಾನು ನಿಮ್ಗೆ ಸಹಾಯ ಮಾಡ್ತೀನಿ.",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.732,
+    "peak": 0.73709,
+    "peak_dbfs": -2.65,
+    "rms": 0.10762,
+    "rms_dbfs": -19.36,
+    "speech_frame_ratio": 0.868,
+    "clipped_samples": 0
+  }
+}

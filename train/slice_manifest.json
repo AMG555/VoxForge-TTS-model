@@ -1,0 +1,7240 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T07:14:35.390875+00:00",
+  "purpose": "Bounded IndicF5 fine-tune / evaluation slice manifest for free Colab T4",
+  "constraints": {
+    "languages": [
+      "Assamese",
+      "Bengali",
+      "Gujarati",
+      "Hindi",
+      "Kannada",
+      "Malayalam",
+      "Marathi",
+      "Odia",
+      "Punjabi",
+      "Tamil",
+      "Telugu"
+    ],
+    "never_download": [
+      "full Rasa (~388 GB)",
+      "full IndicVoices-R (~1.05 TB)",
+      "full IndicVoices (~745 GB)",
+      "full Vaani (~3.6 TB)"
+    ],
+    "license_attribution": [
+      "ai4bharat/Rasa CC-BY-4.0",
+      "ai4bharat/indicvoices_r CC-BY-4.0",
+      "ai4bharat/IndicVoices CC-BY-4.0",
+      "ARTPARK-IISc/Vaani CC-BY-4.0"
+    ],
+    "release_gate": "IndicF5 weight license/provenance must be confirmed against official AI4Bharat/IndicF5 before releasing weights; mirror Aditya02/IndicF5 is not clearance.",
+    "token_policy": "Use a temporary read-only HF account; accept gated dataset terms in browser; no uploads; rotate tokens shared in chat."
+  },
+  "datasets": {
+    "rasa": {
+      "repo_id": "ai4bharat/Rasa",
+      "revision": "632f55c7ac590219d41cd7adffce5b440e4604f5",
+      "last_modified": "2026-06-06T14:50:25.000Z",
+      "gated": "auto",
+      "license": "cc-by-4.0",
+      "features_by_config": {
+        "Assamese": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Bengali": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Bodo": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Dogri": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Gujarati": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Hindi": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Kannada": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Kashmiri": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Konkani": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Maithili": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Malayalam": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Manipuri": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Marathi": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Nepali": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Odia": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Punjabi": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Sanskrit": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Santali": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Sindhi": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Tamil": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Telugu": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "Urdu": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ],
+        "default": [
+          "filename",
+          "text",
+          "language",
+          "gender",
+          "style",
+          "duration",
+          "wav_path",
+          "audio"
+        ]
+      },
+      "splits_by_config": {
+        "Assamese": [
+          {
+            "name": "train",
+            "num_examples": 28527,
+            "num_bytes": 17688106187.408
+          },
+          {
+            "name": "test",
+            "num_examples": 3171,
+            "num_bytes": 1933921217.129
+          }
+        ],
+        "Bengali": [
+          {
+            "name": "train",
+            "num_examples": 28086,
+            "num_bytes": 16466581438.836
+          },
+          {
+            "name": "test",
+            "num_examples": 3123,
+            "num_bytes": 1930314965.369
+          }
+        ],
+        "Bodo": [
+          {
+            "name": "train",
+            "num_examples": 26545,
+            "num_bytes": 33543487401.13
+          },
+          {
+            "name": "test",
+            "num_examples": 2946,
+            "num_bytes": 3838692270.366
+          }
+        ],
+        "Dogri": [
+          {
+            "name": "train",
+            "num_examples": 21159,
+            "num_bytes": 15741883521.608
+          },
+          {
+            "name": "test",
+            "num_examples": 2350,
+            "num_bytes": 1779275835.2
+          }
+        ],
+        "Gujarati": [
+          {
+            "name": "train",
+            "num_examples": 25152,
+            "num_bytes": 14295679489.152
+          },
+          {
+            "name": "test",
+            "num_examples": 2794,
+            "num_bytes": 1577632758.232
+          }
+        ],
+        "Hindi": [
+          {
+            "name": "train",
+            "num_examples": 25713,
+            "num_bytes": 7409073998
+          },
+          {
+            "name": "test",
+            "num_examples": 2858,
+            "num_bytes": 820973581
+          }
+        ],
+        "Kannada": [
+          {
+            "name": "train",
+            "num_examples": 27820,
+            "num_bytes": 17402453699.36
+          },
+          {
+            "name": "test",
+            "num_examples": 3092,
+            "num_bytes": 1944761547.156
+          }
+        ],
+        "Kashmiri": [
+          {
+            "name": "train",
+            "num_examples": 20443,
+            "num_bytes": 11501953901.922
+          },
+          {
+            "name": "test",
+            "num_examples": 2269,
+            "num_bytes": 1268597092.27
+          }
+        ],
+        "Konkani": [
+          {
+            "name": "train",
+            "num_examples": 33217,
+            "num_bytes": 17138210371.196
+          },
+          {
+            "name": "test",
+            "num_examples": 3692,
+            "num_bytes": 1912770590.88
+          }
+        ],
+        "Maithili": [
+          {
+            "name": "train",
+            "num_examples": 22825,
+            "num_bytes": 17450390159.6
+          },
+          {
+            "name": "test",
+            "num_examples": 2538,
+            "num_bytes": 1953028804.68
+          }
+        ],
+        "Malayalam": [
+          {
+            "name": "train",
+            "num_examples": 30466,
+            "num_bytes": 16594033301.808
+          },
+          {
+            "name": "test",
+            "num_examples": 3385,
+            "num_bytes": 1858141822.035
+          }
+        ],
+        "Manipuri": [
+          {
+            "name": "train",
+            "num_examples": 23484,
+            "num_bytes": 7311208052
+          },
+          {
+            "name": "test",
+            "num_examples": 2611,
+            "num_bytes": 838116731
+          }
+        ],
+        "Marathi": [
+          {
+            "name": "train",
+            "num_examples": 26960,
+            "num_bytes": 16999718659
+          },
+          {
+            "name": "test",
+            "num_examples": 2995,
+            "num_bytes": 1878749419.79
+          }
+        ],
+        "Nepali": [
+          {
+            "name": "train",
+            "num_examples": 28128,
+            "num_bytes": 17053176577.136
+          },
+          {
+            "name": "test",
+            "num_examples": 3127,
+            "num_bytes": 1949649380.838
+          }
+        ],
+        "Odia": [
+          {
+            "name": "train",
+            "num_examples": 22833,
+            "num_bytes": 16212934303.695
+          },
+          {
+            "name": "test",
+            "num_examples": 2535,
+            "num_bytes": 1800825611.11
+          }
+        ],
+        "Punjabi": [
+          {
+            "name": "train",
+            "num_examples": 26134,
+            "num_bytes": 20140498971.846
+          },
+          {
+            "name": "test",
+            "num_examples": 2906,
+            "num_bytes": 2301219178.052
+          }
+        ],
+        "Sanskrit": [
+          {
+            "name": "train",
+            "num_examples": 21384,
+            "num_bytes": 17528229068.776
+          },
+          {
+            "name": "test",
+            "num_examples": 2375,
+            "num_bytes": 1951759708.375
+          }
+        ],
+        "Santali": [
+          {
+            "name": "train",
+            "num_examples": 25184,
+            "num_bytes": 7794168819
+          },
+          {
+            "name": "test",
+            "num_examples": 2798,
+            "num_bytes": 872688649
+          }
+        ],
+        "Sindhi": [
+          {
+            "name": "train",
+            "num_examples": 26320,
+            "num_bytes": 7773939229
+          },
+          {
+            "name": "test",
+            "num_examples": 2927,
+            "num_bytes": 853509935
+          }
+        ],
+        "Tamil": [
+          {
+            "name": "train",
+            "num_examples": 33005,
+            "num_bytes": 19988027011.905
+          },
+          {
+            "name": "test",
+            "num_examples": 3656,
+            "num_bytes": 2293928663.656
+          }
+        ],
+        "Telugu": [
+          {
+            "name": "train",
+            "num_examples": 27367,
+            "num_bytes": 16705820953.278
+          },
+          {
+            "name": "test",
+            "num_examples": 3043,
+            "num_bytes": 1848154942.248
+          }
+        ],
+        "Urdu": [
+          {
+            "name": "train",
+            "num_examples": 26102,
+            "num_bytes": 16604973893.756
+          },
+          {
+            "name": "test",
+            "num_examples": 2901,
+            "num_bytes": 1852428117.216
+          }
+        ],
+        "default": [
+          {
+            "name": "train",
+            "num_examples": 576854,
+            "num_bytes": 217686663443.905
+          },
+          {
+            "name": "test",
+            "num_examples": 64092,
+            "num_bytes": 25694594778.8
+          }
+        ]
+      }
+    },
+    "indicvoices_r": {
+      "repo_id": "ai4bharat/indicvoices_r",
+      "revision": "5f4495c91d500742a58d1be2ab07d77f73c0acf8",
+      "last_modified": "2025-03-06T05:52:13.000Z",
+      "gated": "auto",
+      "license": "cc-by-4.0",
+      "features_by_config": {
+        "Assamese": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Bengali": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Bodo": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Dogri": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Gujarati": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Hindi": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Kannada": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Kashmiri": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Konkani": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Maithili": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Malayalam": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Manipuri": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Marathi": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Nepali": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Odia": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Punjabi": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Sanskrit": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Santali": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Sindhi": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Tamil": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Telugu": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ],
+        "Urdu": [
+          "text",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "audio",
+          "utterance_pitch_mean",
+          "utterance_pitch_std",
+          "snr",
+          "c50",
+          "speaking_rate",
+          "cer",
+          "duration"
+        ]
+      },
+      "splits_by_config": {
+        "Assamese": [
+          {
+            "name": "train",
+            "num_examples": 71710,
+            "num_bytes": 122851289416.98
+          },
+          {
+            "name": "test",
+            "num_examples": 366,
+            "num_bytes": 526265972.05531913
+          }
+        ],
+        "Bengali": [
+          {
+            "name": "train",
+            "num_examples": 39904,
+            "num_bytes": 77016497625.104
+          },
+          {
+            "name": "test",
+            "num_examples": 288,
+            "num_bytes": 522451001.2429907
+          }
+        ],
+        "Bodo": [
+          {
+            "name": "train",
+            "num_examples": 81887,
+            "num_bytes": 127649597635.045
+          },
+          {
+            "name": "test",
+            "num_examples": 387,
+            "num_bytes": 461090189.29545456
+          }
+        ],
+        "Dogri": [
+          {
+            "name": "train",
+            "num_examples": 26635,
+            "num_bytes": 48153401784.12501
+          },
+          {
+            "name": "test",
+            "num_examples": 425,
+            "num_bytes": 657737960.9497126
+          }
+        ],
+        "Gujarati": [
+          {
+            "name": "train",
+            "num_examples": 1129,
+            "num_bytes": 2212555405.137
+          },
+          {
+            "name": "test",
+            "num_examples": 662,
+            "num_bytes": 922872065.9261214
+          }
+        ],
+        "Hindi": [
+          {
+            "name": "train",
+            "num_examples": 26318,
+            "num_bytes": 49253683927.42801
+          },
+          {
+            "name": "test",
+            "num_examples": 376,
+            "num_bytes": 634066169.5672913
+          }
+        ],
+        "Kannada": [
+          {
+            "name": "train",
+            "num_examples": 16986,
+            "num_bytes": 30237369216.256
+          },
+          {
+            "name": "test",
+            "num_examples": 342,
+            "num_bytes": 620186097.3343196
+          }
+        ],
+        "Kashmiri": [
+          {
+            "name": "train",
+            "num_examples": 24692,
+            "num_bytes": 42089394844.468
+          },
+          {
+            "name": "test",
+            "num_examples": 403,
+            "num_bytes": 625351041.1055557
+          }
+        ],
+        "Konkani": [
+          {
+            "name": "train",
+            "num_examples": 19701,
+            "num_bytes": 30645313881.567
+          },
+          {
+            "name": "test",
+            "num_examples": 739,
+            "num_bytes": 775586053.842654
+          }
+        ],
+        "Maithili": [
+          {
+            "name": "train",
+            "num_examples": 31359,
+            "num_bytes": 53938248942.716
+          },
+          {
+            "name": "test",
+            "num_examples": 260,
+            "num_bytes": 441483304.53589314
+          }
+        ],
+        "Malayalam": [
+          {
+            "name": "train",
+            "num_examples": 31106,
+            "num_bytes": 57312827276.29399
+          },
+          {
+            "name": "test",
+            "num_examples": 397,
+            "num_bytes": 621717372.9800854
+          }
+        ],
+        "Manipuri": [
+          {
+            "name": "train",
+            "num_examples": 7532,
+            "num_bytes": 14328219517.876
+          },
+          {
+            "name": "test",
+            "num_examples": 410,
+            "num_bytes": 674561618.2266463
+          }
+        ],
+        "Marathi": [
+          {
+            "name": "train",
+            "num_examples": 18776,
+            "num_bytes": 31333901677.368004
+          },
+          {
+            "name": "test",
+            "num_examples": 365,
+            "num_bytes": 567714501.2734761
+          }
+        ],
+        "Nepali": [
+          {
+            "name": "train",
+            "num_examples": 42276,
+            "num_bytes": 69214282970.652
+          },
+          {
+            "name": "test",
+            "num_examples": 300,
+            "num_bytes": 510999634.7777778
+          }
+        ],
+        "Odia": [
+          {
+            "name": "train",
+            "num_examples": 25202,
+            "num_bytes": 47662281716.28999
+          },
+          {
+            "name": "test",
+            "num_examples": 363,
+            "num_bytes": 572683111.8775511
+          }
+        ],
+        "Punjabi": [
+          {
+            "name": "train",
+            "num_examples": 25768,
+            "num_bytes": 48801794459.4
+          },
+          {
+            "name": "test",
+            "num_examples": 588,
+            "num_bytes": 833390891.9508197
+          }
+        ],
+        "Sanskrit": [
+          {
+            "name": "train",
+            "num_examples": 12705,
+            "num_bytes": 21231433614.775
+          },
+          {
+            "name": "test",
+            "num_examples": 609,
+            "num_bytes": 840746742.9921613
+          }
+        ],
+        "Santali": [
+          {
+            "name": "train",
+            "num_examples": 32613,
+            "num_bytes": 53565013650.008
+          },
+          {
+            "name": "test",
+            "num_examples": 660,
+            "num_bytes": 725466848.886076
+          }
+        ],
+        "Sindhi": [
+          {
+            "name": "train",
+            "num_examples": 3127,
+            "num_bytes": 5489168821.177
+          },
+          {
+            "name": "test",
+            "num_examples": 407,
+            "num_bytes": 688693272.9590443
+          }
+        ],
+        "Tamil": [
+          {
+            "name": "train",
+            "num_examples": 39292,
+            "num_bytes": 68139171799.312
+          },
+          {
+            "name": "test",
+            "num_examples": 293,
+            "num_bytes": 499088144.2347561
+          }
+        ],
+        "Telugu": [
+          {
+            "name": "train",
+            "num_examples": 47208,
+            "num_bytes": 92460055349.504
+          },
+          {
+            "name": "test",
+            "num_examples": 339,
+            "num_bytes": 616485791.6785226
+          }
+        ],
+        "Urdu": [
+          {
+            "name": "train",
+            "num_examples": 29324,
+            "num_bytes": 51632879167.13201
+          },
+          {
+            "name": "test",
+            "num_examples": 470,
+            "num_bytes": 681062699.7224288
+          }
+        ]
+      }
+    },
+    "indicvoices": {
+      "repo_id": "ai4bharat/IndicVoices",
+      "revision": "c96f9088f138cf89d419da7e8e643e1f05c00a87",
+      "last_modified": "2026-06-15T03:43:22.000Z",
+      "gated": "auto",
+      "license": "cc-by-4.0",
+      "features_by_config": {
+        "assamese": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "bengali": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "bodo": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "dogri": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "gujarati": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "hindi": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "kannada": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "kashmiri": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "konkani": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "maithili": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "malayalam": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "manipuri": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "marathi": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "nepali": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "odia": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "punjabi": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "sanskrit": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "santali": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "sindhi": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "tamil": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "telugu": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ],
+        "urdu": [
+          "audio_filepath",
+          "text",
+          "duration",
+          "lang",
+          "samples",
+          "verbatim",
+          "normalized",
+          "speaker_id",
+          "scenario",
+          "task_name",
+          "gender",
+          "age_group",
+          "job_type",
+          "qualification",
+          "area",
+          "district",
+          "state",
+          "occupation",
+          "verification_report",
+          "unsanitized_verbatim",
+          "unsanitized_normalized"
+        ]
+      },
+      "splits_by_config": {
+        "assamese": [
+          {
+            "name": "valid",
+            "num_examples": 5062,
+            "num_bytes": 684142176
+          },
+          {
+            "name": "train",
+            "num_examples": 469187,
+            "num_bytes": 55765226919
+          }
+        ],
+        "bengali": [
+          {
+            "name": "valid",
+            "num_examples": 4009,
+            "num_bytes": 410000830
+          },
+          {
+            "name": "train",
+            "num_examples": 335367,
+            "num_bytes": 47541129705
+          }
+        ],
+        "bodo": [
+          {
+            "name": "valid",
+            "num_examples": 3562,
+            "num_bytes": 317504849
+          },
+          {
+            "name": "train",
+            "num_examples": 313458,
+            "num_bytes": 18776809946
+          }
+        ],
+        "dogri": [
+          {
+            "name": "valid",
+            "num_examples": 1927,
+            "num_bytes": 245255323
+          },
+          {
+            "name": "train",
+            "num_examples": 161546,
+            "num_bytes": 20964830657
+          }
+        ],
+        "gujarati": [
+          {
+            "name": "valid",
+            "num_examples": 2970,
+            "num_bytes": 398164482
+          },
+          {
+            "name": "train",
+            "num_examples": 216331,
+            "num_bytes": 19497755684
+          }
+        ],
+        "hindi": [
+          {
+            "name": "valid",
+            "num_examples": 5530,
+            "num_bytes": 462713983
+          },
+          {
+            "name": "train",
+            "num_examples": 445160,
+            "num_bytes": 40537736691
+          }
+        ],
+        "kannada": [
+          {
+            "name": "valid",
+            "num_examples": 4126,
+            "num_bytes": 507597548
+          },
+          {
+            "name": "train",
+            "num_examples": 313221,
+            "num_bytes": 43997335033
+          }
+        ],
+        "kashmiri": [
+          {
+            "name": "valid",
+            "num_examples": 2767,
+            "num_bytes": 253402564
+          },
+          {
+            "name": "train",
+            "num_examples": 201309,
+            "num_bytes": 10457287109
+          }
+        ],
+        "konkani": [
+          {
+            "name": "valid",
+            "num_examples": 1814,
+            "num_bytes": 180348336
+          },
+          {
+            "name": "train",
+            "num_examples": 139495,
+            "num_bytes": 13185292702
+          }
+        ],
+        "maithili": [
+          {
+            "name": "valid",
+            "num_examples": 2537,
+            "num_bytes": 282720187
+          },
+          {
+            "name": "train",
+            "num_examples": 230615,
+            "num_bytes": 35478387639
+          }
+        ],
+        "malayalam": [
+          {
+            "name": "valid",
+            "num_examples": 4524,
+            "num_bytes": 549094992
+          },
+          {
+            "name": "train",
+            "num_examples": 339508,
+            "num_bytes": 38973079431
+          }
+        ],
+        "manipuri": [
+          {
+            "name": "valid",
+            "num_examples": 2732,
+            "num_bytes": 284533910
+          },
+          {
+            "name": "train",
+            "num_examples": 224274,
+            "num_bytes": 26081688864
+          }
+        ],
+        "marathi": [
+          {
+            "name": "valid",
+            "num_examples": 3679,
+            "num_bytes": 258439016
+          },
+          {
+            "name": "train",
+            "num_examples": 299260,
+            "num_bytes": 35681911647
+          }
+        ],
+        "nepali": [
+          {
+            "name": "valid",
+            "num_examples": 2829,
+            "num_bytes": 315789274
+          },
+          {
+            "name": "train",
+            "num_examples": 246593,
+            "num_bytes": 36182801835
+          }
+        ],
+        "odia": [
+          {
+            "name": "valid",
+            "num_examples": 5245,
+            "num_bytes": 375357611
+          },
+          {
+            "name": "train",
+            "num_examples": 394263,
+            "num_bytes": 39904898262
+          }
+        ],
+        "punjabi": [
+          {
+            "name": "valid",
+            "num_examples": 4036,
+            "num_bytes": 536450144
+          },
+          {
+            "name": "train",
+            "num_examples": 387502,
+            "num_bytes": 48002899536
+          }
+        ],
+        "sanskrit": [
+          {
+            "name": "valid",
+            "num_examples": 2795,
+            "num_bytes": 303991012
+          },
+          {
+            "name": "train",
+            "num_examples": 218128,
+            "num_bytes": 28384907440
+          }
+        ],
+        "santali": [
+          {
+            "name": "valid",
+            "num_examples": 2619,
+            "num_bytes": 197101557
+          },
+          {
+            "name": "train",
+            "num_examples": 224362,
+            "num_bytes": 22114417090
+          }
+        ],
+        "sindhi": [
+          {
+            "name": "valid",
+            "num_examples": 2852,
+            "num_bytes": 332776061
+          },
+          {
+            "name": "train",
+            "num_examples": 193969,
+            "num_bytes": 27835053901
+          }
+        ],
+        "tamil": [
+          {
+            "name": "valid",
+            "num_examples": 5276,
+            "num_bytes": 553418831
+          },
+          {
+            "name": "train",
+            "num_examples": 422963,
+            "num_bytes": 58606318877
+          }
+        ],
+        "telugu": [
+          {
+            "name": "valid",
+            "num_examples": 3295,
+            "num_bytes": 231498307
+          },
+          {
+            "name": "train",
+            "num_examples": 269306,
+            "num_bytes": 30426152574
+          }
+        ],
+        "urdu": [
+          {
+            "name": "valid",
+            "num_examples": 3383,
+            "num_bytes": 351900122
+          },
+          {
+            "name": "train",
+            "num_examples": 255626,
+            "num_bytes": 32995818912
+          }
+        ]
+      }
+    },
+    "vaani": {
+      "repo_id": "ARTPARK-IISc/Vaani",
+      "revision": "1beac5fa6a7105d17a3da1995c649a9be0e50c2e",
+      "last_modified": "2026-12-16T09:21:16.000Z",
+      "gated": "auto",
+      "license": "cc-by-4.0",
+      "features_by_config": {
+        "audio/Agariya": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Angami": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Angika": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Ao": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Assamese": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Awadhi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Baghati": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bagheli": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bagri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bajjika": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bearybashe": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bengali": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bhatri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bhili": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bhojpuri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Bundeli": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Chakhesang": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Chakma": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Chhattisgarhi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Desia": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Dogri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Dorli": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Duruwa": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/English": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Galo": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Garhwali": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Garo": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Gondi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Gujarati": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Hajong": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Halbi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Harauti": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Haryanvi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Hindi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Idu Mishmi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Jaipuri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kannada": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Karbi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kashmiri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Khandeshi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Khariboli": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Khortha": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kokborok": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Konkani": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Koya": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kuki": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kumaoni": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kurmali": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Kurukh": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Lambani": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Lepcha": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Liangmai": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Limbu": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Lotha": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Magahi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Maithili": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Malayalam": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Malvani": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Malvi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Manipuri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Mara": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Marathi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Marwari": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Mewari": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Mewati": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Mizo": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Nagamese": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Nepali": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Nimadi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Nyishi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Odia": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Pahadi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Paniya": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Phom": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Powari": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Punjabi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Rajasthani": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Rajbanshi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Rengma": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Rongmei": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sadri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sambalpuri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sangtam": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Santali": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Shekhawati": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sikkimese": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sindhi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sirmauri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sumi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Surgujia": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Surjapuri": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Sylheti": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Tagin": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Tamil": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Tangkhul": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Telugu": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Thadou": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Thethi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Tulu": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Urdu": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Vaiphei": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Wagdi": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Wancho": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Yimchunger": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "audio/Zeme": [
+          "audio",
+          "language",
+          "duration",
+          "speakerID",
+          "languagesKnown",
+          "gender",
+          "state",
+          "district",
+          "pincode",
+          "stay(years)",
+          "isTranscriptionAvailable",
+          "transcript",
+          "referenceImage",
+          "speakerImageHash",
+          "UtteranceSequenceID"
+        ],
+        "images": [
+          "image"
+        ]
+      },
+      "splits_by_config": {
+        "audio/Agariya": [
+          {
+            "name": "train",
+            "num_examples": 69,
+            "num_bytes": 18305859.0
+          }
+        ],
+        "audio/Angami": [
+          {
+            "name": "train",
+            "num_examples": 4620,
+            "num_bytes": 639470609.82
+          }
+        ],
+        "audio/Angika": [
+          {
+            "name": "train",
+            "num_examples": 61546,
+            "num_bytes": 15543019332.808
+          }
+        ],
+        "audio/Ao": [
+          {
+            "name": "train",
+            "num_examples": 3155,
+            "num_bytes": 349948855.64
+          }
+        ],
+        "audio/Assamese": [
+          {
+            "name": "train",
+            "num_examples": 344013,
+            "num_bytes": 81488487339.319
+          }
+        ],
+        "audio/Awadhi": [
+          {
+            "name": "train",
+            "num_examples": 6151,
+            "num_bytes": 1518075896.766
+          }
+        ],
+        "audio/Baghati": [
+          {
+            "name": "train",
+            "num_examples": 56,
+            "num_bytes": 8963450.0
+          }
+        ],
+        "audio/Bagheli": [
+          {
+            "name": "train",
+            "num_examples": 980,
+            "num_bytes": 220457217.0
+          }
+        ],
+        "audio/Bagri": [
+          {
+            "name": "train",
+            "num_examples": 346,
+            "num_bytes": 87395774.0
+          }
+        ],
+        "audio/Bajjika": [
+          {
+            "name": "train",
+            "num_examples": 40615,
+            "num_bytes": 7037215857.265
+          }
+        ],
+        "audio/Bearybashe": [
+          {
+            "name": "train",
+            "num_examples": 4671,
+            "num_bytes": 790094834.397
+          }
+        ],
+        "audio/Bengali": [
+          {
+            "name": "train",
+            "num_examples": 1684320,
+            "num_bytes": 376592669066.4
+          }
+        ],
+        "audio/Bhatri": [
+          {
+            "name": "train",
+            "num_examples": 1056,
+            "num_bytes": 197812179.512
+          }
+        ],
+        "audio/Bhili": [
+          {
+            "name": "train",
+            "num_examples": 1832,
+            "num_bytes": 243488289.728
+          }
+        ],
+        "audio/Bhojpuri": [
+          {
+            "name": "train",
+            "num_examples": 287492,
+            "num_bytes": 71461165940.324
+          }
+        ],
+        "audio/Bundeli": [
+          {
+            "name": "train",
+            "num_examples": 5193,
+            "num_bytes": 1285362087.976
+          }
+        ],
+        "audio/Chakhesang": [
+          {
+            "name": "train",
+            "num_examples": 4733,
+            "num_bytes": 393715419.373
+          }
+        ],
+        "audio/Chakma": [
+          {
+            "name": "train",
+            "num_examples": 443843,
+            "num_bytes": 39459680905.165
+          }
+        ],
+        "audio/Chhattisgarhi": [
+          {
+            "name": "train",
+            "num_examples": 275580,
+            "num_bytes": 69389538701.26
+          }
+        ],
+        "audio/Desia": [
+          {
+            "name": "train",
+            "num_examples": 4943,
+            "num_bytes": 809268277.199
+          }
+        ],
+        "audio/Dogri": [
+          {
+            "name": "train",
+            "num_examples": 299,
+            "num_bytes": 43288719.0
+          }
+        ],
+        "audio/Dorli": [
+          {
+            "name": "train",
+            "num_examples": 1046,
+            "num_bytes": 151485534.962
+          }
+        ],
+        "audio/Duruwa": [
+          {
+            "name": "train",
+            "num_examples": 404,
+            "num_bytes": 57611519.0
+          }
+        ],
+        "audio/English": [
+          {
+            "name": "train",
+            "num_examples": 271983,
+            "num_bytes": 74870479511.715
+          }
+        ],
+        "audio/Galo": [
+          {
+            "name": "train",
+            "num_examples": 697,
+            "num_bytes": 58024627.0
+          }
+        ],
+        "audio/Garhwali": [
+          {
+            "name": "train",
+            "num_examples": 110410,
+            "num_bytes": 27573443595.25
+          }
+        ],
+        "audio/Garo": [
+          {
+            "name": "train",
+            "num_examples": 469638,
+            "num_bytes": 63379430226.12
+          }
+        ],
+        "audio/Gondi": [
+          {
+            "name": "train",
+            "num_examples": 7446,
+            "num_bytes": 1105959027.924
+          }
+        ],
+        "audio/Gujarati": [
+          {
+            "name": "train",
+            "num_examples": 207916,
+            "num_bytes": 57285136365.456
+          }
+        ],
+        "audio/Hajong": [
+          {
+            "name": "train",
+            "num_examples": 359,
+            "num_bytes": 46518412.0
+          }
+        ],
+        "audio/Halbi": [
+          {
+            "name": "train",
+            "num_examples": 29882,
+            "num_bytes": 5296658668.678
+          }
+        ],
+        "audio/Harauti": [
+          {
+            "name": "train",
+            "num_examples": 158,
+            "num_bytes": 39122376.0
+          }
+        ],
+        "audio/Haryanvi": [
+          {
+            "name": "train",
+            "num_examples": 28719,
+            "num_bytes": 3801605622.564
+          }
+        ],
+        "audio/Hindi": [
+          {
+            "name": "train",
+            "num_examples": 10106321,
+            "num_bytes": 2809537692109.651
+          }
+        ],
+        "audio/Idu Mishmi": [
+          {
+            "name": "train",
+            "num_examples": 11228,
+            "num_bytes": 1090517501.636
+          }
+        ],
+        "audio/Jaipuri": [
+          {
+            "name": "train",
+            "num_examples": 635,
+            "num_bytes": 155910723.0
+          }
+        ],
+        "audio/Kannada": [
+          {
+            "name": "train",
+            "num_examples": 1527091,
+            "num_bytes": 363278653573.987
+          }
+        ],
+        "audio/Karbi": [
+          {
+            "name": "train",
+            "num_examples": 51959,
+            "num_bytes": 10404825043.084
+          }
+        ],
+        "audio/Kashmiri": [
+          {
+            "name": "train",
+            "num_examples": 24688,
+            "num_bytes": 3864204541.6
+          }
+        ],
+        "audio/Khandeshi": [
+          {
+            "name": "train",
+            "num_examples": 3978,
+            "num_bytes": 537956278.414
+          }
+        ],
+        "audio/Khariboli": [
+          {
+            "name": "train",
+            "num_examples": 10152,
+            "num_bytes": 2723727786.112
+          }
+        ],
+        "audio/Khortha": [
+          {
+            "name": "train",
+            "num_examples": 24586,
+            "num_bytes": 3826075199.536
+          }
+        ],
+        "audio/Kokborok": [
+          {
+            "name": "train",
+            "num_examples": 34991,
+            "num_bytes": 3623430823.725
+          }
+        ],
+        "audio/Konkani": [
+          {
+            "name": "train",
+            "num_examples": 37698,
+            "num_bytes": 6313954415.888
+          }
+        ],
+        "audio/Koya": [
+          {
+            "name": "train",
+            "num_examples": 1495,
+            "num_bytes": 217399759.745
+          }
+        ],
+        "audio/Kuki": [
+          {
+            "name": "train",
+            "num_examples": 63,
+            "num_bytes": 6669075.0
+          }
+        ],
+        "audio/Kumaoni": [
+          {
+            "name": "train",
+            "num_examples": 11936,
+            "num_bytes": 3114316347.552
+          }
+        ],
+        "audio/Kurmali": [
+          {
+            "name": "train",
+            "num_examples": 615,
+            "num_bytes": 156964712.0
+          }
+        ],
+        "audio/Kurukh": [
+          {
+            "name": "train",
+            "num_examples": 8039,
+            "num_bytes": 1178247392.426
+          }
+        ],
+        "audio/Lambani": [
+          {
+            "name": "train",
+            "num_examples": 342,
+            "num_bytes": 75722122.0
+          }
+        ],
+        "audio/Lepcha": [
+          {
+            "name": "train",
+            "num_examples": 4715,
+            "num_bytes": 714669200.635
+          }
+        ],
+        "audio/Liangmai": [
+          {
+            "name": "train",
+            "num_examples": 705,
+            "num_bytes": 70784550.0
+          }
+        ],
+        "audio/Limbu": [
+          {
+            "name": "train",
+            "num_examples": 206,
+            "num_bytes": 25481402.0
+          }
+        ],
+        "audio/Lotha": [
+          {
+            "name": "train",
+            "num_examples": 9776,
+            "num_bytes": 1059972227.792
+          }
+        ],
+        "audio/Magahi": [
+          {
+            "name": "train",
+            "num_examples": 69288,
+            "num_bytes": 18540744570.064
+          }
+        ],
+        "audio/Maithili": [
+          {
+            "name": "train",
+            "num_examples": 259081,
+            "num_bytes": 72541369631.689
+          }
+        ],
+        "audio/Malayalam": [
+          {
+            "name": "train",
+            "num_examples": 281346,
+            "num_bytes": 81147440767.442
+          }
+        ],
+        "audio/Malvani": [
+          {
+            "name": "train",
+            "num_examples": 11584,
+            "num_bytes": 1943501311.248
+          }
+        ],
+        "audio/Malvi": [
+          {
+            "name": "train",
+            "num_examples": 639,
+            "num_bytes": 158502669.0
+          }
+        ],
+        "audio/Manipuri": [
+          {
+            "name": "train",
+            "num_examples": 192653,
+            "num_bytes": 27128174285.446
+          }
+        ],
+        "audio/Mara": [
+          {
+            "name": "train",
+            "num_examples": 53,
+            "num_bytes": 5726427.0
+          }
+        ],
+        "audio/Marathi": [
+          {
+            "name": "train",
+            "num_examples": 766897,
+            "num_bytes": 115917034804.98
+          }
+        ],
+        "audio/Marwari": [
+          {
+            "name": "train",
+            "num_examples": 84485,
+            "num_bytes": 18981202427.73
+          }
+        ],
+        "audio/Mewari": [
+          {
+            "name": "train",
+            "num_examples": 144,
+            "num_bytes": 34534356.0
+          }
+        ],
+        "audio/Mewati": [
+          {
+            "name": "train",
+            "num_examples": 132,
+            "num_bytes": 39840021.0
+          }
+        ],
+        "audio/Mizo": [
+          {
+            "name": "train",
+            "num_examples": 168473,
+            "num_bytes": 23503444221.195
+          }
+        ],
+        "audio/Nagamese": [
+          {
+            "name": "train",
+            "num_examples": 227008,
+            "num_bytes": 26536074455.272
+          }
+        ],
+        "audio/Nepali": [
+          {
+            "name": "train",
+            "num_examples": 386215,
+            "num_bytes": 47809642530.605
+          }
+        ],
+        "audio/Nimadi": [
+          {
+            "name": "train",
+            "num_examples": 6883,
+            "num_bytes": 1665476894.143
+          }
+        ],
+        "audio/Nyishi": [
+          {
+            "name": "train",
+            "num_examples": 4787,
+            "num_bytes": 528339480.55
+          }
+        ],
+        "audio/Odia": [
+          {
+            "name": "train",
+            "num_examples": 472052,
+            "num_bytes": 87815792262.988
+          }
+        ],
+        "audio/Pahadi": [
+          {
+            "name": "train",
+            "num_examples": 868,
+            "num_bytes": 144392229.0
+          }
+        ],
+        "audio/Paniya": [
+          {
+            "name": "train",
+            "num_examples": 91,
+            "num_bytes": 7753833.0
+          }
+        ],
+        "audio/Phom": [
+          {
+            "name": "train",
+            "num_examples": 147,
+            "num_bytes": 28300926.0
+          }
+        ],
+        "audio/Powari": [
+          {
+            "name": "train",
+            "num_examples": 1238,
+            "num_bytes": 172295588.63
+          }
+        ],
+        "audio/Punjabi": [
+          {
+            "name": "train",
+            "num_examples": 184973,
+            "num_bytes": 31875072045.749
+          }
+        ],
+        "audio/Rajasthani": [
+          {
+            "name": "train",
+            "num_examples": 136882,
+            "num_bytes": 17819994282.854
+          }
+        ],
+        "audio/Rajbanshi": [
+          {
+            "name": "train",
+            "num_examples": 169,
+            "num_bytes": 28006455.0
+          }
+        ],
+        "audio/Rengma": [
+          {
+            "name": "train",
+            "num_examples": 2733,
+            "num_bytes": 434138886.905
+          }
+        ],
+        "audio/Rongmei": [
+          {
+            "name": "train",
+            "num_examples": 2522,
+            "num_bytes": 286912812.164
+          }
+        ],
+        "audio/Sadri": [
+          {
+            "name": "train",
+            "num_examples": 18566,
+            "num_bytes": 3662470103.912
+          }
+        ],
+        "audio/Sambalpuri": [
+          {
+            "name": "train",
+            "num_examples": 26602,
+            "num_bytes": 3166043829.99
+          }
+        ],
+        "audio/Sangtam": [
+          {
+            "name": "train",
+            "num_examples": 1568,
+            "num_bytes": 150927518.336
+          }
+        ],
+        "audio/Santali": [
+          {
+            "name": "train",
+            "num_examples": 5065,
+            "num_bytes": 1013496010.865
+          }
+        ],
+        "audio/Shekhawati": [
+          {
+            "name": "train",
+            "num_examples": 492,
+            "num_bytes": 124865554.0
+          }
+        ],
+        "audio/Sikkimese": [
+          {
+            "name": "train",
+            "num_examples": 1734,
+            "num_bytes": 174020792.524
+          }
+        ],
+        "audio/Sindhi": [
+          {
+            "name": "train",
+            "num_examples": 1698,
+            "num_bytes": 409027495.88
+          }
+        ],
+        "audio/Sirmauri": [
+          {
+            "name": "train",
+            "num_examples": 154,
+            "num_bytes": 20840945.0
+          }
+        ],
+        "audio/Sumi": [
+          {
+            "name": "train",
+            "num_examples": 10914,
+            "num_bytes": 853908581.708
+          }
+        ],
+        "audio/Surgujia": [
+          {
+            "name": "train",
+            "num_examples": 12679,
+            "num_bytes": 1693613129.192
+          }
+        ],
+        "audio/Surjapuri": [
+          {
+            "name": "train",
+            "num_examples": 16850,
+            "num_bytes": 3058225179.0
+          }
+        ],
+        "audio/Sylheti": [
+          {
+            "name": "train",
+            "num_examples": 632,
+            "num_bytes": 69751899.0
+          }
+        ],
+        "audio/Tagin": [
+          {
+            "name": "train",
+            "num_examples": 2868,
+            "num_bytes": 231884445.272
+          }
+        ],
+        "audio/Tamil": [
+          {
+            "name": "train",
+            "num_examples": 916681,
+            "num_bytes": 177362246959.217
+          }
+        ],
+        "audio/Tangkhul": [
+          {
+            "name": "train",
+            "num_examples": 1295,
+            "num_bytes": 155740866.305
+          }
+        ],
+        "audio/Telugu": [
+          {
+            "name": "train",
+            "num_examples": 1497049,
+            "num_bytes": 435788282049.68
+          }
+        ],
+        "audio/Thadou": [
+          {
+            "name": "train",
+            "num_examples": 374,
+            "num_bytes": 52076071.0
+          }
+        ],
+        "audio/Thethi": [
+          {
+            "name": "train",
+            "num_examples": 497,
+            "num_bytes": 82883916.0
+          }
+        ],
+        "audio/Tulu": [
+          {
+            "name": "train",
+            "num_examples": 28797,
+            "num_bytes": 4361247297.55
+          }
+        ],
+        "audio/Urdu": [
+          {
+            "name": "train",
+            "num_examples": 129865,
+            "num_bytes": 23362658949.535
+          }
+        ],
+        "audio/Vaiphei": [
+          {
+            "name": "train",
+            "num_examples": 232,
+            "num_bytes": 28663386.0
+          }
+        ],
+        "audio/Wagdi": [
+          {
+            "name": "train",
+            "num_examples": 197,
+            "num_bytes": 60707107.0
+          }
+        ],
+        "audio/Wancho": [
+          {
+            "name": "train",
+            "num_examples": 112999,
+            "num_bytes": 16623993808.775
+          }
+        ],
+        "audio/Yimchunger": [
+          {
+            "name": "train",
+            "num_examples": 1075,
+            "num_bytes": 148102334.375
+          }
+        ],
+        "audio/Zeme": [
+          {
+            "name": "train",
+            "num_examples": 501,
+            "num_bytes": 68061219.0
+          }
+        ],
+        "images": [
+          {
+            "name": "train",
+            "num_examples": 289676,
+            "num_bytes": 56752637377.388
+          }
+        ]
+      }
+    }
+  },
+  "profiles": {
+    "smoke": {
+      "description": "No parquet shard download. Authenticated datasets-server rows API, bounded clips.",
+      "default_language": "Malayalam",
+      "train": {
+        "dataset": "ai4bharat/Rasa",
+        "config": "Malayalam",
+        "split": "train",
+        "max_clips": 12,
+        "scan_pages": 4
+      },
+      "eval": {
+        "dataset": "ai4bharat/Rasa",
+        "config": "Malayalam",
+        "split": "test",
+        "max_clips": 4,
+        "scan_pages": 2
+      },
+      "train_steps_target": 5,
+      "colab_max_minutes_target": 10
+    },
+    "train_slice": {
+      "stages": [
+        "stage_a_clone",
+        "stage_b_style",
+        "heldout_style",
+        "heldout_speaker"
+      ],
+      "total_bytes": 14880166562,
+      "total_gb": 14.88,
+      "per_language_gb": {
+        "Assamese": 1.27,
+        "Bengali": 1.25,
+        "Gujarati": 1.34,
+        "Hindi": 1.96,
+        "Kannada": 1.27,
+        "Malayalam": 1.28,
+        "Marathi": 1.22,
+        "Odia": 1.22,
+        "Punjabi": 1.35,
+        "Tamil": 1.48,
+        "Telugu": 1.26
+      },
+      "note": "Parquet shard download size before row filtering; no full dataset is downloaded."
+    },
+    "dialect_pool": {
+      "stages": [
+        "dialect_indicvoices",
+        "dialect_vaani"
+      ],
+      "total_bytes": 8848389422,
+      "total_gb": 8.85,
+      "per_language_gb": {
+        "Assamese": 0.72,
+        "Bengali": 0.86,
+        "Gujarati": 0.85,
+        "Hindi": 1.01,
+        "Kannada": 0.65,
+        "Malayalam": 0.61,
+        "Marathi": 0.92,
+        "Odia": 0.91,
+        "Punjabi": 0.69,
+        "Tamil": 0.78,
+        "Telugu": 0.84
+      },
+      "note": "Parquet shard download size before row filtering; no full dataset is downloaded."
+    }
+  },
+  "heldout_rules": {
+    "sentence_disjoint": "Drop any train row whose normalized transcript hash appears in the held-out manifest.",
+    "speaker_disjoint": "For IndicVoices-R evaluation, drop any train row whose speaker_id appears in held-out speakers.",
+    "rasa_caveat": "Rasa has only two voices per language/gender; Rasa held-out is sentence-disjoint, not speaker-disjoint.",
+    "dialect_caveat": "district/state are geographic labels, not phonetic dialect labels; prompts stay out of training."
+  },
+  "languages": [
+    {
+      "code": "as",
+      "language": "Assamese",
+      "configs": {
+        "rasa": "Assamese",
+        "indicvoices_r": "Assamese",
+        "indicvoices": "assamese",
+        "vaani": "audio/Assamese"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Assamese",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Assamese/train-00000-of-00246.parquet",
+          "shard_bytes": 486140501,
+          "matching_shards": 246,
+          "total_matching_bytes": 108268386063,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Assamese",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Assamese/train-00000-of-00059.parquet",
+          "shard_bytes": 280395706,
+          "matching_shards": 59,
+          "total_matching_bytes": 16631919805,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Assamese",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Assamese/test-00000-of-00007.parquet",
+          "shard_bytes": 258255926,
+          "matching_shards": 7,
+          "total_matching_bytes": 1855568641,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Assamese",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Assamese/test-00000-of-00002.parquet",
+          "shard_bytes": 240849709,
+          "matching_shards": 2,
+          "total_matching_bytes": 455287696,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "assamese",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "assamese/valid-00000-of-00002.parquet",
+          "shard_bytes": 295664759,
+          "matching_shards": 2,
+          "total_matching_bytes": 491597756,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Assamese",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Assamese/train-00000-of-00163.parquet",
+          "shard_bytes": 420362699,
+          "matching_shards": 163,
+          "total_matching_bytes": 44828543886,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "bn",
+      "language": "Bengali",
+      "configs": {
+        "rasa": "Bengali",
+        "indicvoices_r": "Bengali",
+        "indicvoices": "bengali",
+        "vaani": "audio/Bengali"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Bengali",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Bengali/train-00000-of-00155.parquet",
+          "shard_bytes": 439919910,
+          "matching_shards": 155,
+          "total_matching_bytes": 71737252206,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Bengali",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Bengali/train-00000-of-00055.parquet",
+          "shard_bytes": 286180015,
+          "matching_shards": 55,
+          "total_matching_bytes": 16365925154,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Bengali",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Bengali/test-00000-of-00007.parquet",
+          "shard_bytes": 268297559,
+          "matching_shards": 7,
+          "total_matching_bytes": 1832642860,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Bengali",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Bengali/test-00000-of-00002.parquet",
+          "shard_bytes": 253840927,
+          "matching_shards": 2,
+          "total_matching_bytes": 500310398,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "bengali",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "bengali/valid-00000-of-00001.parquet",
+          "shard_bytes": 386114054,
+          "matching_shards": 1,
+          "total_matching_bytes": 386114054,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Bengali",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Bengali/train-00000-of-00754.parquet",
+          "shard_bytes": 475834377,
+          "matching_shards": 754,
+          "total_matching_bytes": 268471825942,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "gu",
+      "language": "Gujarati",
+      "configs": {
+        "rasa": "Gujarati",
+        "indicvoices_r": "Gujarati",
+        "indicvoices": "gujarati",
+        "vaani": "audio/Gujarati"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Gujarati",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Gujarati/train-00000-of-00005.parquet",
+          "shard_bytes": 392592622,
+          "matching_shards": 5,
+          "total_matching_bytes": 2029384272,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Gujarati",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Gujarati/train-00000-of-00048.parquet",
+          "shard_bytes": 292649304,
+          "matching_shards": 48,
+          "total_matching_bytes": 14997796275,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Gujarati",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Gujarati/test-00000-of-00006.parquet",
+          "shard_bytes": 260028653,
+          "matching_shards": 6,
+          "total_matching_bytes": 1657583714,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Gujarati",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Gujarati/test-00000-of-00002.parquet",
+          "shard_bytes": 395749495,
+          "matching_shards": 2,
+          "total_matching_bytes": 859975603,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "gujarati",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "gujarati/valid-00000-of-00001.parquet",
+          "shard_bytes": 333742960,
+          "matching_shards": 1,
+          "total_matching_bytes": 333742960,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Gujarati",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Gujarati/train-00000-of-00115.parquet",
+          "shard_bytes": 516626334,
+          "matching_shards": 115,
+          "total_matching_bytes": 36057175947,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "hi",
+      "language": "Hindi",
+      "configs": {
+        "rasa": "Hindi",
+        "indicvoices_r": "Hindi",
+        "indicvoices": "hindi",
+        "vaani": "audio/Hindi"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Hindi",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Hindi/train-00000-of-00099.parquet",
+          "shard_bytes": 479633889,
+          "matching_shards": 99,
+          "total_matching_bytes": 46632484329,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Hindi",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Hindi/train-00000-of-00025.parquet",
+          "shard_bytes": 618876683,
+          "matching_shards": 25,
+          "total_matching_bytes": 15903792964,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Hindi",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Hindi/test-00000-of-00003.parquet",
+          "shard_bytes": 578774015,
+          "matching_shards": 3,
+          "total_matching_bytes": 1749293261,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Hindi",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Hindi/test-00000-of-00002.parquet",
+          "shard_bytes": 278922161,
+          "matching_shards": 2,
+          "total_matching_bytes": 593404045,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "hindi",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "hindi/valid-00000-of-00001.parquet",
+          "shard_bytes": 517651586,
+          "matching_shards": 1,
+          "total_matching_bytes": 517651586,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Hindi",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Hindi/train-00000-of-05620.parquet",
+          "shard_bytes": 495199030,
+          "matching_shards": 5620,
+          "total_matching_bytes": 1705267994772,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "kn",
+      "language": "Kannada",
+      "configs": {
+        "rasa": "Kannada",
+        "indicvoices_r": "Kannada",
+        "indicvoices": "kannada",
+        "vaani": "audio/Kannada"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Kannada",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Kannada/train-00000-of-00061.parquet",
+          "shard_bytes": 460860961,
+          "matching_shards": 61,
+          "total_matching_bytes": 27031336813,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Kannada",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Kannada/train-00000-of-00059.parquet",
+          "shard_bytes": 267539769,
+          "matching_shards": 59,
+          "total_matching_bytes": 16200366586,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Kannada",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Kannada/test-00000-of-00007.parquet",
+          "shard_bytes": 262976929,
+          "matching_shards": 7,
+          "total_matching_bytes": 1800023159,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Kannada",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Kannada/test-00000-of-00002.parquet",
+          "shard_bytes": 276371009,
+          "matching_shards": 2,
+          "total_matching_bytes": 573454727,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "kannada",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "kannada/valid-00000-of-00002.parquet",
+          "shard_bytes": 245694334,
+          "matching_shards": 2,
+          "total_matching_bytes": 424746895,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Kannada",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Kannada/train-00000-of-00727.parquet",
+          "shard_bytes": 408368620,
+          "matching_shards": 727,
+          "total_matching_bytes": 252601306127,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "ml",
+      "language": "Malayalam",
+      "configs": {
+        "rasa": "Malayalam",
+        "indicvoices_r": "Malayalam",
+        "indicvoices": "malayalam",
+        "vaani": "audio/Malayalam"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Malayalam",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Malayalam/train-00000-of-00115.parquet",
+          "shard_bytes": 472333248,
+          "matching_shards": 115,
+          "total_matching_bytes": 51472352098,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Malayalam",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Malayalam/train-00000-of-00056.parquet",
+          "shard_bytes": 273052160,
+          "matching_shards": 56,
+          "total_matching_bytes": 15192212967,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Malayalam",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Malayalam/test-00000-of-00007.parquet",
+          "shard_bytes": 242576080,
+          "matching_shards": 7,
+          "total_matching_bytes": 1684904657,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Malayalam",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Malayalam/test-00000-of-00002.parquet",
+          "shard_bytes": 287382636,
+          "matching_shards": 2,
+          "total_matching_bytes": 561743262,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "malayalam",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "malayalam/valid-00000-of-00002.parquet",
+          "shard_bytes": 220915670,
+          "matching_shards": 2,
+          "total_matching_bytes": 414645605,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Malayalam",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Malayalam/train-00000-of-00163.parquet",
+          "shard_bytes": 386698042,
+          "matching_shards": 163,
+          "total_matching_bytes": 40035011866,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "mr",
+      "language": "Marathi",
+      "configs": {
+        "rasa": "Marathi",
+        "indicvoices_r": "Marathi",
+        "indicvoices": "marathi",
+        "vaani": "audio/Marathi"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Marathi",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Marathi/train-00000-of-00063.parquet",
+          "shard_bytes": 446824839,
+          "matching_shards": 63,
+          "total_matching_bytes": 30905042065,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Marathi",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Marathi/train-00000-of-00057.parquet",
+          "shard_bytes": 285346601,
+          "matching_shards": 57,
+          "total_matching_bytes": 16248331896,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Marathi",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Marathi/test-00000-of-00007.parquet",
+          "shard_bytes": 250129268,
+          "matching_shards": 7,
+          "total_matching_bytes": 1792899053,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Marathi",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Marathi/test-00000-of-00002.parquet",
+          "shard_bytes": 236758137,
+          "matching_shards": 2,
+          "total_matching_bytes": 529417089,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "marathi",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "marathi/valid-00000-of-00001.parquet",
+          "shard_bytes": 357321043,
+          "matching_shards": 1,
+          "total_matching_bytes": 357321043,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Marathi",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Marathi/train-00000-of-00232.parquet",
+          "shard_bytes": 560333426,
+          "matching_shards": 232,
+          "total_matching_bytes": 127063905994,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "or",
+      "language": "Odia",
+      "configs": {
+        "rasa": "Odia",
+        "indicvoices_r": "Odia",
+        "indicvoices": "odia",
+        "vaani": "audio/Odia"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Odia",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Odia/train-00000-of-00096.parquet",
+          "shard_bytes": 461741709,
+          "matching_shards": 96,
+          "total_matching_bytes": 43947798953,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Odia",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Odia/train-00000-of-00055.parquet",
+          "shard_bytes": 271430332,
+          "matching_shards": 55,
+          "total_matching_bytes": 13536833838,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Odia",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Odia/test-00000-of-00007.parquet",
+          "shard_bytes": 240504653,
+          "matching_shards": 7,
+          "total_matching_bytes": 1495581351,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Odia",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Odia/test-00000-of-00002.parquet",
+          "shard_bytes": 244711739,
+          "matching_shards": 2,
+          "total_matching_bytes": 518823822,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "odia",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "odia/valid-00000-of-00001.parquet",
+          "shard_bytes": 396505387,
+          "matching_shards": 1,
+          "total_matching_bytes": 396505387,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Odia",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Odia/train-00000-of-00176.parquet",
+          "shard_bytes": 514718742,
+          "matching_shards": 176,
+          "total_matching_bytes": 68077055310,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "pa",
+      "language": "Punjabi",
+      "configs": {
+        "rasa": "Punjabi",
+        "indicvoices_r": "Punjabi",
+        "indicvoices": "punjabi",
+        "vaani": "audio/Punjabi"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Punjabi",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Punjabi/train-00000-of-00098.parquet",
+          "shard_bytes": 457286217,
+          "matching_shards": 98,
+          "total_matching_bytes": 45251242808,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Punjabi",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Punjabi/train-00000-of-00068.parquet",
+          "shard_bytes": 261383822,
+          "matching_shards": 68,
+          "total_matching_bytes": 18094613782,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Punjabi",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Punjabi/test-00000-of-00008.parquet",
+          "shard_bytes": 271830524,
+          "matching_shards": 8,
+          "total_matching_bytes": 2030621909,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Punjabi",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Punjabi/test-00000-of-00002.parquet",
+          "shard_bytes": 358342087,
+          "matching_shards": 2,
+          "total_matching_bytes": 754592729,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "punjabi",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "punjabi/valid-00000-of-00002.parquet",
+          "shard_bytes": 207015519,
+          "matching_shards": 2,
+          "total_matching_bytes": 476250955,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Punjabi",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Punjabi/train-00000-of-00064.parquet",
+          "shard_bytes": 487226975,
+          "matching_shards": 64,
+          "total_matching_bytes": 26959921803,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "ta",
+      "language": "Tamil",
+      "configs": {
+        "rasa": "Tamil",
+        "indicvoices_r": "Tamil",
+        "indicvoices": "tamil",
+        "vaani": "audio/Tamil"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Tamil",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Tamil/train-00000-of-00137.parquet",
+          "shard_bytes": 463589719,
+          "matching_shards": 137,
+          "total_matching_bytes": 62667417314,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Tamil",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Tamil/train-00000-of-00067.parquet",
+          "shard_bytes": 281777846,
+          "matching_shards": 67,
+          "total_matching_bytes": 17911531884,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Tamil",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Tamil/test-00000-of-00008.parquet",
+          "shard_bytes": 264894766,
+          "matching_shards": 8,
+          "total_matching_bytes": 2040618073,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Tamil",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Tamil/test-00000-of-00001.parquet",
+          "shard_bytes": 472165191,
+          "matching_shards": 1,
+          "total_matching_bytes": 472165191,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "tamil",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "tamil/valid-00000-of-00002.parquet",
+          "shard_bytes": 291891872,
+          "matching_shards": 2,
+          "total_matching_bytes": 477906060,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Tamil",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Tamil/train-00000-of-00355.parquet",
+          "shard_bytes": 491986288,
+          "matching_shards": 355,
+          "total_matching_bytes": 97616546104,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    },
+    {
+      "code": "te",
+      "language": "Telugu",
+      "configs": {
+        "rasa": "Telugu",
+        "indicvoices_r": "Telugu",
+        "indicvoices": "telugu",
+        "vaani": "audio/Telugu"
+      },
+      "stages": {
+        "stage_a_clone": {
+          "role": "stage_a_clone",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Telugu",
+          "split": "train",
+          "use_for": "training (multi-speaker clone base)",
+          "shard": "Telugu/train-00000-of-00185.parquet",
+          "shard_bytes": 470437440,
+          "matching_shards": 185,
+          "total_matching_bytes": 85548136756,
+          "max_clips": 600,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "min_snr": 10.0,
+            "max_cer": 0.2,
+            "max_per_speaker": 4,
+            "min_distinct_speakers": 30,
+            "metadata_fields": [
+              "speaker_id",
+              "gender",
+              "district",
+              "state",
+              "scenario",
+              "snr",
+              "cer"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "snr": true,
+            "cer": true,
+            "audio": true
+          }
+        },
+        "stage_b_style": {
+          "role": "stage_b_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Telugu",
+          "split": "train",
+          "use_for": "training (expressive styles)",
+          "shard": "Telugu/train-00000-of-00056.parquet",
+          "shard_bytes": 279757226,
+          "matching_shards": 56,
+          "total_matching_bytes": 14946893442,
+          "max_clips": 400,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 8.0,
+            "text_field": "text",
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "balance_by": [
+              "style",
+              "gender"
+            ],
+            "metadata_fields": [
+              "filename",
+              "style",
+              "gender",
+              "duration"
+            ]
+          },
+          "schema_has_fields": {
+            "text": true,
+            "style": true,
+            "gender": true,
+            "duration": true,
+            "audio": true
+          }
+        },
+        "heldout_style": {
+          "role": "heldout_style",
+          "dataset": "ai4bharat/Rasa",
+          "config": "Telugu",
+          "split": "test",
+          "use_for": "evaluation only (sentence-disjoint style prompts)",
+          "shard": "Telugu/test-00000-of-00007.parquet",
+          "shard_bytes": 240410197,
+          "matching_shards": 7,
+          "total_matching_bytes": 1680720122,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "styles": [
+              "HAPPY",
+              "ANGER",
+              "SAD",
+              "FEAR",
+              "SURPRISE",
+              "DISGUST",
+              "CONV",
+              "NEWS",
+              "WIKI",
+              "BOOK"
+            ],
+            "speaker_disjoint": false,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_b_style"
+            ]
+          }
+        },
+        "heldout_speaker": {
+          "role": "heldout_speaker",
+          "dataset": "ai4bharat/indicvoices_r",
+          "config": "Telugu",
+          "split": "test",
+          "use_for": "evaluation only (speaker-disjoint clone prompts)",
+          "shard": "Telugu/test-00000-of-00002.parquet",
+          "shard_bytes": 266644382,
+          "matching_shards": 2,
+          "total_matching_bytes": 574014158,
+          "max_clips": 150,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "speaker_disjoint": true,
+            "sentence_disjoint": true,
+            "exclude_text_hash_overlap_with": [
+              "stage_a_clone"
+            ]
+          }
+        },
+        "dialect_indicvoices": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ai4bharat/IndicVoices",
+          "config": "telugu",
+          "split": "valid",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "telugu/valid-00000-of-00001.parquet",
+          "shard_bytes": 345485098,
+          "matching_shards": 1,
+          "total_matching_bytes": 345485098,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "text",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "metadata_fields": [
+              "speaker_id",
+              "district",
+              "state",
+              "gender",
+              "scenario",
+              "verification_report"
+            ]
+          },
+          "schema_has_fields": {
+            "speaker_id": true,
+            "district": true,
+            "state": true,
+            "verification_report": true,
+            "audio_filepath": true
+          }
+        },
+        "dialect_vaani": {
+          "role": "dialect_prompt_pool",
+          "dataset": "ARTPARK-IISc/Vaani",
+          "config": "audio/Telugu",
+          "split": "train",
+          "use_for": "dialect/region evaluation prompts only (not training)",
+          "shard": "audio/Telugu/train-00000-of-00872.parquet",
+          "shard_bytes": 493032607,
+          "matching_shards": 872,
+          "total_matching_bytes": 266566597982,
+          "max_clips": 100,
+          "filters": {
+            "min_duration_s": 2.0,
+            "max_duration_s": 10.0,
+            "text_field": "transcript",
+            "require_nonempty_any": [
+              "district",
+              "state"
+            ],
+            "is_transcription_available": true,
+            "metadata_fields": [
+              "speakerID",
+              "district",
+              "state",
+              "gender"
+            ]
+          },
+          "schema_has_fields": {
+            "transcript": true,
+            "isTranscriptionAvailable": true,
+            "speakerID": true,
+            "district": true,
+            "state": true,
+            "audio": true
+          }
+        }
+      }
+    }
+  ]
+}

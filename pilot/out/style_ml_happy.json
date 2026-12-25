@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 307.54,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\style_ml_happy.wav",
+  "output_bytes": 100652,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\ml_happy_MAL_F_HAPPY_00385.wav",
+  "language": "ml",
+  "text": "ശരി. പാക്കേജിൽ ഞങ്ങൾക്ക് കിഴിവ് ലഭിക്കുമോ?",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.096,
+    "peak": 0.66724,
+    "peak_dbfs": -3.51,
+    "rms": 0.1141,
+    "rms_dbfs": -18.85,
+    "speech_frame_ratio": 0.817,
+    "clipped_samples": 0
+  }
+}

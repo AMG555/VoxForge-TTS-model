@@ -1,0 +1,182 @@
+{
+  "started_at": "2026-12-24T08:05:55.657095+00:00",
+  "python": "3.13.13",
+  "platform": "win32",
+  "workdir": "C:\\Windows\\Temp\\opencode\\voxforge-selfcheck-final",
+  "f5_src": "C:\\Windows\\Temp\\opencode\\indicf5-git",
+  "base_dir": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\models\\indicf5-base",
+  "parquet": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\data\\rasa\\Malayalam\\test-00000-of-00007.parquet",
+  "checks": {
+    "manifest": {
+      "languages": 11,
+      "datasets": {
+        "rasa": {
+          "repo_id": "ai4bharat/Rasa",
+          "revision": "632f55c7ac590219d41cd7adffce5b440e4604f5",
+          "gated": "auto",
+          "license": "cc-by-4.0"
+        },
+        "indicvoices_r": {
+          "repo_id": "ai4bharat/indicvoices_r",
+          "revision": "5f4495c91d500742a58d1be2ab07d77f73c0acf8",
+          "gated": "auto",
+          "license": "cc-by-4.0"
+        },
+        "indicvoices": {
+          "repo_id": "ai4bharat/IndicVoices",
+          "revision": "c96f9088f138cf89d419da7e8e643e1f05c00a87",
+          "gated": "auto",
+          "license": "cc-by-4.0"
+        },
+        "vaani": {
+          "repo_id": "ARTPARK-IISc/Vaani",
+          "revision": "1beac5fa6a7105d17a3da1995c649a9be0e50c2e",
+          "gated": "auto",
+          "license": "cc-by-4.0"
+        }
+      },
+      "train_slice_gb": 14.88,
+      "dialect_pool_gb": 8.85,
+      "schema_missing_fields": [],
+      "generated_at": "2026-12-24T07:14:35.390875+00:00"
+    },
+    "fetch_prepare_loader": {
+      "fetch_saved_clips": 6,
+      "fetch_styles": {
+        "ANGER": 1,
+        "CONV": 1,
+        "HAPPY": 1,
+        "NEWS": 1,
+        "SAD": 1,
+        "WIKI": 1
+      },
+      "fetch_duration_s": {
+        "min": 2.131,
+        "max": 7.08,
+        "mean": 4.479
+      },
+      "fetch_total_seconds": 26.87,
+      "prepare_rows": 6,
+      "prepare_total_hours": 0.0075,
+      "prepare_dropped": {},
+      "f5_loader": {
+        "rows": 6,
+        "columns": [
+          "audio_path",
+          "text",
+          "duration"
+        ],
+        "frame_len_first": 478.31,
+        "duration_first": 5.102,
+        "first_text_chars": 83
+      },
+      "fetch_elapsed_s": 4.29,
+      "prepare_elapsed_s": 4.35
+    },
+    "colab_smoke_dry_run": {
+      "missing_scripts": [],
+      "cuda_available": false
+    },
+    "tiny_train_resume_export": {
+      "tiny_model": "Word segmentation module jieba initialized.\n\nbuilt tiny model params 368260 keys 56\n\nC:\\Users\\<USER>\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\jit\\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nC:\\Windows\\Temp\\opencode\\f5venv\\Lib\\site-packages\\jieba\\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  import pkg_resources\nBuilding prefix dict from the default dictionary ...\nLoading model from cache C:\\WINDOWS\\TEMP\\jieba.cache\nLoading model cost 1.159 seconds.\nPrefix dict has been built successfully.",
+      "phase1_summary": {
+        "start_step": 0,
+        "end_step": 2,
+        "new_steps": 2,
+        "stop_reason": "max_steps",
+        "first_step_loss": 8.051255226135254,
+        "last_step_loss": 10.659984588623047
+      },
+      "full_losses": [
+        8.051255,
+        10.659985,
+        9.021536,
+        9.625814
+      ],
+      "split_losses": [
+        8.051255,
+        10.659985,
+        9.021536,
+        9.625814
+      ],
+      "loss_max_abs_diff": 0.0,
+      "model_max_abs_diff": 6.940215826034546e-06,
+      "ema_max_abs_diff": 2.7567148208618164e-06,
+      "scheduler_equal": true,
+      "rng_cpu_equal": true,
+      "full_step": 4,
+      "split_step": 4,
+      "full_micro_batches": 8,
+      "split_micro_batches": 8,
+      "resume_summary": {
+        "start_step": 2,
+        "end_step": 4,
+        "new_steps": 2,
+        "stop_reason": "max_steps",
+        "schedule_steps": 4,
+        "first_step_loss": 9.021535873413086,
+        "last_step_loss": 9.625814437866211
+      },
+      "export": {
+        "keys_equal_base": true,
+        "vocoder_equal_base": true,
+        "transformer_equal_ema": true,
+        "transformer_keys": 54,
+        "total_keys": 56
+      },
+      "roundtrip_load": {
+        "path": "C:\\Windows\\Temp\\opencode\\voxforge-selfcheck-final\\tiny_export\\model.safetensors",
+        "source_tensor_keys": 56,
+        "loaded_transformer_keys": 54,
+        "skipped_non_transformer_keys": 2
+      },
+      "export_elapsed_s": 5.66
+    },
+    "heavy_full_base_roundtrip": {
+      "convert_transformer_keys": 364,
+      "convert_skipped_prefix_counts": {
+        "vocoder._orig_mod": 83
+      },
+      "verification": {
+        "performed": true,
+        "expected_cfm_keys": 364,
+        "matched_keys": 364,
+        "missing": 0,
+        "unexpected": 0,
+        "shape_mismatch": 0
+      },
+      "export_manifest": {
+        "total_output_keys": 447,
+        "transformer_keys": 364,
+        "non_transformer_keys_copied": 83,
+        "checkpoint_step": null,
+        "weights_source": "ema_model_state_dict",
+        "output_safetensors_bytes": 1402789408,
+        "output_safetensors_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c"
+      },
+      "compare": {
+        "base_keys": 447,
+        "export_keys": 447,
+        "keys_equal": true,
+        "value_mismatches": 0,
+        "output_bytes": 1402789408
+      },
+      "convert_elapsed_s": 23.81,
+      "export_elapsed_s": 15.95,
+      "note": "Exported base-converted checkpoint reproduced base safetensors exactly (447 keys, 0 value mismatches)."
+    }
+  },
+  "ok": true,
+  "finished_at": "2026-12-24T08:09:28.562815+00:00",
+  "summary": {
+    "checks_passed": [
+      "manifest",
+      "fetch_prepare_loader",
+      "colab_smoke_dry_run",
+      "tiny_train_resume_export",
+      "heavy_full_base_roundtrip"
+    ],
+    "heavy_included": true,
+    "note": "Tiny DiT validates training loop only; real T4 IndicF5 VRAM/time is unmeasured."
+  }
+}

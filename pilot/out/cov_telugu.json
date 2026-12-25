@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 263.07,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_telugu.wav",
+  "output_bytes": 136892,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\telugu_ref.wav",
+  "language": "te",
+  "text": "సలాడ్లో తాజా లెట్టుస్ కరకరలాడుతుంటే నాకు చాలా ఇష్టం.",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 2.851,
+    "peak": 0.73059,
+    "peak_dbfs": -2.73,
+    "rms": 0.11111,
+    "rms_dbfs": -19.08,
+    "speech_frame_ratio": 0.789,
+    "clipped_samples": 0
+  }
+}

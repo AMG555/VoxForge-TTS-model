@@ -1,0 +1,405 @@
+# IndicF5 fine-tune / slice toolkit
+
+Bounded data prep + working fine-tune loop for VoxForge's IndicF5 track.
+Everything here is designed for a free Colab T4 session: no full dataset
+download, resumable checkpoints, hard step/time limits, VRAM logging, and
+export back to the exact layout VoxForge's sidecar loads.
+
+License gate is unchanged: datasets are CC-BY-4.0 (attribution required) and
+the IndicF5 weight provenance/license must be confirmed against official
+`AI4Bharat/IndicF5` before releasing any exported checkpoint. Mirror
+`Aditya02/IndicF5` is R&D only, not clearance.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `build_slice_manifest.py` | Queries live HF metadata and writes `slice_manifest.json` (revisions, licenses, shard paths, row budgets). No audio downloaded. |
+| `slice_manifest.json` | Generated manifest for 11 IndicF5 languages (repo revisions pinned by SHA). |
+| `fetch_slice.py` | Fetches only a bounded filtered set of clips. `rasa-rows`/`hf-rows` use datasets-server rows (no shard download); `parquet` reads a local shard or downloads one HF shard on demand. Resamples to 24 kHz mono. |
+| `prepare_dataset.py` | Validates WAVs, enforces held-out text/speaker exclusion, writes F5-compatible `raw/` + `duration.json` + `metadata.jsonl` + `stats.json`. |
+| `convert_checkpoint.py` | Optional: converts base `model.safetensors` to upstream F5 `Trainer` init `model_last.pt` (`--pretrain` is ignored in upstream `finetune_cli.py`). |
+| `indicf5_finetune.py` | Measured training loop using pinned upstream `f5_tts` CFM/DiT: direct safetensors init, AMP bf16/fp16 (T4 smoke uses bf16), gradient checkpointing, EMA, dynamic/fixed batches, exact cursor resume, step + wall-clock caps, JSONL logs, F5-compatible checkpoint schema. |
+| `export_indicf5.py` | Exports checkpoint transformer weights + original Vocos vocoder keys back to `config.json`, `checkpoints/vocab.txt`, `model.safetensors`, `export_manifest.json`. |
+| `colab_smoke.py` | One-command Colab T4 smoke: clone pinned repo, resolve official base model, fetch/prepare Malayalam Rasa slice, train phase 1, resume phase 2, export, write `smoke_report.json`/`.md`. |
+| `colab_smoke.ipynb` | Notebook wrapper for the same smoke flow. |
+| `colab_smoke_report.json` / `.md` | Saved 24 Dec 2026 Colab T4 smoke evidence (gates, VRAM, losses, resume, export hashes). |
+| `malayalam_stage_ab_report.json` / `.md` | Bounded 150-step Malayalam Stage A+B run report, held-out clone/style evaluation, and verdict. |
+| `stage_ab_evidence/` | Raw Stage A+B evidence: run summary/config, JSONL step log, export manifest, grade summary, per-probe metrics, bootstrap CIs, eval scripts. |
+| `malayalam_stage_ab_expanded_report.json` / `.md` | Expanded 1500-step Malayalam Stage A+B run report (112-probe eval v2, paired bootstrap, blind A/B kit, verdict). |
+| `stage_ab_expanded_evidence/current_run/` | Raw expanded-run evidence: current runtime run summary/config/log, export manifest, 224 synthesis outputs, grade results/summary, bootstrap CIs, probes, A/B kit metadata. |
+| `stage_ab_expanded_evidence/` (top-level) | Small logs preserved from an earlier lost runtime; not current-run eval results. |
+| `build_all_data.py` | Rebuilds Malayalam Stage A/B train data and held-out probes from bounded parquet shards (Rasa train 0–11 + 28–39, IndicVoices-R test both shards). |
+| `eval_v2/run_synth.py`, `eval_v2/grade_eval.py`, `eval_v2/make_ab_sheet.py` | Eval v2 synthesis runner, 112-probe grader with speaker top-1 margin/bootstrap CIs, and blind A/B sheet builder. |
+| `requirements-train.txt` | Extra Python packages (does not install torch/torchaudio). |
+| `selfcheck.py` | Local CPU-only self-check suite for manifest, parquet fetch/prep, F5 dataset loader, tiny train + resume, and tiny export round-trip. |
+
+## Prerequisites
+
+1. Accept gated terms in a browser with the same HF account whose token you use:
+   - model `AI4Bharat/IndicF5` (MIT per card, gated-auto)
+   - datasets `ai4bharat/Rasa`, `ai4bharat/indicvoices_r`, `ai4bharat/IndicVoices`, `ARTPARK-IISc/Vaani` (all CC-BY-4.0, gated-auto)
+2. Use a temporary **read-only** HF account for R&D. No script here uploads
+   anything. Never paste tokens into chat, notebooks, or commits. Rotate/revoke
+   any token that was exposed in chat. In Colab use a notebook Secret named
+   `HF_TOKEN`; locally set `HF_TOKEN` in the environment.
+3. Current token state (checked live): Rasa rows/parquet accessible; IndicVoices-R,
+   IndicVoices, Vaani metadata/tree accessible but `/rows` and parquet resolve
+   return 403/404 until terms are accepted.
+
+## 1. Rebuild manifest (optional; already generated)
+
+```bash
+export HF_TOKEN=...   # or use colab userdata / hf auth login
+python train/build_slice_manifest.py --out train/slice_manifest.json
+```
+
+Live manifest summary (generated 2026-12-24 UTC):
+
+- Rasa rev `632f55c7ac59`, IndicVoices-R rev `5f4495c91d50`, IndicVoices rev
+  `c96f9088f138`, Vaani rev `1beac5fa6a71`.
+- All 11 IndicF5 languages have every required schema field.
+- `train_slice` (Stage A clone + Stage B style + held-out style + held-out
+  speaker, first shard each): **14.88 GB** total before row filtering;
+  per-language 1.22-1.96 GB including held-out shards (Stage A+B alone
+  0.69-1.10 GB; Malayalam 0.75 GB). Never download full datasets (~388 GB Rasa,
+  ~1.05 TB IndicVoices-R, ~745 GB IndicVoices, ~3.6 TB Vaani).
+- `dialect_pool` (IndicVoices valid + Vaani first shard, evaluation prompts
+  only): **8.85 GB** total.
+- `smoke`: no shard download; 12 train + 4 eval Malayalam Rasa clips via rows
+  API.
+
+## 2. Colab T4 smoke (PASSED 24 Dec 2026)
+
+Saved evidence: `train/colab_smoke_report.json` and `train/colab_smoke_report.md`.
+Measured on a free Colab Tesla T4 (14.56 GiB, `torch 2.14.1+cu130`, CUDA 13.0):
+2 fresh steps + resume to 4, AMP bf16, grad checkpointing, EMA, 12 train / 4
+eval Malayalam Rasa clips, export. Training gates passed: 0 nonfinite
+micro-batches, exact micro-batch cursor resume (`4 -> 4`), phases ended at
+steps 2 and 4. Peak VRAM allocated **7.584 / 7.581 GiB** (reserved 7.746 /
+7.732 GiB); pure step times 2.10, 2.40, 3.34, 2.43 s for T=294/503/705/712
+frames at batch 2 x grad accum 2. Losses `0.4394, 0.4277, 1.5280, 0.7939`
+(4-step pipeline sanity, not a quality claim). Export wrote 447 tensors,
+1,402,789,408 bytes, SHA-256 `bdfcd61e...8ce0ce`; base SHA matched
+`ba7f3671...a1865c`. Total 532 s: most wall time was Colab disk writes for
+5.1 GiB checkpoints and the 1.4 GiB export, not GPU steps.
+**AMP note:** `--amp fp16` produced NaN forward losses on this T4/base model
+(20/28 micro-batches in a trial, dropped by the trainer, with zero steps
+advanced by them); `--amp bf16` was clean (0 nonfinite). Smoke defaults to
+bf16 and refuses to export unless training gates pass.
+
+Notebook flow:
+
+1. Upload/copy the `train/` folder to `/content/train` (or mount Drive).
+2. Runtime -> Change runtime type -> T4 GPU.
+3. Install extras (does not reinstall CUDA torch):
+
+   ```bash
+   pip install -q -r /content/train/requirements-train.txt
+   ```
+
+4. Add notebook Secret `HF_TOKEN` (read-only token, terms accepted).
+5. Dry-run locally on CPU is safe and downloads nothing:
+
+   ```bash
+   python train/colab_smoke.py --dry-run
+   ```
+
+6. On Colab T4 run the bounded smoke (default 12 train / 4 eval Malayalam
+   clips, 2 fresh steps + resume to 4, AMP bf16, grad checkpointing, EMA):
+
+   ```bash
+   python /content/train/colab_smoke.py \
+     --workdir /content/voxforge-smoke \
+     --max-minutes-phase 8
+   ```
+
+   Or open `colab_smoke.ipynb` and run its cells.
+
+`colab_smoke.py` writes under `--workdir`:
+
+- `IndicF5/` pinned checkout (`13f7c4d627cc10111aea8fe9c0039462cacacdc7`)
+- `base_model/` official config/vocab/safetensors + SHA check against known base
+  SHA (`ba7f3671...a1865c`, local mirror copy verified)
+- `data/{lang}_rasa_train`, `data/{lang}_rasa_eval` (rows API only, held-out
+  text hashes excluded)
+- `prepared/{train,eval}` with F5 `raw/`, `duration.json`, `metadata.jsonl`,
+  `stats.json`
+- `run/model_last.pt`, `run/model_<step>.pt`, `run/run_summary.json`,
+  `run/train_log.jsonl`, `run/run_config.json`
+- `export/model.safetensors` + `export/export_manifest.json`
+- `smoke_report.json` and `smoke_report.md` with **measured** T4 VRAM,
+  sec/step, loss, phase 1 -> resume phase 2 continuity, and export counts.
+
+Checkpoint/export I/O note: on this Colab T4 the 5.1 GiB checkpoint write took
+~160–176 s and the 1.4 GiB export ~107 s, so smoke uses `--save-every 0` and
+saves once per phase. `sec_per_step` in `run_summary.json` includes checkpoint
+write time and is not a pure GPU step benchmark; use the per-step
+`step_time_s`/`train_log.jsonl` entries for compute speed. For real runs, use
+a larger `--save-every` (e.g. 100+) and delete old `model_<step>.pt` files to
+avoid filling Colab disk. The smoke fits batch 2 x grad accum 2 comfortably
+(~7.0 GiB VRAM headroom); only increase batch/frame budget after reading the
+measured report. If a phase hits its time budget with 0 completed steps,
+increase `--max-minutes-phase` or reduce `--sample-batch-size`/`--train-clips`;
+do not silently shrink the run.
+
+## 2b. Bounded Malayalam Stage A+B run (COMPLETED 24 Dec 2026, no quality gain)
+
+Full report: `train/malayalam_stage_ab_report.md` / `.json`; raw files in `train/stage_ab_evidence/`.
+
+- **Data:** 721 rows, 1.1304 h, 132 speakers, 12 styles. Stage A IndicVoices-R train shards 0/1/2 (321 clips, 0.5848 h, 130 speakers, Extempore/Read); Stage B Rasa train shards 0+28 (400 clips, 0.5456 h, 2 voices 194 M / 206 F, 10 styles). Held-out: 16 clone probes from IndicVoices-R test (16 speakers, 8 F / 8 M, speaker/text-disjoint) and 20 style probes from Rasa test (10 styles × 2 voices, sentence-disjoint from Stage B, voices seen in training).
+- **Training:** 150 steps (`schedule-steps 150`), sample batch 2 × grad-accum 2, max-duration 10 s, lr 1e-5, warmup 20, `--amp bf16`, grad checkpointing, EMA, seed 666, `--save-every 0`. Result `status=ok`, `stop_reason=max_steps`, 0 → 150 steps, 300 micro-batches, 0 nonfinite / 0 AMP-skipped / 0 oversized batches. Losses: first 0.5002, last 0.5161, mean 0.6123 (first-25 0.6157, mid-25 0.6126, last-25 0.5799). Pure step time mean **2.674 s** (median 2.631, min 1.669, max 5.221); total invocation **432.66 s**; peak VRAM alloc **7.613 GiB**, reserved 9.016 GiB.
+- **Checkpoint/export:** `model_last.pt` 5,394,120,264 bytes (SHA-256 `a54b5d5b...b922c`); EMA export 447 tensors (364 transformer + 83 copied Vocoder), 1,402,789,408 bytes (SHA-256 `d36259f0...cba0247`), base SHA unchanged (`ba7f3671...a1865c`). Export loaded in sidecar (`/health` ready, cloning capable) and produced 72/72 HTTP 200 WAVs across base and fine-tuned probe runs.
+- **Held-out eval** (Vegam Malayalam ASR CUDA int8, Resemblyzer speaker cosine, librosa YIN F0 + RMS energy, same payloads/seed 1234):
+  - All 36 probes base → fine-tuned: CER 0.1484 → 0.1485, speaker cos gen↔ref 0.8794 → 0.8757, F0 SD deviation 0.540 → 0.646 st, F0 mean deviation 0.911 → 1.007 st, energy SD deviation 0.627 → 0.609 dB. 0 clipped, 0 non-Malayalam script.
+  - Clone 16: CER 0.2375 → 0.2325 (-0.0049, CI includes 0), speaker cos 0.8809 → 0.8765 (**-0.0044, CI excludes 0, worse**), F0 SD dev +0.1925 st (worse).
+  - Style 20: CER 0.0772 → 0.0812 (+0.0040, CI includes 0), speaker cos 0.8782 → 0.8751 (**-0.0032, worse**), F0 mean dev +0.1725 st (worse).
+- **Verdict:** pipeline works end-to-end but 150 steps (<1 epoch; 600 clip views) did not improve clone or style quality over base; a few small metrics moved slightly worse. Needs more steps + larger Stage A data and a larger held-out listener/classifier pass before any quality claim. Dialect remains ungraded; license gates unchanged.
+
+## 2c. Expanded Malayalam Stage A+B run (COMPLETED 25 Dec 2026, 1500 steps, no quality gain)
+
+Full report: `train/malayalam_stage_ab_expanded_report.md` / `.json`; raw current-run files in `train/stage_ab_expanded_evidence/current_run/`.
+
+- **Data:** Stage A IndicVoices-R train shards 0–25: 3,089 clips, 5.5836 h, 294 speakers (Extempore 2699 / Read 390); Stage B Rasa train parquet shards 0–11 (female) + 28–39 (male): 700 clips, 1.0354 h, 2 proxy speakers, 10 styles × 2 genders × 35 clips. Combined 3,789 rows, 6.6191 h, 296 speakers, 12 styles, language tag normalized to `ml`. Held-out probes: 112 pairs = 80 style (all 7 Rasa test shards, 10 styles × 2 voices × 4 clips) + 32 clone (both IndicVoices-R test shards, 16 speakers × 2 clips).
+- **Training:** 1500 steps (`schedule-steps 1500`), sample batch 2 × grad-accum 2, max-duration 10 s, lr 1e-5, warmup 50, min-lr-ratio 0.1, `--amp bf16`, grad checkpointing, EMA, seed 666, `--save-every 250` (periodic 5 GiB checkpoints deleted after export). Result `status=ok`, `stop_reason=max_steps`, 0 → 1500, 3000 micro-batches, 0 nonfinite / 0 AMP-skipped / 0 oversized. Losses: first 0.6082, last 0.5252, mean 0.6724 (first-25 0.6009, mid-25 0.7446, last-25 0.6459). Pure step mean **2.702 s** (median 2.731, min 1.466, max 4.270); total invocation **4,941.52 s** (82.4 min); peak VRAM alloc **7.62 GiB**, reserved 9.854 GiB.
+- **Checkpoint/export:** `model_last.pt` 5,394,120,264 bytes (SHA-256 `e26cfb15...b38c4cec68`); EMA export 447 tensors (364 transformer + 83 copied vocoder), 1,402,789,408 bytes (SHA-256 `82f30642...a39cbf7`), base SHA unchanged (`ba7f3671...a1865c`). Downloaded and SHA-verified locally at `models/indicf5-malayalam-stage-ab-v2/` with `config.json` + `checkpoints/vocab.txt` + `export_manifest.json` + R&D-only `LICENSE_GATE.txt`; not a release candidate. Sidecar loaded the export and served all 224 base/fine-tuned probe requests HTTP 200 (112 each), 24 kHz mono PCM16, 0 failed, 0 identical base/fine-tuned hashes, 1 fine-tuned clone output clipped.
+- **Held-out eval (112 pairs, eval v2):** base → fine-tuned all: CER 0.0861 → 0.0970 (**+0.0109**, 95% CI [0.0005, 0.0253] worse), speaker cos gen↔ref 0.8709 → 0.8705 (flat), gen↔target-real 0.8481 → 0.8504 (CI crosses 0), F0 SD dev vs ref 0.671 → 0.671, F0 mean dev 1.047 → 0.980, energy SD dev 0.677 → 0.599 (**−0.0779** [−0.1296, −0.0244] closer to ref).
+  - Clone 32: CER 0.1119 → 0.1306 (**+0.0187** [0.0008, 0.0445] worse); speaker cos gen↔ref 0.8358 → 0.8326 (CI crosses 0); F0 SD dev 0.767 → 0.974 (**+0.2075** [0.0275, 0.4044] worse); clone top-1 14/32 → 12/32, margin +0.0009 [−0.0060, 0.0071].
+  - Style 80: CER 0.0758 → 0.0836 (CI crosses 0); speaker cos gen↔ref 0.8849 → 0.8857 (CI crosses 0); energy SD dev 0.6065 → 0.5104 (**−0.0961** [−0.1524, −0.0405] closer to ref); F0 SD dev 0.633 → 0.550 (CI [−0.1678, 0.0020] crosses 0).
+- **Blind A/B:** 112-item kit built (`eval/ab/` manifests + rating sheet in evidence); native-listener ratings pending.
+- **Verdict:** training/export/eval pipeline is reproducible, but 1500 steps still show **no measurable clone/style gain over base**, with significant ASR CER regression (all + clone) and clone F0-spread mismatch; style energy-spread alignment improved. Do not release as an improvement; keep base as serving default until a checkpoint beats base with CIs + listener evidence. Investigate Stage A/B balance, lr/EMA schedule, longer multi-epoch run, more Stage A speakers/hours and more than 2 expressive voices. Dialect ungraded; license gates unchanged.
+
+## 3. Bounded slice commands (per language example: Malayalam)
+
+Get the exact shard path from `train/slice_manifest.json` under
+`languages[].stages.<stage>.shard`. `fetch_slice.py --source parquet` downloads
+only that one file if `--parquet` is not local.
+
+### Stage A clone base: IndicVoices-R train
+
+```bash
+python train/fetch_slice.py \
+  --source parquet \
+  --hf-repo ai4bharat/indicvoices_r \
+  --parquet "Malayalam/train-00000-of-00115.parquet" \
+  --kind indicvoices_r --config Malayalam --language Malayalam --split train \
+  --out slices/malayalam/stage_a_raw \
+  --max-clips 600 --max-scan-rows 20000 \
+  --min-duration 2.0 --max-duration 10.0 \
+  --min-snr 10 --max-cer 0.2 --max-per-speaker 4 --min-distinct-speakers 30 \
+  --require-full
+```
+
+This fails loudly if fewer than 600 clips or fewer than 30 distinct speakers
+survive. The shard path above is Malayalam's current manifest entry; re-check
+it after regenerating the manifest (HF dataset revisions change).
+
+### Stage B expressive styles: Rasa train
+
+```bash
+python train/fetch_slice.py \
+  --source parquet \
+  --hf-repo ai4bharat/Rasa \
+  --parquet "Malayalam/train-00000-of-00056.parquet" \
+  --kind rasa --config Malayalam --language Malayalam --split train \
+  --out slices/malayalam/stage_b_raw \
+  --max-clips 400 --max-scan-rows 20000 \
+  --min-duration 2.0 --max-duration 8.0 \
+  --styles "HAPPY,ANGER,SAD,FEAR,SURPRISE,DISGUST,CONV,NEWS,WIKI,BOOK" \
+  --max-per-speaker 0 --require-full
+```
+
+Rasa has only two voices per language/gender; `speaker_id` is a documented
+proxy (`rasa_<gender>`), not a real speaker identity. Mix Stage A + Stage B;
+do not train only on Rasa.
+
+### Held-out evaluation prompts
+
+```bash
+# Rasa test: sentence-disjoint style prompts
+python train/fetch_slice.py \
+  --source parquet --hf-repo ai4bharat/Rasa \
+  --parquet "Malayalam/test-00000-of-00007.parquet" \
+  --kind rasa --config Malayalam --language Malayalam --split test \
+  --out slices/malayalam/heldout_style_raw \
+  --max-clips 100 --min-duration 2.0 --max-duration 8.0 \
+  --exclude-text-hashes slices/malayalam/stage_b_raw/metadata.jsonl \
+  --max-per-speaker 0 --require-full
+
+# IndicVoices-R test: speaker-disjoint clone prompts
+python train/fetch_slice.py \
+  --source parquet --hf-repo ai4bharat/indicvoices_r \
+  --parquet "Malayalam/test-00000-of-00002.parquet" \
+  --kind indicvoices_r --config Malayalam --language Malayalam --split test \
+  --out slices/malayalam/heldout_speaker_raw \
+  --max-clips 150 --min-duration 2.0 --max-duration 10.0 \
+  --exclude-text-hashes slices/malayalam/stage_a_raw/metadata.jsonl \
+  --exclude-speakers slices/malayalam/stage_a_raw/metadata.jsonl \
+  --max-per-speaker 0 --require-full
+```
+
+Prepare train and eval with explicit overlap checks:
+
+```bash
+python train/prepare_dataset.py --input slices/malayalam/stage_a_raw --out prepared/malayalam/stage_a
+python train/prepare_dataset.py --input slices/malayalam/stage_b_raw --out prepared/malayalam/stage_b
+python train/prepare_dataset.py --input slices/malayalam/heldout_style_raw \
+  --out prepared/malayalam/heldout_style \
+  --exclude-metadata prepared/malayalam/stage_b/metadata.jsonl
+python train/prepare_dataset.py --input slices/malayalam/heldout_speaker_raw \
+  --out prepared/malayalam/heldout_speaker \
+  --exclude-metadata prepared/malayalam/stage_a/metadata.jsonl \
+  --exclude-speaker-overlap
+```
+
+For a multi-language run repeat per language; combine prepared `metadata.jsonl`
+rows under one training directory (point `wav_path` to the local WAVs) or train
+per-language and evaluate separately. Stage A+B both go into the trainer's
+one dataset.
+
+### Dialect/region prompt pool (evaluation only, not training)
+
+```bash
+# IndicVoices valid (fields include district/state)
+python train/fetch_slice.py \
+  --source parquet --hf-repo ai4bharat/IndicVoices \
+  --parquet "malayalam/valid-00000-of-00002.parquet" \
+  --kind indicvoices --config malayalam --language Malayalam --split valid \
+  --out slices/malayalam/dialect_iv_raw \
+  --max-clips 100 --min-duration 2.0 --max-duration 10.0 \
+  --require-nonempty-any district,state --max-per-speaker 0 --require-full
+
+# Vaani train (transcript field; isTranscriptionAvailable must be true)
+python train/fetch_slice.py \
+  --source parquet --hf-repo ARTPARK-IISc/Vaani \
+  --parquet "audio/Malayalam/train-00000-of-00163.parquet" \
+  --kind vaani --config "audio/Malayalam" --language Malayalam --split train \
+  --out slices/malayalam/dialect_vaani_raw \
+  --max-clips 100 --min-duration 2.0 --max-duration 10.0 \
+  --require-nonempty-any district,state --max-per-speaker 0 --require-full
+```
+
+Caveat: `district`/`state` are geographic metadata, not phonetic dialect labels.
+Do not claim dialect accuracy from these without a human/ASR-stratified grading
+plan. These prompts stay out of training.
+
+### Rasa rows-API alternative (no shard download)
+
+```bash
+python train/fetch_slice.py --source rasa-rows --kind rasa \
+  --dataset ai4bharat/Rasa --config Malayalam --split train --language Malayalam \
+  --out slices/malayalam/rasa_rows \
+  --max-clips 12 --scan-pages 4 --min-duration 2.0 --max-duration 8.0 \
+  --styles "HAPPY,ANGER,SAD,FEAR,SURPRISE,DISGUST,CONV,NEWS,WIKI,BOOK" \
+  --seed 666 --require-full
+```
+
+## 4. Training command (after smoke passes)
+
+```bash
+python train/indicf5_finetune.py \
+  --f5-src /content/voxforge-smoke/IndicF5 \
+  --data-dir prepared/malayalam/train \
+  --output-dir runs/malayalam-stage-ab \
+  --vocab /content/voxforge-smoke/base_model/checkpoints/vocab.txt \
+  --init-safetensors /content/voxforge-smoke/base_model/model.safetensors \
+  --max-steps 2000 --schedule-steps 2000 --max-minutes 180 \
+  --batch-size-type sample --sample-batch-size 2 --grad-accum 4 \
+  --lr 1e-5 --warmup-steps 50 --min-lr-ratio 0.1 \
+  --amp bf16 --grad-checkpointing --ema --save-every 100 --seed 666
+```
+
+- Use `--batch-size-type frame --batch-frames 1600 --max-samples 4` only after
+  the smoke reports VRAM headroom; frame mode packs by total mel frames.
+- Use `--amp bf16` on T4 (measured clean). Do not switch to `--amp fp16` without
+  re-running the nonfinite-loss gate; fp16 forward produced NaNs on this base
+  model in the T4 trial.
+- On Colab, run one phase per invocation with the same `--max-steps`/`--schedule-steps`
+  (or same `--schedule-steps` horizon) and `--max-minutes` ~180-240, then rerun
+  with `--resume`; `model_last.pt` stores model/EMA/optimizer/scheduler/step,
+  micro-batch cursor, scaler state, and torch RNG state. Fresh runs refuse to
+  overwrite an existing `model_last.pt`.
+- Resume is designed to continue the same data cursor/LR horizon. Local CPU
+  check showed identical step/cursor/scheduler/RNG and losses to printed 6
+  decimals, with tiny (~1e-5) weight differences from non-deterministic CPU
+  threaded reductions; not claimed bitwise on GPU.
+- Non-finite losses are logged and skipped without corrupting weights;
+  oversized batches (`B*T > --max-batch-frames`) are logged and skipped.
+- Exit code 130 on Ctrl-C after saving `model_last.pt`.
+
+## 5. Export back to VoxForge-IndicF5 layout
+
+```bash
+python train/export_indicf5.py \
+  --checkpoint runs/malayalam-stage-ab/model_last.pt \
+  --base-dir /content/voxforge-smoke/base_model \
+  --out-dir exports/malayalam-stage-ab \
+  --weights ema
+```
+
+Output `exports/malayalam-stage-ab/` has `config.json`,
+`checkpoints/vocab.txt`, `model.safetensors` (364 transformer tensors + 83
+copied Vocos vocoder tensors = 447 keys, same as base), and
+`export_manifest.json` with hashes. VoxForge sidecar then uses:
+
+```bash
+INDICF5_MODEL=/absolute/path/to/exports/malayalam-stage-ab
+```
+
+Full export was round-trip tested locally: exporting the base-converted
+checkpoint reproduced all 447 keys and tensor values byte-for-byte identical to
+`models/indicf5-base/model.safetensors` (size 1,402,789,408 bytes).
+
+## 6. Local self-check (CPU, already run)
+
+Raw machine-readable result: `train/selfcheck_report.json` (run 2026-12-24 UTC,
+Python 3.13.13, `--include-heavy`, `ok: true`, ~4 min CPU). Reproduce:
+
+```bash
+python train/selfcheck.py \
+  --workdir C:/Windows/Temp/opencode/voxforge-selfcheck-final \
+  --f5-src C:/Windows/Temp/opencode/indicf5-git \
+  --include-heavy
+```
+
+Latest results:
+
+| Check | Evidence |
+|---|---|
+| Manifest | 11 languages, 4 gated CC-BY-4.0 datasets, 0 missing schema fields, train slice 14.88 GB, dialect pool 8.85 GB |
+| Real parquet fetch + prep | 6 Malayalam Rasa test clips, 6 styles, 6 rows prepared 24 kHz mono, 0 dropped, 26.87 s total; upstream F5 `CustomDatasetPath` loaded 6 rows, columns `[audio_path, text, duration]`, first frame len 478.31 |
+| `colab_smoke --dry-run` | OK, no missing scripts, no downloads (CPU dry-run) |
+| Tiny DiT train + EMA + grad checkpointing | 4-step full run vs 2-step + `--resume` to 4: steps 4/4, micro-batch cursor 8/8, scheduler and CPU RNG equal, losses identical at 6 dp `[8.051255, 10.659985, 9.021536, 9.625814]`; max weight diff online 6.94e-6, EMA 2.76e-6 (CPU reduction nondeterminism); fresh rerun refused overwrite |
+| Tiny export round-trip | 54 transformer + 2 copied tensors (56), vocoder preserved, transformer == EMA, exported safetensors reloads through trainer loader |
+| Heavy real-base round-trip | `convert_checkpoint` meta check: 364/364 CFM keys matched, 0 missing/unexpected/shape mismatch; `export_indicf5`: 447 keys (364 transformer + 83 vocoder), 0 value mismatches, 1,402,789,408 bytes, SHA-256 `ba7f3671...a1865c` identical to `models/indicf5-base/model.safetensors` |
+| Real direct init (manual) | Full CFM built on CPU: 337,096,804 params; `load_safetensors_weights` loaded all 364 transformer keys from real `model.safetensors` in 3.7 s, 83 vocoder keys skipped |
+
+Local CPU checks prove plumbing; the Colab T4 smoke above proves one bounded
+pipeline (init -> bf16 train -> exact resume -> export) on real hardware with
+measured VRAM/time. Neither proves fine-tune quality.
+
+### Known limits
+
+- Smoke step count is only a pipeline test (init -> train -> resume -> export),
+  not evidence of quality improvement. Neither the bounded 150-step Stage A+B
+  run nor the expanded 1500-step run (3,789 rows / 6.62 h / 296 speakers,
+  112-probe eval v2) showed a measurable clone/style gain over base; the
+  expanded run significantly worsened ASR CER overall/clone and clone F0-spread
+  deviation (see §2b/§2c and `train/malayalam_stage_ab_expanded_report.md`).
+  Keep base as serving default until held-out CIs + native-listener A/B support
+  a checkpoint.
+- Stage A+B evaluation limits: style probes share Rasa's two voices with
+  training and use prosody proxies (F0 spread/mean, energy spread, rate) with no
+  emotion classifier or human panel; dialect remains ungraded. Language tags
+  differed across sources (`ml` vs `Malayalam`) — normalize before multi-language
+  merging.
+- T4 fp16 AMP produced frequent nonfinite forward losses; bf16 is the measured
+  safe mode. Other GPUs (Ampere+) should still re-check nonfinite counts.
+- Official weight SHA may differ from the mirror SHA; `colab_smoke` reports it
+  and does not silently treat the mirror as release-clear. Official gated
+  `AI4Bharat/IndicF5` still needs accepted terms + browser login with the token
+  account.
+- `train_slice` all-11-language download is ~14.9 GB; free Colab disk is tight.
+  Prefer per-language slices (or start with Malayalam) and Stage A+B only.
+- Checkpoint size is 5.1 GiB and Colab disk writes are slow (~3 min each);
+  budget I/O or use fewer saves/old-checkpoint cleanup.

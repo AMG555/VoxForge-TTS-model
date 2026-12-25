@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "elapsed_seconds": 382.97,
+  "output": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\out\\cov_punjabi.wav",
+  "output_bytes": 174812,
+  "headers": {
+    "Content-Type": "audio/wav",
+    "X-VoxForge-Backend": "indicf5",
+    "X-VoxForge-Device": "cpu",
+    "X-VoxForge-Transcript-Source": "provided"
+  },
+  "reference_audio": "D:\\PROJECTS\\AI_BASED_PROJECTS\\VoxForge-FineTuned-Model\\pilot\\refs\\native\\punjabi_ref.wav",
+  "language": "pa",
+  "text": "ਗੁਆਂਢੀ ਮਿਠਾਈ ਦੀ ਦੁਕਾਨ ਵਿੱਚ ਸਮੋਸੇ ਦੀ ਮਹਿਕ ਸਵਰ ਵਰਗੀ ਹੈ।",
+  "acoustic": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "duration_seconds": 3.641,
+    "peak": 0.89124,
+    "peak_dbfs": -1.0,
+    "rms": 0.11722,
+    "rms_dbfs": -18.62,
+    "speech_frame_ratio": 0.907,
+    "clipped_samples": 0
+  }
+}

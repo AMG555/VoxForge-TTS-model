@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-25",
+  "status": "ok",
+  "verdict": "Expanded 1500-step Stage A+B fine-tune completed cleanly and exported/loaded through the IndicF5 sidecar, but held-out eval shows no measurable clone/style gain over the official base. ASR CER worsened significantly overall and on clone probes; clone F0-spread deviation worsened; speaker similarity was flat and style energy-spread alignment improved slightly. Do not claim quality improvement from this run.",
+  "run": {
+    "platform": "Google Colab free Tesla T4 (14.56 GiB), torch 2.14.1+cu130, CUDA 13.0",
+    "base_model": "AI4Bharat/IndicF5 official revision fb652a96e508091045890dae5bb99fe511facbcf, model.safetensors SHA-256 ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+    "upstream_source_commit": "13f7c4d627cc10111aea8fe9c0039462cacacdc7",
+    "status": "ok",
+    "stop_reason": "max_steps",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "start_step": 0,
+    "end_step": 1500,
+    "max_steps": 1500,
+    "schedule_steps": 1500,
+    "invocation_elapsed_s": 4941.52,
+    "sec_per_step_including_checkpoint_io": 3.294,
+    "pure_step_time": {
+      "n": 1500,
+      "mean_s": 2.702,
+      "median_s": 2.731,
+      "min_s": 1.466,
+      "max_s": 4.27,
+      "sum_s": 4053.1
+    },
+    "peak_vram_alloc_gb": 7.62,
+    "peak_vram_reserved_gb": 9.854,
+    "amp": "bf16",
+    "grad_checkpointing": true,
+    "ema": true,
+    "save_every": 250,
+    "seed": 666,
+    "nonfinite_losses": 0,
+    "amp_skipped_steps": 0,
+    "skipped_large_batches": 0,
+    "losses": {
+      "first": 0.6081713438034058,
+      "last": 0.5252416729927063,
+      "mean": 0.6724,
+      "median": 0.5838,
+      "min": 0.3553,
+      "max": 4.5872,
+      "first_25_mean": 0.6009,
+      "mid_25_mean": 0.7446,
+      "last_25_mean": 0.6459
+    },
+    "args": {
+      "batch_size_type": "sample",
+      "sample_batch_size": 2,
+      "grad_accum": 2,
+      "max_duration": 10.0,
+      "lr": 1e-05,
+      "warmup_steps": 50,
+      "min_lr_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "amp": "bf16",
+      "grad_checkpointing": true,
+      "ema": true,
+      "save_every": 250,
+      "seed": 666,
+      "max_minutes": 150.0
+    },
+    "trainer_metadata": {
+      "rows": 3789,
+      "total_hours": 6.6191,
+      "unique_speakers": 296,
+      "unique_styles": 12,
+      "unique_languages": [
+        "ml"
+      ],
+      "stage_a": {
+        "rows": 3089,
+        "hours": 5.5836,
+        "speakers": 294,
+        "styles": {
+          "Extempore": 2699,
+          "Read": 390
+        }
+      },
+      "stage_b": {
+        "rows": 700,
+        "hours": 1.0354,
+        "speakers": 2,
+        "styles": {
+          "HAPPY": 70,
+          "ANGER": 70,
+          "SAD": 70,
+          "FEAR": 70,
+          "SURPRISE": 70,
+          "DISGUST": 70,
+          "CONV": 70,
+          "NEWS": 70,
+          "WIKI": 70,
+          "BOOK": 70
+        },
+        "gender_style": {
+          "HAPPY|Female": 35,
+          "HAPPY|Male": 35,
+          "ANGER|Female": 35,
+          "ANGER|Male": 35,
+          "SAD|Female": 35,
+          "SAD|Male": 35,
+          "FEAR|Female": 35,
+          "FEAR|Male": 35,
+          "SURPRISE|Female": 35,
+          "SURPRISE|Male": 35,
+          "DISGUST|Female": 35,
+          "DISGUST|Male": 35,
+          "CONV|Female": 35,
+          "CONV|Male": 35,
+          "NEWS|Female": 35,
+          "NEWS|Male": 35,
+          "WIKI|Female": 35,
+          "WIKI|Male": 35,
+          "BOOK|Female": 35,
+          "BOOK|Male": 35
+        }
+      },
+      "genders": {
+        "Female": 2410,
+        "Male": 1379
+      },
+      "source_datasets": [
+        "ai4bharat/Rasa",
+        "ai4bharat/indicvoices_r"
+      ]
+    },
+    "checkpoint": {
+      "path": "/content/voxforge-ml/runs/malayalam-stage-ab-v2/model_last.pt",
+      "bytes": 5394120264,
+      "sha256": "e26cfb1568e9a853404ea2fbcce05efdcb6a8c7a3a80ef5123a108b38c4cec68",
+      "step": 1500
+    },
+    "export": {
+      "manifest": {
+        "created_at": "2026-12-24T23:25:30.953830+00:00",
+        "exported_for": "VoxForge IndicF5 sidecar (config.json + checkpoints/vocab.txt + model.safetensors)",
+        "base_dir": "/content/voxforge-ml/base_model",
+        "base_safetensors_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+        "base_config_sha256": "9d2bc0d96078b6914e9d77d3b7236c473fa11220a12b7ac0e3fdd148d0533591",
+        "base_vocab_sha256": "d3a5ff6aac12ea4fb50628a66a97b20c1e83b9e5ca356e5afae17b511cda96df",
+        "checkpoint": "/content/voxforge-ml/runs/malayalam-stage-ab-v2/model_last.pt",
+        "checkpoint_sha256": "e26cfb1568e9a853404ea2fbcce05efdcb6a8c7a3a80ef5123a108b38c4cec68",
+        "checkpoint_step": 1500,
+        "checkpoint_train_elapsed_s": 4867.606273701,
+        "weights_source": "ema_model_state_dict",
+        "transformer_keys": 364,
+        "non_transformer_keys_copied": 83,
+        "total_output_keys": 447,
+        "output_safetensors_sha256": "82f30642c4c84dd7c5875745e0ea7672ea000c9224e825f68821cc718a39cbf7",
+        "output_safetensors_bytes": 1402789408,
+        "license_warning": "Do not release weights until the IndicF5 weight license/provenance chain is confirmed with AI4Bharat; datasets Rasa/IndicVoices-R/IndicVoices/Vaani are CC-BY-4.0 and need attribution."
+      },
+      "weights_source": "ema_model_state_dict",
+      "transformer_keys": 364,
+      "non_transformer_keys_copied": 83,
+      "total_keys": 447,
+      "safetensors_bytes": 1402789408,
+      "safetensors_sha256": "82f30642c4c84dd7c5875745e0ea7672ea000c9224e825f68821cc718a39cbf7"
+    },
+    "data": {
+      "stage_a": {
+        "rows": 3089,
+        "hours": 5.5836,
+        "speakers": 294,
+        "styles": {
+          "Extempore": 2699,
+          "Read": 390
+        },
+        "source": "IndicVoices-R train shards 0-25 (prepared slice)"
+      },
+      "stage_b": {
+        "rows": 700,
+        "hours": 1.0354,
+        "speakers": 2,
+        "style_gender": "10 styles x 2 genders x 35 clips",
+        "source": "Rasa train parquet shards 0-11 (female) + 28-39 (male)"
+      },
+      "combined": {
+        "rows": 3789,
+        "hours": 6.6191,
+        "unique_speakers": 296,
+        "unique_styles": 12,
+        "languages": [
+          "ml"
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "protocol": "112 held-out probe pairs: 80 style probes (10 styles x 2 voices x 4 target clips) from all 7 Rasa test shards and 32 clone probes (16 speakers x 2 clips) from both IndicVoices-R test shards; identical payloads/seed 1234/NFE 32 for base and EMA-finetuned exports via VoxForge IndicF5 sidecar; graded with Vegam Malayalam ASR CUDA int8, Resemblyzer speaker encoder CUDA, librosa YIN F0 and RMS energy; paired bootstrap 5000 resamples seed 20261224.",
+    "synthesis": {
+      "requests": 224,
+      "http_200": 224,
+      "wavs": 224,
+      "failed": 0,
+      "format": "24 kHz mono PCM_16",
+      "identical_base_finetuned_hashes": 0,
+      "finetuned_clipped_clips": 1,
+      "non_malayalam_script_clips": 0,
+      "ab_kit_items": 112,
+      "ab_native_listener_ratings": "pending"
+    },
+    "asr_device": "cuda/vegam-whisper-medium-ml-int8",
+    "speaker_device": "cuda",
+    "by_model": {
+      "base": {
+        "all": {
+          "n": 112,
+          "asr_cer_mean": 0.0861,
+          "asr_cer_median": 0.048,
+          "asr_char_sim_mean": 0.9419,
+          "speaker_cos_gen_ref_mean": 0.8709,
+          "speaker_cos_gen_target_real_mean": 0.8481,
+          "duration_s_mean": 4.6866,
+          "f0_std_st_mean": 2.8671,
+          "energy_std_db_mean": 5.7548,
+          "style_vs_ref_abs_f0_std_st": 0.6712,
+          "style_vs_ref_abs_f0_mean_st": 1.0474,
+          "style_vs_ref_abs_energy_std_db": 0.6772,
+          "style_vs_ref_rate_rel_err": 0.4154,
+          "style_vs_target_abs_f0_std_st": 0.9438,
+          "style_vs_target_duration_ratio": 0.9149,
+          "clipped_clips": 0,
+          "non_malayalam_script_clips": 0,
+          "speaker_top1_acc": 0.4375,
+          "speaker_top1_correct_n": 14,
+          "speaker_top1_margin_mean": 0.0468
+        },
+        "clone": {
+          "n": 32,
+          "asr_cer_mean": 0.1119,
+          "asr_cer_median": 0.0603,
+          "asr_char_sim_mean": 0.9167,
+          "speaker_cos_gen_ref_mean": 0.8358,
+          "speaker_cos_gen_target_real_mean": 0.7655,
+          "duration_s_mean": 3.5546,
+          "f0_std_st_mean": 2.1325,
+          "energy_std_db_mean": 5.6194,
+          "style_vs_ref_abs_f0_std_st": 0.7666,
+          "style_vs_ref_abs_f0_mean_st": 0.8166,
+          "style_vs_ref_abs_energy_std_db": 0.8541,
+          "style_vs_ref_rate_rel_err": 0.4249,
+          "style_vs_target_abs_f0_std_st": 1.3809,
+          "style_vs_target_duration_ratio": 0.8795,
+          "clipped_clips": 0,
+          "non_malayalam_script_clips": 0,
+          "speaker_top1_acc": 0.4375,
+          "speaker_top1_correct_n": 14,
+          "speaker_top1_margin_mean": 0.0468
+        },
+        "style": {
+          "n": 80,
+          "asr_cer_mean": 0.0758,
+          "asr_cer_median": 0.0471,
+          "asr_char_sim_mean": 0.952,
+          "speaker_cos_gen_ref_mean": 0.8849,
+          "speaker_cos_gen_target_real_mean": 0.8811,
+          "duration_s_mean": 5.1393,
+          "f0_std_st_mean": 3.161,
+          "energy_std_db_mean": 5.809,
+          "style_vs_ref_abs_f0_std_st": 0.6331,
+          "style_vs_ref_abs_f0_mean_st": 1.1397,
+          "style_vs_ref_abs_energy_std_db": 0.6065,
+          "style_vs_ref_rate_rel_err": 0.4117,
+          "style_vs_target_abs_f0_std_st": 0.769,
+          "style_vs_target_duration_ratio": 0.9291,
+          "clipped_clips": 0,
+          "non_malayalam_script_clips": 0,
+          "speaker_top1_acc": null,
+          "speaker_top1_correct_n": null,
+          "speaker_top1_margin_mean": null
+        }
+      },
+      "finetuned": {
+        "all": {
+          "n": 112,
+          "asr_cer_mean": 0.097,
+          "asr_cer_median": 0.0489,
+          "asr_char_sim_mean": 0.9368,
+          "speaker_cos_gen_ref_mean": 0.8705,
+          "speaker_cos_gen_target_real_mean": 0.8504,
+          "duration_s_mean": 4.6863,
+          "f0_std_st_mean": 3.0204,
+          "energy_std_db_mean": 5.8396,
+          "style_vs_ref_abs_f0_std_st": 0.6709,
+          "style_vs_ref_abs_f0_mean_st": 0.9799,
+          "style_vs_ref_abs_energy_std_db": 0.5993,
+          "style_vs_ref_rate_rel_err": 0.4179,
+          "style_vs_target_abs_f0_std_st": 0.9985,
+          "style_vs_target_duration_ratio": 0.9153,
+          "clipped_clips": 1,
+          "non_malayalam_script_clips": 0,
+          "speaker_top1_acc": 0.375,
+          "speaker_top1_correct_n": 12,
+          "speaker_top1_margin_mean": 0.0478
+        },
+        "clone": {
+          "n": 32,
+          "asr_cer_mean": 0.1306,
+          "asr_cer_median": 0.0912,
+          "asr_char_sim_mean": 0.905,
+          "speaker_cos_gen_ref_mean": 0.8326,
+          "speaker_cos_gen_target_real_mean": 0.7659,
+          "duration_s_mean": 3.5809,
+          "f0_std_st_mean": 2.1381,
+          "energy_std_db_mean": 5.7188,
+          "style_vs_ref_abs_f0_std_st": 0.9741,
+          "style_vs_ref_abs_f0_mean_st": 0.7547,
+          "style_vs_ref_abs_energy_std_db": 0.8216,
+          "style_vs_ref_rate_rel_err": 0.4277,
+          "style_vs_target_abs_f0_std_st": 1.5866,
+          "style_vs_target_duration_ratio": 0.8867,
+          "clipped_clips": 1,
+          "non_malayalam_script_clips": 0,
+          "speaker_top1_acc": 0.375,
+          "speaker_top1_correct_n": 12,
+          "speaker_top1_margin_mean": 0.0478
+        },
+        "style": {
+          "n": 80,
+          "asr_cer_mean": 0.0836,
+          "asr_cer_median": 0.0426,
+          "asr_char_sim_mean": 0.9495,
+          "speaker_cos_gen_ref_mean": 0.8857,
+          "speaker_cos_gen_target_real_mean": 0.8841,
+          "duration_s_mean": 5.1284,
+          "f0_std_st_mean": 3.3733,
+          "energy_std_db_mean": 5.8879,
+          "style_vs_ref_abs_f0_std_st": 0.5496,
+          "style_vs_ref_abs_f0_mean_st": 1.07,
+          "style_vs_ref_abs_energy_std_db": 0.5104,
+          "style_vs_ref_rate_rel_err": 0.414,
+          "style_vs_target_abs_f0_std_st": 0.7632,
+          "style_vs_target_duration_ratio": 0.9268,
+          "clipped_clips": 0,
+          "non_malayalam_script_clips": 0,
+          "speaker_top1_acc": null,
+          "speaker_top1_correct_n": null,
+          "speaker_top1_margin_mean": null
+        }
+      }
+    },
+    "paired": {
+      "all": {
+        "n_pairs": 112,
+        "delta_asr_cer": 0.0109,
+        "delta_asr_char_sim": -0.0051,
+        "delta_speaker_cos_gen_ref": -0.0003,
+        "delta_speaker_cos_gen_target_real": 0.0023,
+        "improved_asr_cer_pairs": 23,
+        "improved_speaker_cos_pairs": 56,
+        "improved_char_sim_pairs": 25,
+        "delta_style_abs_f0_std_st": -0.0004,
+        "delta_style_abs_f0_mean_st": -0.0675,
+        "delta_style_abs_energy_std_db": -0.0779,
+        "delta_style_rate_rel_err": 0.0025,
+        "delta_style_vs_target_abs_f0_std_st": 0.0546,
+        "delta_style_vs_target_duration_ratio": 0.0004,
+        "delta_speaker_top1_margin": 0.0009,
+        "improved_speaker_top1_margin_pairs": 15
+      },
+      "clone": {
+        "n_pairs": 32,
+        "delta_asr_cer": 0.0187,
+        "delta_asr_char_sim": -0.0117,
+        "delta_speaker_cos_gen_ref": -0.0032,
+        "delta_speaker_cos_gen_target_real": 0.0005,
+        "improved_asr_cer_pairs": 6,
+        "improved_speaker_cos_pairs": 16,
+        "improved_char_sim_pairs": 7,
+        "delta_style_abs_f0_std_st": 0.2075,
+        "delta_style_abs_f0_mean_st": -0.0619,
+        "delta_style_abs_energy_std_db": -0.0325,
+        "delta_style_rate_rel_err": 0.0028,
+        "delta_style_vs_target_abs_f0_std_st": 0.2056,
+        "delta_style_vs_target_duration_ratio": 0.0072,
+        "delta_speaker_top1_margin": 0.0009,
+        "improved_speaker_top1_margin_pairs": 15
+      },
+      "style": {
+        "n_pairs": 80,
+        "delta_asr_cer": 0.0078,
+        "delta_asr_char_sim": -0.0025,
+        "delta_speaker_cos_gen_ref": 0.0008,
+        "delta_speaker_cos_gen_target_real": 0.003,
+        "improved_asr_cer_pairs": 17,
+        "improved_speaker_cos_pairs": 40,
+        "improved_char_sim_pairs": 18,
+        "delta_style_abs_f0_std_st": -0.0835,
+        "delta_style_abs_f0_mean_st": -0.0698,
+        "delta_style_abs_energy_std_db": -0.0961,
+        "delta_style_rate_rel_err": 0.0024,
+        "delta_style_vs_target_abs_f0_std_st": -0.0058,
+        "delta_style_vs_target_duration_ratio": -0.0023,
+        "delta_speaker_top1_margin": null,
+        "improved_speaker_top1_margin_pairs": 0
+      }
+    },
+    "bootstrap": {
+      "all": {
+        "asr_cer": {
+          "mean_delta": 0.0109,
+          "ci95_low": 0.0005,
+          "ci95_high": 0.0253,
+          "n": 112
+        },
+        "asr_char_sim": {
+          "mean_delta": -0.0051,
+          "ci95_low": -0.0117,
+          "ci95_high": 0.0002,
+          "n": 112
+        },
+        "speaker_cos_gen_ref": {
+          "mean_delta": -0.0003,
+          "ci95_low": -0.0031,
+          "ci95_high": 0.0024,
+          "n": 112
+        },
+        "speaker_cos_gen_target_real": {
+          "mean_delta": 0.0023,
+          "ci95_low": -0.001,
+          "ci95_high": 0.0056,
+          "n": 112
+        },
+        "style_abs_f0_std_st": {
+          "mean_delta": -0.0004,
+          "ci95_low": -0.0848,
+          "ci95_high": 0.0903,
+          "n": 112
+        },
+        "style_abs_f0_mean_st": {
+          "mean_delta": -0.0675,
+          "ci95_low": -0.152,
+          "ci95_high": 0.0138,
+          "n": 112
+        },
+        "style_abs_energy_std_db": {
+          "mean_delta": -0.0779,
+          "ci95_low": -0.1296,
+          "ci95_high": -0.0244,
+          "n": 112
+        },
+        "style_rate_rel_err": {
+          "mean_delta": 0.0025,
+          "ci95_low": -0.0019,
+          "ci95_high": 0.0076,
+          "n": 112
+        },
+        "style_vs_target_abs_f0_std_st": {
+          "mean_delta": 0.0546,
+          "ci95_low": -0.0398,
+          "ci95_high": 0.149,
+          "n": 112
+        },
+        "style_vs_target_duration_ratio": {
+          "mean_delta": 0.0004,
+          "ci95_low": -0.0038,
+          "ci95_high": 0.0042,
+          "n": 112
+        }
+      },
+      "clone": {
+        "asr_cer": {
+          "mean_delta": 0.0187,
+          "ci95_low": 0.0008,
+          "ci95_high": 0.0445,
+          "n": 32
+        },
+        "asr_char_sim": {
+          "mean_delta": -0.0117,
+          "ci95_low": -0.0279,
+          "ci95_high": 0.0008,
+          "n": 32
+        },
+        "speaker_cos_gen_ref": {
+          "mean_delta": -0.0032,
+          "ci95_low": -0.0097,
+          "ci95_high": 0.0031,
+          "n": 32
+        },
+        "speaker_cos_gen_target_real": {
+          "mean_delta": 0.0005,
+          "ci95_low": -0.008,
+          "ci95_high": 0.0091,
+          "n": 32
+        },
+        "style_abs_f0_std_st": {
+          "mean_delta": 0.2075,
+          "ci95_low": 0.0275,
+          "ci95_high": 0.4044,
+          "n": 32
+        },
+        "style_abs_f0_mean_st": {
+          "mean_delta": -0.0619,
+          "ci95_low": -0.1956,
+          "ci95_high": 0.07,
+          "n": 32
+        },
+        "style_abs_energy_std_db": {
+          "mean_delta": -0.0325,
+          "ci95_low": -0.1509,
+          "ci95_high": 0.0878,
+          "n": 32
+        },
+        "style_rate_rel_err": {
+          "mean_delta": 0.0028,
+          "ci95_low": -0.0062,
+          "ci95_high": 0.0108,
+          "n": 32
+        },
+        "style_vs_target_abs_f0_std_st": {
+          "mean_delta": 0.2056,
+          "ci95_low": 0.0237,
+          "ci95_high": 0.3984,
+          "n": 32
+        },
+        "style_vs_target_duration_ratio": {
+          "mean_delta": 0.0072,
+          "ci95_low": 0.001,
+          "ci95_high": 0.0153,
+          "n": 32
+        },
+        "speaker_top1_margin": {
+          "mean_delta": 0.0009,
+          "ci95_low": -0.006,
+          "ci95_high": 0.0071,
+          "n": 32
+        }
+      },
+      "style": {
+        "asr_cer": {
+          "mean_delta": 0.0078,
+          "ci95_low": -0.0032,
+          "ci95_high": 0.025,
+          "n": 80
+        },
+        "asr_char_sim": {
+          "mean_delta": -0.0025,
+          "ci95_low": -0.0092,
+          "ci95_high": 0.0027,
+          "n": 80
+        },
+        "speaker_cos_gen_ref": {
+          "mean_delta": 0.0008,
+          "ci95_low": -0.002,
+          "ci95_high": 0.0036,
+          "n": 80
+        },
+        "speaker_cos_gen_target_real": {
+          "mean_delta": 0.003,
+          "ci95_low": -0.0001,
+          "ci95_high": 0.0062,
+          "n": 80
+        },
+        "style_abs_f0_std_st": {
+          "mean_delta": -0.0835,
+          "ci95_low": -0.1678,
+          "ci95_high": 0.002,
+          "n": 80
+        },
+        "style_abs_f0_mean_st": {
+          "mean_delta": -0.0698,
+          "ci95_low": -0.1745,
+          "ci95_high": 0.0351,
+          "n": 80
+        },
+        "style_abs_energy_std_db": {
+          "mean_delta": -0.0961,
+          "ci95_low": -0.1524,
+          "ci95_high": -0.0405,
+          "n": 80
+        },
+        "style_rate_rel_err": {
+          "mean_delta": 0.0024,
+          "ci95_low": -0.0024,
+          "ci95_high": 0.009,
+          "n": 80
+        },
+        "style_vs_target_abs_f0_std_st": {
+          "mean_delta": -0.0058,
+          "ci95_low": -0.1121,
+          "ci95_high": 0.0995,
+          "n": 80
+        },
+        "style_vs_target_duration_ratio": {
+          "mean_delta": -0.0023,
+          "ci95_low": -0.0074,
+          "ci95_high": 0.0015,
+          "n": 80
+        }
+      }
+    },
+    "speaker_top1": {
+      "base": {
+        "n": 32,
+        "top1_correct": 14,
+        "top1_acc": 0.4375,
+        "margin_mean": 0.0468,
+        "rank_histogram": {
+          "1": 14,
+          "2": 4,
+          "3": 3,
+          "4": 3,
+          "5": 1,
+          "6": 1,
+          "7": 3,
+          "8": 2,
+          "9": 1,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0
+        }
+      },
+      "finetuned": {
+        "n": 32,
+        "top1_correct": 12,
+        "top1_acc": 0.375,
+        "margin_mean": 0.0478,
+        "rank_histogram": {
+          "1": 12,
+          "2": 8,
+          "3": 2,
+          "4": 4,
+          "5": 0,
+          "6": 1,
+          "7": 1,
+          "8": 0,
+          "9": 3,
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0
+        }
+      }
+    },
+    "by_style": {
+      "HAPPY": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0833,
+          "speaker_cos_gen_ref": 0.8981,
+          "abs_f0_std_st": 0.8488,
+          "abs_f0_mean_st": 1.3237,
+          "abs_energy_std_db": 0.6325
+        },
+        "finetuned": {
+          "asr_cer": 0.0857,
+          "speaker_cos_gen_ref": 0.9009,
+          "abs_f0_std_st": 0.65,
+          "abs_f0_mean_st": 1.0862,
+          "abs_energy_std_db": 0.4712
+        }
+      },
+      "ANGER": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0816,
+          "speaker_cos_gen_ref": 0.9137,
+          "abs_f0_std_st": 0.6288,
+          "abs_f0_mean_st": 1.0288,
+          "abs_energy_std_db": 0.4725
+        },
+        "finetuned": {
+          "asr_cer": 0.1474,
+          "speaker_cos_gen_ref": 0.917,
+          "abs_f0_std_st": 0.5087,
+          "abs_f0_mean_st": 1.0063,
+          "abs_energy_std_db": 0.2712
+        }
+      },
+      "SAD": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0578,
+          "speaker_cos_gen_ref": 0.8485,
+          "abs_f0_std_st": 0.5637,
+          "abs_f0_mean_st": 1.1313,
+          "abs_energy_std_db": 0.5112
+        },
+        "finetuned": {
+          "asr_cer": 0.0689,
+          "speaker_cos_gen_ref": 0.8545,
+          "abs_f0_std_st": 0.4862,
+          "abs_f0_mean_st": 0.8662,
+          "abs_energy_std_db": 0.6012
+        }
+      },
+      "FEAR": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0245,
+          "speaker_cos_gen_ref": 0.8683,
+          "abs_f0_std_st": 0.6213,
+          "abs_f0_mean_st": 0.8975,
+          "abs_energy_std_db": 0.6212
+        },
+        "finetuned": {
+          "asr_cer": 0.0207,
+          "speaker_cos_gen_ref": 0.8709,
+          "abs_f0_std_st": 0.595,
+          "abs_f0_mean_st": 0.9875,
+          "abs_energy_std_db": 0.6675
+        }
+      },
+      "SURPRISE": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0916,
+          "speaker_cos_gen_ref": 0.8814,
+          "abs_f0_std_st": 0.5275,
+          "abs_f0_mean_st": 1.6075,
+          "abs_energy_std_db": 0.4163
+        },
+        "finetuned": {
+          "asr_cer": 0.0982,
+          "speaker_cos_gen_ref": 0.8817,
+          "abs_f0_std_st": 0.53,
+          "abs_f0_mean_st": 1.3887,
+          "abs_energy_std_db": 0.3363
+        }
+      },
+      "DISGUST": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.1993,
+          "speaker_cos_gen_ref": 0.8855,
+          "abs_f0_std_st": 0.6887,
+          "abs_f0_mean_st": 1.1538,
+          "abs_energy_std_db": 0.8163
+        },
+        "finetuned": {
+          "asr_cer": 0.1906,
+          "speaker_cos_gen_ref": 0.8852,
+          "abs_f0_std_st": 0.5275,
+          "abs_f0_mean_st": 1.0075,
+          "abs_energy_std_db": 0.5962
+        }
+      },
+      "CONV": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0477,
+          "speaker_cos_gen_ref": 0.8713,
+          "abs_f0_std_st": 0.6325,
+          "abs_f0_mean_st": 1.2225,
+          "abs_energy_std_db": 0.6125
+        },
+        "finetuned": {
+          "asr_cer": 0.0447,
+          "speaker_cos_gen_ref": 0.8762,
+          "abs_f0_std_st": 0.6138,
+          "abs_f0_mean_st": 1.5212,
+          "abs_energy_std_db": 0.4012
+        }
+      },
+      "NEWS": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0446,
+          "speaker_cos_gen_ref": 0.8887,
+          "abs_f0_std_st": 0.57,
+          "abs_f0_mean_st": 0.89,
+          "abs_energy_std_db": 0.49
+        },
+        "finetuned": {
+          "asr_cer": 0.0478,
+          "speaker_cos_gen_ref": 0.8852,
+          "abs_f0_std_st": 0.4463,
+          "abs_f0_mean_st": 0.9213,
+          "abs_energy_std_db": 0.4425
+        }
+      },
+      "WIKI": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.087,
+          "speaker_cos_gen_ref": 0.9035,
+          "abs_f0_std_st": 0.5025,
+          "abs_f0_mean_st": 0.6763,
+          "abs_energy_std_db": 0.7025
+        },
+        "finetuned": {
+          "asr_cer": 0.0875,
+          "speaker_cos_gen_ref": 0.8991,
+          "abs_f0_std_st": 0.6987,
+          "abs_f0_mean_st": 0.7338,
+          "abs_energy_std_db": 0.5875
+        }
+      },
+      "BOOK": {
+        "n": 8,
+        "base": {
+          "asr_cer": 0.0407,
+          "speaker_cos_gen_ref": 0.8903,
+          "abs_f0_std_st": 0.7475,
+          "abs_f0_mean_st": 1.4663,
+          "abs_energy_std_db": 0.79
+        },
+        "finetuned": {
+          "asr_cer": 0.0446,
+          "speaker_cos_gen_ref": 0.8865,
+          "abs_f0_std_st": 0.44,
+          "abs_f0_mean_st": 1.1812,
+          "abs_energy_std_db": 0.7288
+        }
+      }
+    },
+    "key_findings": {
+      "asr_cer_all": {
+        "base": 0.0861,
+        "finetuned": 0.097,
+        "delta": 0.0109,
+        "ci95": [
+          0.0005,
+          0.0253
+        ],
+        "direction": "worse, CI excludes 0"
+      },
+      "asr_cer_clone": {
+        "base": 0.1119,
+        "finetuned": 0.1306,
+        "delta": 0.0187,
+        "ci95": [
+          0.0008,
+          0.0445
+        ],
+        "direction": "worse, CI excludes 0"
+      },
+      "asr_cer_style": {
+        "base": 0.0758,
+        "finetuned": 0.0836,
+        "delta": 0.0078,
+        "ci95": [
+          -0.0032,
+          0.025
+        ],
+        "direction": "no significant change"
+      },
+      "speaker_cos_gen_ref_all": {
+        "base": 0.8709,
+        "finetuned": 0.8705,
+        "delta": -0.0003,
+        "ci95": [
+          -0.0031,
+          0.0024
+        ],
+        "direction": "flat"
+      },
+      "speaker_cos_gen_target_real_all": {
+        "base": 0.8481,
+        "finetuned": 0.8504,
+        "delta": 0.0023,
+        "ci95": [
+          -0.001,
+          0.0056
+        ],
+        "direction": "no significant change"
+      },
+      "speaker_top1_clone": {
+        "base": {
+          "acc": 0.4375,
+          "correct": 14,
+          "n": 32
+        },
+        "finetuned": {
+          "acc": 0.375,
+          "correct": 12,
+          "n": 32
+        },
+        "margin_delta": 0.0009,
+        "margin_ci95": [
+          -0.006,
+          0.0071
+        ]
+      },
+      "clone_f0_std_dev_vs_ref": {
+        "base": 0.7666,
+        "finetuned": 0.9741,
+        "delta": 0.2075,
+        "ci95": [
+          0.0275,
+          0.4044
+        ],
+        "direction": "worse, CI excludes 0"
+      },
+      "style_energy_std_dev_vs_ref": {
+        "base": 0.6065,
+        "finetuned": 0.5104,
+        "delta": -0.0961,
+        "ci95": [
+          -0.1524,
+          -0.0405
+        ],
+        "direction": "closer to reference, CI excludes 0"
+      },
+      "style_f0_mean_dev_vs_ref": {
+        "base": 1.1397,
+        "finetuned": 1.07,
+        "delta": -0.0698,
+        "ci95": [
+          -0.1745,
+          0.0351
+        ],
+        "direction": "no significant change"
+      }
+    }
+  },
+  "limits": [
+    "Stage B style probes share Rasa's two proxy voices with training and use prosody proxies; native-listener/emotion A/B sheet is built but unrated.",
+    "Clone probes use 16 speakers/32 clips; speaker top-1 accuracy dropped 14/32 to 12/32 but the change is not accompanied by a significant margin change.",
+    "Dialect/accent remains ungraded pending IndicVoices/Vaani district/state slices and labeled prompts.",
+    "One fine-tuned clone output had clipped samples; zero base outputs clipped.",
+    "License gates remain: Rasa/IndicVoices-R/IndicVoices/Vaani are CC-BY-4.0 with attribution required; IndicF5 weight provenance/license must be confirmed with AI4Bharat before release.",
+    "Temporary HF token from local cache must be revoked/rotated; no uploads were performed."
+  ],
+  "next_move": "Do not release this checkpoint as a quality improvement. For a real gain, train longer/larger (multi-epoch schedule, more Stage A speakers/hours and style data beyond 2 Rasa voices), tune learning rate/EMA schedule, investigate the CER regression and clone F0-spread collapse, collect native-listener A/B ratings, and keep base as serving default until held-out metrics beat base with CIs.",
+  "evidence_files": [
+    {
+      "path": "runs/malayalam-stage-ab-v2/run_summary.json",
+      "bytes": 38344,
+      "sha256": "f2c30b4af8424627644a9051096353c99662fa8b4b5cf9075ccd525b8fad7b34"
+    },
+    {
+      "path": "runs/malayalam-stage-ab-v2/run_config.json",
+      "bytes": 1770,
+      "sha256": "f625acdad02ca2d9c3ee85b4c262112042737ffaaa5a0dd9c91c20b72ecf2463"
+    },
+    {
+      "path": "runs/malayalam-stage-ab-v2/train_log.jsonl",
+      "bytes": 312849,
+      "sha256": "8d866a10b3d9f0efd871f7f02ee34778cd70ac39cea2f51e832dee6a395257bb"
+    },
+    {
+      "path": "exports/malayalam-stage-ab-v2/export_manifest.json",
+      "bytes": 1220,
+      "sha256": "82530e1f3d469ee06b4d5d9873547517db4eb2278b23dfcd40ed6f7e0944015f"
+    },
+    {
+      "path": "eval/grade_results.json",
+      "bytes": 495130,
+      "sha256": "5d1b6ae255ead596af5dbef599e9e4854b6547ed4d1ea9a0548c739488afe155"
+    },
+    {
+      "path": "eval/grade_summary.json",
+      "bytes": 19072,
+      "sha256": "1ba67e1303316f40b407a08910f17f10557e7ed44d4eac646dc8ec73a667e50f"
+    },
+    {
+      "path": "eval/paired_bootstrap.json",
+      "bytes": 4195,
+      "sha256": "6a07f2b42293e46868f0a74fb1898a56a6bbef790eeec8af9a5bc43ed1db9ea9"
+    },
+    {
+      "path": "eval/probes.json",
+      "bytes": 90642,
+      "sha256": "9cfd770a10130e9b119cde3413d95d40db52ba0dc706dee48ca18939341e837b"
+    },
+    {
+      "path": "eval/probes_design.json",
+      "bytes": 1005,
+      "sha256": "ffdc5eaff93f7787866f6eac30c3c92053ba6318d68d64c44b485bb267dfe811"
+    },
+    {
+      "path": "eval/train_text_hashes.json",
+      "bytes": 545672,
+      "sha256": "8b81757ea3270db2a8d92a931e702e55f3556fb2c6695e56e1568bafbfe5ed2d"
+    },
+    {
+      "path": "eval/ab/ab_manifest.json",
+      "bytes": 92934,
+      "sha256": "5b351606eea67cca7625b4427bf6ad2fc2c0bdb17602b9df38590cf527a5f751"
+    },
+    {
+      "path": "eval/ab/ab_answer_key.json",
+      "bytes": 11827,
+      "sha256": "c5d6a0131dbde426febcd2476d2eae5a00af4df18de79123beeedd1ef6342b83"
+    },
+    {
+      "path": "eval/ab/ab_rating_sheet.csv",
+      "bytes": 31177,
+      "sha256": "bd6df6ba9531e12361786e8cb2d16289dd40b73ec2bd893c67a60aa4f94c54ee"
+    },
+    {
+      "path": "train_data_summary.json",
+      "bytes": 1223,
+      "sha256": "69489c95f2ee6bc3a731b19ffeb0f0d6dab26da57b8f889251f607f11db207c1"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 958,
+      "sha256": "3a81a1ab436e8ad6dbeaef39cb8874a2d25d1c1d9075fb6f19fbaacbb0942b59"
+    },
+    {
+      "path": "export_done.json",
+      "bytes": 1376,
+      "sha256": "5085046f7a0720ecbd76ebe1d305cc980c4d6efd43d52536bcb438ba46dcece1"
+    }
+  ],
+  "local_artifact": {
+    "dir": "models/indicf5-malayalam-stage-ab-v2",
+    "safetensors": "models/indicf5-malayalam-stage-ab-v2/model.safetensors",
+    "safetensors_bytes": 1402789408,
+    "safetensors_sha256": "82f30642c4c84dd7c5875745e0ea7672ea000c9224e825f68821cc718a39cbf7",
+    "sha256_verified": true,
+    "includes": [
+      "config.json",
+      "checkpoints/vocab.txt",
+      "export_manifest.json",
+      "LICENSE_GATE.txt"
+    ],
+    "note": "R&D only; not a release candidate; base stays serving default."
+  }
+}

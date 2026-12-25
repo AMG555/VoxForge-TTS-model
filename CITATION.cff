@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this fine-tuning pipeline, slice manifest, or benchmark reports, please cite it as below."
+title: "VoxForge-TTS-model: Bounded IndicF5 Fine-Tuning Pipeline for 11 Indian Languages"
+type: software
+authors:
+  - alias: "AMG555"
+repository-code: "https://github.com/AMG555/VoxForge-TTS-model"
+url: "https://www.voxforge.run.place/"
+license: MIT
+date-released: "2026-12-24"
+keywords:
+  - text-to-speech
+  - tts
+  - indicf5
+  - f5-tts
+  - voice-cloning
+  - zero-shot-tts
+  - indian-languages
+  - malayalam
+  - speech-synthesis
+  - fine-tuning
+  - pytorch
+  - colab-t4
