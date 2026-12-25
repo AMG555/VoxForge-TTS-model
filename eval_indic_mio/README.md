@@ -46,3 +46,30 @@ exact same **112 held-out Malayalam probes** (32 speaker/text-disjoint clone +
 | `indic_mio_sweep.ipynb` | One-click Colab T4 decoding/tag sweep (`t0.4` tagged, `t0.4` untagged Ekman, `greedy` Ekman + 22-lang Whisper `medium` ASR) |
 | `grade_spot22.py` | Directional `faster-whisper` `medium` ASR check across Whisper-supported spot22 languages |
 | `summarize_sweep.py` | Side-by-side comparison table across `IndicF5 base`, `Indic-Mio t0.8`, and sweep arms |
+| `best_of_n_select.py` | Deployable Best-of-N rerank selector over candidate `shootout_results.json` arms (balanced policy uses target-text CER, reference speaker cosine, audio health) |
+| `make_ab_sheet.py` | Generic blind A/B listening kit builder from probe WAVs (direct two-arm or selected-candidate modes; deterministic swap, separate answer key) |
+| `analyze_ab_ratings.py` | Scores a completed listening CSV against the answer key (tag means, paired bootstrap CI, preference win/tie counts, per-kind breakdown) |
+
+## Best-of-N rerank notes
+
+- `best_of_n_select.py` reads already-graded candidate results plus the committed `IndicF5` base
+  rows; selection never sees target-real audio. Example (4-candidate pool used in the LoRA report):
+
+```bash
+python eval_indic_mio/best_of_n_select.py \
+  --probes train/stage_ab_expanded_evidence/current_run/eval/probes.json \
+  --base-results train/stage_ab_expanded_evidence/current_run/eval/grade_results.json \
+  --candidate-results t04_tagged=train/indic_mio_sweep/t04_tagged/shootout_results.json \
+  --candidate-results t08_baseline=train/indic_mio_shootout/shootout_results.json \
+  --candidate-results lora_r1=train/indic_mio_lora/run1/eval_best/shootout_results.json \
+  --candidate-results lora_r2=train/indic_mio_lora/run2/eval_best/shootout_results.json \
+  --out-dir train/indic_mio_lora/best_of_4
+```
+
+- Serving integration is still manual: generate all candidate WAVs, grade them with
+  `grade_shootout.py` (or equivalent target-CER + speaker-cos + health scorer), then apply the
+  balanced policy. Best-of-4 improved objective intelligibility (`0.0712` all-112 CER) at 4×
+  generation cost but was not packaged as a production service.
+- Grading prerequisites on Colab T4: install `nvidia-cublas-cu12 nvidia-cudnn-cu12`, prepend all
+  `nvidia/*/lib` dirs to `LD_LIBRARY_PATH`, and use a read-only HF token via Colab Secrets for
+  gated ASR/probe data. Keep tokens out of notebook cells.

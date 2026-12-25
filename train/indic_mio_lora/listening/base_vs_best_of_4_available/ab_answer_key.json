@@ -1,0 +1,380 @@
+{
+  "style_happy_female_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_happy_female_01": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_happy_male_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_happy_male_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_anger_female_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_anger_female_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_anger_female_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_anger_male_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_anger_male_01": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_anger_male_02": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_anger_male_03": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_sad_female_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_sad_female_02": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_sad_male_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_sad_male_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_sad_male_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_fear_female_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_fear_female_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_fear_female_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_fear_male_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_fear_male_02": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_fear_male_03": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_surprise_female_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_surprise_female_02": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_surprise_male_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_surprise_male_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_surprise_male_02": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_surprise_male_03": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_disgust_female_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_disgust_male_02": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_disgust_male_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_conv_female_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_conv_male_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_conv_male_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_conv_male_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_news_female_03": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_news_male_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_news_male_02": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_news_male_03": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_wiki_female_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_wiki_female_02": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "style_wiki_male_03": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_book_female_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_book_female_02": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_book_female_03": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_book_male_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "style_book_male_02": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4256324400328999_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4256368500328803_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4257213200305882_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4258010700366114_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4258813000306083_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4258813000306083_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4259267700356708_01": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4259451300377433_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4259451300377433_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4259485400386489_01": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4259564300366216_01": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4259627600301041_00": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4259627600301041_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4259695500301137_01": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  },
+  "clone_S4259900100347536_00": {
+    "A": "base",
+    "B": "best_of_4_selected_available",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r2"
+  },
+  "clone_S4259900100347536_01": {
+    "A": "best_of_4_selected_available",
+    "B": "base",
+    "salt": "voxforge-ml-best-of-4-ab",
+    "selected_candidate": "lora_r1"
+  }
+}

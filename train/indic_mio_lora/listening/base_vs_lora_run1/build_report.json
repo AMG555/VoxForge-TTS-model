@@ -1,0 +1,18 @@
+{
+  "probes_path": "train\\stage_ab_expanded_evidence\\current_run\\eval\\probes.json",
+  "total_probes": 112,
+  "items_built": 112,
+  "clone_items": 32,
+  "style_items": 80,
+  "arm_a_label": "base",
+  "arm_b_label": "lora_run1",
+  "mode": "direct",
+  "selection_entries_by_candidate": {},
+  "refs_available": 0,
+  "target_real_available": 0,
+  "skipped": {},
+  "skip_details": [],
+  "out_dir": "train\\indic_mio_lora\\listening\\base_vs_lora_run1",
+  "salt": "voxforge-ml-lora-run1-ab",
+  "has_reference_audio": false
+}

@@ -112,6 +112,14 @@ run2 are `CONV` (`0.048 → 0.148`) and `WIKI` (`0.087 → 0.134`), while `DISGU
   do not transfer to the held-out probe distribution.
 - Both adapters were evaluated only on 112 Malayalam probes; no 23-language spot-check was
   run after LoRA, so cross-lingual retention is unknown.
+- Blind listening kits (no ratings yet; audio local-only/gitignored): [`listening/README.md`](listening/README.md)
+  - `listening/base_vs_lora_run1/` — 112 items, `IndicF5` base vs LoRA run1.
+  - `listening/base_vs_best_of_4_available/` — 63 items (16 clone, 47 style), base vs Best-of-4
+    selected where the selected audio is local (`lora_r1` 26 + `lora_r2` 37); the other 49 probes
+    selected `t04_tagged`/`t08_baseline`, whose audio was not downloaded before the runtime reset.
+  - Kits have no reference or target-real audio (gated source clips not in repo); rate naturalness,
+    emotion/style, intelligibility and preference from A/B only. Answer key withheld; blank CSV.
+- Local-only binary/audio manifest + SHA-256s: [`ARTIFACTS.md`](ARTIFACTS.md).
 
 ## 4. LoRA candidates as Best-of-N rerank pool (Best-of-4)
 
