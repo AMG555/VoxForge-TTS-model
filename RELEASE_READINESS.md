@@ -144,6 +144,9 @@ speaker/text splits, lr/steps sweep bounded on dev, and success bar vs base on f
 probes. Only promote if it beats base single-model on held-out CIs and listeners.
 Otherwise release the system recipe, not a claimed fine-tune win.
 
+See [`train/FINE_TUNE_V2_SETUP.md`](train/FINE_TUNE_V2_SETUP.md) for the bounded v2
+IndicF5 multi-language fine-tune setup, session budget, and pre-registered gates.
+
 ## Go / No-Go checklist
 
 - [ ] HF token rotated; Colab runtime disconnected; no secrets in repo history

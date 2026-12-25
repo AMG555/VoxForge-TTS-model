@@ -335,6 +335,7 @@ VoxForge-TTS-model/
 - [ ] Scale recipes across remaining 10 IndicF5 languages (`hi`, `ta`, `te`, `bn`, `kn`, `mr`, `gu`, `pa`, `or`, `as`)
 - [ ] Clear upstream weight provenance with AI4Bharat before publishing any fine-tuned weights
 - [ ] Complete release gates: [`RELEASE_READINESS.md`](RELEASE_READINESS.md) (code-only R&D release safe now; weights/model blocked on license confirmation, fresh held-out eval, native-listener ratings, and sidecar packaging)
+- [ ] Fine-tune v2 bounded setup: [`train/FINE_TUNE_V2_SETUP.md`](train/FINE_TUNE_V2_SETUP.md) (fresh frozen eval, 15–25 h multi-language Stage A/B, IndicF5 full fine-tune on T4, pre-registered pass/fail gates)
 
 *(For the other 11 scheduled Indian languages outside IndicF5's coverage, VoxForge uses the Piper CPU track. OmniVoice stays strictly non-commercial R&D due to CC-BY-NC weights.)*
 
