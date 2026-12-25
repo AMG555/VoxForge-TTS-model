@@ -145,6 +145,11 @@ Clone speaker top-1 accuracy: `14/32 → 14/32` (margin `0.0468 → 0.0312`).
 - **Clone (`n=32`):** CER **`0.0752`** vs base `0.1119` (`Δ −0.0367 [-0.0763, +0.0002]`), Char-Sim `0.9483`, Spk Cos `0.7950` (below base, `Δ −0.0407 [-0.0620, −0.0209]`), top-1 `12/32` vs base `14/32`. **Style (`n=80`):** CER `0.0844` vs base `0.0758` (still worse), Spk Cos `0.8818` vs `0.8849`.
 - **Takeaway:** Best-of-2 recovers full-set CER past `IndicF5` base and strengthens clone intelligibility at 2× generation cost, but speaker cosine/top-1 and style CER remain below base; it does not replace LoRA or a native-listener pass.
 
+**`Indic-Mio` LoRA SFT status (incomplete — Colab runtime reset)** ([report](train/indic_mio_lora/REPORT.md) | [prep](train/indic_mio_prepare_data.py) | [trainer](train/indic_mio_lora_sft.py)):
+- Data prep ran cleanly on cached Rasa Malayalam test shards: 2,881 rows / 4.025 h after excluding all 160 probe source clips, 5 probe-text overlaps, and 339 out-of-range durations; IndicVoices-R test rejected (`397/397` rows overlap clone-probe speakers). Features SHA-256 `739166e0…533726fd`.
+- T4 LoRA (`r=32`, `alpha=64`, bf16, `bs=4×2`, `lr=2e-4`, 1 epoch, emotion repeat 2×, 320-token cap) completed **287/287 steps, `status=ok`, dev loss `5.47247`, 0 non-finite, 0 skipped, 715 s, peak 8.076/9.115 GiB**, saving an 80.8 MB adapter.
+- Adapter was **not downloaded before the ~4 h 20 min Colab runtime reset**, and held-out eval stopped at 80/112 probes, so **no LoRA quality result exists**. Eval script fixed to `merge_and_unload()` after observing unmerged PEFT generation was ~4× slower. Exact rerun recipe in the report.
+
 ---
 
 ## 11-Indian-Languages Pilot
@@ -318,7 +323,7 @@ VoxForge-TTS-model/
 - [x] Head-to-head `SPRINGLab/Indic-Mio` vs `IndicF5` base shoot-out on 112 Malayalam probes + 23-lang spot-check ([`train/indic_mio_shootout/SHOOTOUT_REPORT.md`](train/indic_mio_shootout/SHOOTOUT_REPORT.md))
 - [x] `Indic-Mio` decoding/tag sweep (`t0.4` tagged best: `0.0923` CER all, `0.0792` clone) + directional Whisper `medium` 22-lang ASR ([`train/indic_mio_sweep/SWEEP_REPORT.md`](train/indic_mio_sweep/SWEEP_REPORT.md))
 - [x] `Indic-Mio` deployable Best-of-2 rerank: all-112 CER `0.0818` vs base `0.0861`, clone CER `0.0752` vs `0.1119`, speaker cosine/top-1 still below base ([`train/indic_mio_best_of_n/BEST_OF_N_REPORT.md`](train/indic_mio_best_of_n/BEST_OF_N_REPORT.md))
-- [ ] Test `Indic-Mio` LoRA SFT on held-in Rasa Malayalam (scripts in [`train/indic_mio_prepare_data.py`](train/indic_mio_prepare_data.py), [`train/indic_mio_lora_sft.py`](train/indic_mio_lora_sft.py)) + vLLM/GGUF RTF
+- [ ] Re-run `Indic-Mio` LoRA SFT on held-in Rasa Malayalam ([`train/indic_mio_lora/REPORT.md`](train/indic_mio_lora/REPORT.md); 1-epoch T4 run finished `status=ok`, dev loss `5.47247`, but runtime reset lost adapter before 112-probe grade) + vLLM/GGUF RTF
 - [ ] Run native-listener blind A/B (`IndicF5` vs `Indic-Mio t0.4 tagged` / Best-of-2)
 - [ ] Tune Stage A/B weighting, LR/EMA schedule & multi-epoch validation selection to beat base on held-out CER/F0/speaker metrics
 - [ ] Scale recipes across remaining 10 IndicF5 languages (`hi`, `ta`, `te`, `bn`, `kn`, `mr`, `gu`, `pa`, `or`, `as`)

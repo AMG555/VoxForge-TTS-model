@@ -13,6 +13,7 @@ Writes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import pathlib
@@ -92,6 +93,7 @@ def main() -> int:
     ap.add_argument("--disable-emotion-tags", action="store_true")
     ap.add_argument("--include-22lang", action="store_true")
     ap.add_argument("--skip-existing", action="store_true")
+    ap.add_argument("--adapter-dir", default=None, help="Optional PEFT LoRA adapter directory to load over the pinned base")
     args = ap.parse_args()
 
     import torch
@@ -119,6 +121,14 @@ def main() -> int:
         dtype=torch.bfloat16,
         device_map="cuda",
     ).eval()
+    if args.adapter_dir:
+        adapter_path = pathlib.Path(args.adapter_dir)
+        if not (adapter_path / "adapter_config.json").is_file():
+            raise SystemExit(f"ERROR: --adapter-dir lacks adapter_config.json: {adapter_path}")
+        from peft import PeftModel
+        lm = PeftModel.from_pretrained(lm, str(adapter_path), is_trainable=False).eval()
+        lm = lm.merge_and_unload().eval()
+        print(f"Loaded and merged LoRA adapter from {adapter_path}", flush=True)
 
     print(f"Loading codec {CODEC_MODEL_ID}@{CODEC_MODEL_REV[:8]}...", flush=True)
     codec = MioCodecModel.from_pretrained(CODEC_MODEL_ID, revision=CODEC_MODEL_REV).eval().to(device)
@@ -285,9 +295,18 @@ def main() -> int:
 
     peak_alloc_gb = round(torch.cuda.max_memory_allocated() / (1024**3), 3)
     peak_res_gb = round(torch.cuda.max_memory_reserved() / (1024**3), 3)
+    adapter_meta = None
+    if args.adapter_dir:
+        adapter_path = pathlib.Path(args.adapter_dir)
+        adapter_meta = {"dir": str(adapter_path)}
+        for fname in ("adapter_config.json", "adapter_model.safetensors", "best_metrics.json"):
+            fpath = adapter_path / fname
+            if fpath.is_file():
+                adapter_meta[f"{fname}_sha256"] = hashlib.sha256(fpath.read_bytes()).hexdigest()
     meta = {
         "model_id": MIO_MODEL_ID,
         "model_rev": MIO_MODEL_REV,
+        "adapter": adapter_meta,
         "codec_id": CODEC_MODEL_ID,
         "codec_rev": CODEC_MODEL_REV,
         "codec_sample_rate": codec_sr,
