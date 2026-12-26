@@ -62,9 +62,12 @@ any v2 training: 24 shards/language at `≤4` yielded ~7.8 h), duration `0.8–1
   `≥30` speakers out of training; dev speakers need ≥2 distinct-text clips so dev
   clone probes can be built.
 - **Stage B (expressive style):** Rasa train shards across all 11 IndicF5 languages,
-  both genders, all 10 styles, 8 clips/group, 2 spares, up to 4 shards from each
-  end of the train shard list (Rasa gender order differs by language: Assamese
-  starts male, Malayalam starts female).
+  both genders, all 10 styles, 8 clips/group, 2 spares, up to 21 shards from each
+  end of the train shard list, stopping as soon as all 20 style×gender pools are
+  full (raised from 4 before any v2 training: Gujarati SAD/Female is sparse and
+  concentrated in middle shards, Hindi rare female cells sit in central shards;
+  Rasa gender order differs by language: Assamese starts male, Malayalam starts
+  female).
   Stage B gets 44 balanced dev groups (2 held clips each, text-disjoint from train)
   and is hard-capped at `≤15%` of training clip views.
 - **Exclusions:** every train/dev row is checked against frozen v2 eval texts, old
