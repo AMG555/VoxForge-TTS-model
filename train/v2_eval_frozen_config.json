@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "VoxForge IndicF5 fine-tune v2 pre-registration",
-  "preregistered_utc": "2026-12-26T08:29:07Z",
+  "preregistered_utc": "2026-12-26T08:46:38Z",
   "status": "pre_registered_implemented_not_run",
   "candidate_label": "VoxForge IndicF5 Malayalam v2 fine-tune",
   "built_on": "IndicF5 / Indic-Mio (AI4Bharat/IndicF5); not trained from scratch",
@@ -92,7 +92,7 @@
     "stage_a_max_hours": 20.0,
     "stage_a_min_speakers": 500,
     "stage_a_shards_per_lang": 24,
-    "stage_a_max_per_speaker": 4,
+    "stage_a_max_per_speaker": 8,
     "stage_a_min_duration": 0.8,
     "stage_a_max_duration": 10.0,
     "stage_a_min_snr": 10.0,
@@ -247,7 +247,7 @@
     "eval_indic_mio/make_ab_sheet.py": "536c861efd936422b7514190c856622bf133ad1f3df55404fcff64afb3079c2f",
     "eval_indic_mio/analyze_ab_ratings.py": "154ec31f00c44dec9ce733f60fae4c77eb0495ec994033e05353d54a769b7d48",
     "train/slice_manifest.json": "680a08a2c3785b553adaa33dcf0a4f25c23efb60482c3968696308ac6dbddb35",
-    "train/FINE_TUNE_V2_SETUP.md": "168f2e4abdd201866e3ca8077bb0e7b666678fcaf878015e47f5321f2fee0f0c",
+    "train/FINE_TUNE_V2_SETUP.md": "8225a291dac6d3c595cb03e5292555b51831cced821e9f3c8ad9eaf3fc1b9c37",
     "train/stage_ab_expanded_evidence/current_run/eval/probes.json": "9cfd770a10130e9b119cde3413d95d40db52ba0dc706dee48ca18939341e837b",
     "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json": "8b81757ea3270db2a8d92a931e702e55f3556fb2c6695e56e1568bafbfe5ed2d"
   }

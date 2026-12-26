@@ -56,7 +56,8 @@ Implemented in `train/freeze_v2_eval.py`:
 - **Stage A (multi-speaker, multi-language):** IndicVoices-R train shards for
   `ml,hi,ta,te,bn`; bounded at 24 shards/language (raised from 4 before any v2
   training: 4 shards yielded only 2.62 h), target `18 h` (must land within
-  `12–20 h`), `≥500` speakers, `≤4` clips/speaker, duration `0.8–10 s`, `snr≥10`,
+  `12–20 h`), `≥500` speakers, `≤8` clips/speaker (amended from `≤4` before
+any v2 training: 24 shards/language at `≤4` yielded ~7.8 h), duration `0.8–10 s`, `snr≥10`,
   `cer≤0.2` when present. A deterministic ~5% speaker-disjoint dev split moves
   `≥30` speakers out of training; dev speakers need ≥2 distinct-text clips so dev
   clone probes can be built.
