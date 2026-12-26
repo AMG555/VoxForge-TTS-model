@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "VoxForge IndicF5 fine-tune v2 pre-registration",
-  "preregistered_utc": "2026-12-26T04:27:27Z",
+  "preregistered_utc": "2026-12-26T05:32:19Z",
   "status": "pre_registered_implemented_not_run",
   "candidate_label": "VoxForge IndicF5 Malayalam v2 fine-tune",
   "built_on": "IndicF5 / Indic-Mio (AI4Bharat/IndicF5); not trained from scratch",
@@ -237,7 +237,7 @@
     "train/v2_dev_eval.py": "52abc0de54df9afab6b5a3c265a37f0008349120ab7e9855dae4cd208bee34c5",
     "train/build_v2_data.py": "5ccb4e882b90502866b55e7bfc708a80416bf0fd7f796770e2f0f9aaa04381aa",
     "train/v2_eval.py": "b848c5e5af97a5f2663c66fbf1892f87660aca432ed3303f5f66cbb62db8b4d0",
-    "train/v2_colab_driver.py": "1e596b8e4fc569a6ad8e86a104ab1799bcb56a4dee9c3a4245928bcb1498b24e",
+    "train/v2_colab_driver.py": "6aa2a0fe2091793f42627ec41c834932c68c763302f1733f9c01e6234eca2990",
     "train/requirements-v2.txt": "001ace4f9490143091ede43eececf2abc6bf4b31d627f6bcefd97c5520381679",
     "train/requirements-train.txt": "5ed180f6b78077eead2a8c296dbc49449c775bac0e2f136f4ff3023e28c03e0d",
     "train/indicf5_finetune.py": "8405fa580bce3ca94e4c1443e22d926c9795ff28283e6874603d5864a28bb16d",

@@ -301,6 +301,10 @@ def validate_config(cfg: dict[str, Any]) -> None:
     for section in ("base_model", "f5_source", "sidecar", "freeze", "data", "dev", "eval"):
         if not isinstance(cfg[section], dict):
             errors.append(f"{section} must be an object")
+    if isinstance(cfg.get("eval"), dict):
+        for key in ("kit_kinds", "kit_salt", "kit_title"):
+            if not isinstance(cfg["eval"].get(key), str) or not cfg["eval"][key].strip():
+                errors.append(f"eval.{key} must be a non-empty string")
     if errors:
         raise DriverError("frozen config validation FAILED:\n  " + "\n  ".join(errors))
 
@@ -679,12 +683,12 @@ def build_frozen_grade_cmd(
 def build_kit_cmd(
     train_dir: pathlib.Path, *, eval_dir: pathlib.Path, config_path: pathlib.Path, probes: pathlib.Path,
     base_dir: pathlib.Path, cand_dir: pathlib.Path, out_dir: pathlib.Path,
-    arm_b_label: str, title: str, salt: str,
+    arm_b_label: str, kinds: str, title: str, salt: str,
 ) -> list[Any]:
     return [
         sys.executable, train_dir / "v2_eval.py", "kit",
         "--eval-dir", eval_dir, "--frozen-config", config_path, "--probes", probes,
-        "--kinds", "style,clone", "--base-dir", base_dir, "--cand-dir", cand_dir,
+        "--kinds", kinds, "--base-dir", base_dir, "--cand-dir", cand_dir,
         "--out-dir", out_dir, "--arm-a-label", "base", "--arm-b-label", arm_b_label,
         "--title", title, "--salt", salt,
         "--make-ab-script", train_dir.parent / "eval_indic_mio" / "make_ab_sheet.py",
@@ -1593,12 +1597,12 @@ def session3(ctx: Ctx, report: dict[str, Any]) -> dict[str, Any]:
             raise DriverError(f"listener kit dir exists but is incomplete: {kit_dir}; inspect/remove it before rerun")
         else:
             t0 = time.monotonic()
+            ev_cfg = ctx.cfg["eval"]
             cmd = build_kit_cmd(
                 ctx.train_dir, eval_dir=ctx.eval_dir, config_path=ctx.config_path, probes=fresh_probes,
                 base_dir=ctx.eval_outputs_fresh / "base", cand_dir=ctx.eval_outputs_fresh / "candidate",
                 out_dir=kit_dir, arm_b_label=ctx.cfg["candidate_label"],
-                title="VoxForge IndicF5 Malayalam v2 blind A/B listening kit",
-                salt=f"voxforge-v2-frozen-ab-{ctx.cfg['seed']}",
+                kinds=ev_cfg["kit_kinds"], title=ev_cfg["kit_title"], salt=ev_cfg["kit_salt"],
             )
             run_cmd(cmd, env=ctx.env, cwd=ctx.train_dir, log_path=ctx.log_path("listener_kit_build.log"))
             report["stages"]["listener_kit"] = {"elapsed_s": round(time.monotonic() - t0, 2)}
@@ -1723,7 +1727,7 @@ def self_test() -> int:
         cfg = {
             "schema_version": 1, "seed": 20261226, "candidate_label": "x",
             "base_model": {}, "f5_source": {}, "sidecar": {}, "freeze": {}, "data": {},
-            "dev": {}, "eval": {},
+            "dev": {}, "eval": {"kit_kinds": "style,clone", "kit_salt": "s", "kit_title": "t"},
             "training": {
                 "seed": 20261226, "schedule_steps": 1000, "save_every": 250, "amp": "bf16",
                 "sample_batch_size": 2, "grad_accum": 2, "max_duration": 10.0, "min_duration": 0.4,
@@ -1793,10 +1797,20 @@ def self_test() -> int:
         kit_cmd = build_kit_cmd(
             train, eval_dir=root / "eval", config_path=root / "cfg.json", probes=root / "p.json",
             base_dir=root / "out" / "base", cand_dir=root / "out" / "cand", out_dir=root / "kit",
-            arm_b_label="cand", title="t", salt="s",
+            arm_b_label="cand", kinds="style,clone", title="t", salt="s",
         )
         kit_idx = kit_cmd.index("--make-ab-script")
         assert pathlib.Path(kit_cmd[kit_idx + 1]) == root / "eval_indic_mio" / "make_ab_sheet.py", kit_cmd
+        assert kit_cmd[kit_cmd.index("--kinds") + 1] == "style,clone", kit_cmd
+        # 4c) config validation requires kit title/salt/kinds
+        no_kit = json.loads(json.dumps(cfg))
+        no_kit["eval"].pop("kit_salt")
+        try:
+            validate_config(no_kit)
+        except DriverError as exc:
+            assert "kit_salt" in str(exc)
+        else:
+            raise AssertionError("missing eval.kit_salt should fail")
 
         # 5) synth completeness
         out = root / "out"
