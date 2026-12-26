@@ -165,7 +165,7 @@ os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
 The driver clones/verifies pinned IndicF5 source into `<workdir>/IndicF5`, downloads
 and verifies the official base into `<workdir>/base_model`, downloads the pinned
 VoxForge sidecar script (`AMG555/VoxForge` commit `9219cca...`, SHA-256
-`7efa3bab...`) into `<workdir>/sidecar/`, builds data into `<workdir>/data_v2`,
+`4abdf3cd...`) into `<workdir>/sidecar/`, builds data into `<workdir>/data_v2`,
 trains pilot steps to 1500 (or the 150-min cap), exports EMA checkpoints, runs dev
 synth/grade for `base` + grid checkpoints, and writes
 `reports/dev_decision_pilot.json`. If pilot verdict is `stop_keep_base`, stop and

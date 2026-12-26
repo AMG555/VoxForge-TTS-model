@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "VoxForge IndicF5 fine-tune v2 pre-registration",
-  "preregistered_utc": "2026-12-26T07:46:18Z",
+  "preregistered_utc": "2026-12-26T08:00:55Z",
   "status": "pre_registered_implemented_not_run",
   "candidate_label": "VoxForge IndicF5 Malayalam v2 fine-tune",
   "built_on": "IndicF5 / Indic-Mio (AI4Bharat/IndicF5); not trained from scratch",
@@ -27,7 +27,7 @@
     "commit": "9219cca84d70b3a2d9f3b34da3945d20bf62095a",
     "script_path": "scripts/neural_sidecar.py",
     "script_url": "https://raw.githubusercontent.com/AMG555/VoxForge/9219cca84d70b3a2d9f3b34da3945d20bf62095a/scripts/neural_sidecar.py",
-    "script_sha256": "7efa3bab0000a2650ba5e7df2508bbc43b2b4104ac6036cd159f78cb96b84fd3",
+    "script_sha256": "4abdf3cd731ae772b0a7b0bf73ed11142204eee7da9ca708d8865dfd7bad71c3",
     "backend": "indicf5",
     "vocos_repo": "charactr/vocos-mel-24khz",
     "vocos_revision": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
@@ -247,7 +247,7 @@
     "eval_indic_mio/make_ab_sheet.py": "536c861efd936422b7514190c856622bf133ad1f3df55404fcff64afb3079c2f",
     "eval_indic_mio/analyze_ab_ratings.py": "154ec31f00c44dec9ce733f60fae4c77eb0495ec994033e05353d54a769b7d48",
     "train/slice_manifest.json": "680a08a2c3785b553adaa33dcf0a4f25c23efb60482c3968696308ac6dbddb35",
-    "train/FINE_TUNE_V2_SETUP.md": "55f4e0ff30e3ec88d4cc1f861743789a96d5b25fe3f78e37eb380ab0997f1949",
+    "train/FINE_TUNE_V2_SETUP.md": "9f5207e7c20187fad085c00cf72ae7a694beee04414d36d1771020248dc16f55",
     "train/stage_ab_expanded_evidence/current_run/eval/probes.json": "9cfd770a10130e9b119cde3413d95d40db52ba0dc706dee48ca18939341e837b",
     "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json": "8b81757ea3270db2a8d92a931e702e55f3556fb2c6695e56e1568bafbfe5ed2d"
   }
