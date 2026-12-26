@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "VoxForge IndicF5 fine-tune v2 pre-registration",
-  "preregistered_utc": "2026-12-26T08:22:34Z",
+  "preregistered_utc": "2026-12-26T08:29:07Z",
   "status": "pre_registered_implemented_not_run",
   "candidate_label": "VoxForge IndicF5 Malayalam v2 fine-tune",
   "built_on": "IndicF5 / Indic-Mio (AI4Bharat/IndicF5); not trained from scratch",
@@ -92,7 +92,6 @@
     "stage_a_max_hours": 20.0,
     "stage_a_min_speakers": 500,
     "stage_a_shards_per_lang": 24,
-    "stage_a_shards_per_lang_note": "Raised 4 -> 24 before any v2 training: 4 shards/language yielded only 2.62 h across ml,hi,ta,te,bn (ml 0.135 h) vs pre-registered 12 h minimum. Both-end Stage B scan + 24 shards/language remain bounded; total target stays 18 h (allowed 12-20 h).",
     "stage_a_max_per_speaker": 4,
     "stage_a_min_duration": 0.8,
     "stage_a_max_duration": 10.0,
