@@ -27,7 +27,10 @@ the config is regenerated.
 Implemented in `train/freeze_v2_eval.py`:
 
 - Fresh Malayalam probes from gated Rasa/IndicVoices-R test shards, bounded rows only:
-  - **180 style probes** = 10 styles × 2 Rasa voices × 9 target clips.
+  - **120 style probes** = 10 styles × 2 Rasa voices × 6 target clips
+    (reduced from 9 before any v2 training: HAPPY/Male test pool is 13 after
+    v1 text exclusions, < 18 needed for 9 pairs; keep all 20 style×voice cells
+    balanced with 6 probes / 12 disjoint clips each).
   - **64 clone probes** = 32 held-out speakers (balanced 16F/16M; 2 probes/speaker
     when pair-ready), mined from IndicVoices-R Malayalam train shards `26+`
     (up to 16 shards; old v1 used shards `0–25` and speakers from test shards).
@@ -140,7 +143,7 @@ os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
 !python train/v2_colab_driver.py --session 0
 ```
 
-Outputs: `/content/voxforge-v2/eval_frozen/` (verified 180+64 probes + 50
+Outputs: `/content/voxforge-v2/eval_frozen/` (verified 120+64 probes + 50
 spot-check), `reports/session0_report.json`,
 `snapshots/voxforge_v2_session0.zip` (~audio + JSON, small). Save the zip off the
 runtime (`files.download(...)` or copy to mounted Google Drive).
@@ -232,7 +235,7 @@ Colab runtime interruption; they do not change the step schedule.
 
 ## 6. Pass / fail gates (pre-registered)
 
-On the **fresh** held-out set (180 style + 64 clone Malayalam probes), candidate =
+On the **fresh** held-out set (120 style + 64 clone Malayalam probes), candidate =
 single selected EMA checkpoint:
 
 - **Usable outputs:** 0 unusable candidate outputs.

@@ -3,7 +3,7 @@
 
 Builds, from gated test shards + held-out IndicVoices-R train shards 26+:
   * 64 Malayalam clone probes (32 speakers, 16 F + 16 M, 2 probes/speaker)
-  * 180 Malayalam style probes (10 styles x 2 Rasa voices x 9 probes by default)
+  * 120 Malayalam style probes (10 styles x 2 Rasa voices x 6 probes by default)
   * 50 retention spot-check probes (5 probes x the other 10 IndicF5 languages)
 
 Strictly excludes every v1 probe/training transcript and v1 clone speaker, writes
@@ -1030,7 +1030,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--old-probes", default=DEFAULT_OLD_PROBES)
     ap.add_argument("--old-train-hashes", default=DEFAULT_OLD_HASHES)
     ap.add_argument("--slice-manifest", default=DEFAULT_MANIFEST)
-    ap.add_argument("--style-per-group", type=int, default=9, help="Malayalam style probes per style x gender (default 9 -> 180 style probes)")
+    ap.add_argument("--style-per-group", type=int, default=6, help="Malayalam style probes per style x gender (default 6 -> 120 style probes; HAPPY/Male test pool is 13 after exclusions)")
     ap.add_argument("--clone-speakers", type=int, default=32, help="Held-out clone speakers (default 32 -> 64 probes)")
     ap.add_argument("--clone-start-shard", type=int, default=26, help="IndicVoices-R Malayalam train shard to start speaker mining (old v1 used 0-25)")
     ap.add_argument("--clone-max-shards", type=int, default=16)

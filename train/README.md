@@ -36,7 +36,7 @@ the IndicF5 weight provenance/license must be confirmed against official
 | `FINE_TUNE_V2_SETUP.md` | Pre-registered v2 plan: frozen eval, bounded multi-language data, one training recipe, dev composite selection, pilot stop rule, fresh gates, exact Colab session commands, blockers. |
 | `v2_eval_frozen_config.json` | Pre-registration config: SHA-256 pins of v2 scripts/training/export/prep/slice manifest/plan/old probes, base model file hashes, upstream commits, seed `20261226`, data/training/eval recipe, gates. |
 | `v2_common.py` | Shared v2 helpers: text normalization/hashing, atomic writes, WAV decode, old/v2 exclusions, probe audit, manifest checksums, frozen-eval verification. |
-| `freeze_v2_eval.py` | Builds fresh v2 Malayalam probes (180 style + 64 clone) + 50 other-language spot-check probes from bounded gated shards, audits exclusions, writes manifest + SHA256SUMS bound to the frozen config hash. |
+| `freeze_v2_eval.py` | Builds fresh v2 Malayalam probes (120 style + 64 clone) + 50 other-language spot-check probes from bounded gated shards, audits exclusions, writes manifest + SHA256SUMS bound to the frozen config hash. |
 | `build_v2_data.py` | Bounded v2 train/dev builder: Stage A multi-language IndicVoices-R + speaker-disjoint dev, Stage B 11-language Rasa capped at ≤15%, exclusions, dev probes, F5 prep, audit + manifest. |
 | `v2_grade_common.py` | Shared v2 grading: Whisper medium ASR, Resemblyzer speaker cosine, acoustic features, usability/clipping/script checks, paired bootstrap (`seed 20261226`, 5000). |
 | `v2_dev_eval.py` | Dev probe grading + pure pre-registered checkpoint selection and pilot-stop rules on base + EMA checkpoint grid. |
@@ -186,7 +186,7 @@ Full plan, pinned recipe, gates, session commands and blockers:
 No v2 data, checkpoint, rating or quality result exists yet. Base `IndicF5` stays
 the serving default.
 
-- **Freeze before training:** session 0 builds fresh Malayalam eval (180 style +
+- **Freeze before training:** session 0 builds fresh Malayalam eval (120 style +
   64 clone probes; 32 balanced held-out IV-R speakers from train shards 26+) +
   50 other-language spot-check probes, disjoint from old 112 probes and all v2
   train/dev rows, and binds the freeze to the config SHA-256.

@@ -546,7 +546,7 @@ def build_freeze_cmd(
         "--old-probes", train_dir / "stage_ab_expanded_evidence" / "current_run" / "eval" / "probes.json",
         "--old-train-hashes", train_dir / "stage_ab_expanded_evidence" / "current_run" / "eval" / "train_text_hashes.json",
         "--slice-manifest", train_dir / "slice_manifest.json",
-        "--style-per-group", fz.get("style_per_group", 9),
+        "--style-per-group", fz["style_per_group"],
         "--clone-speakers", fz.get("clone_speakers", 32),
         "--clone-start-shard", fz.get("clone_start_shard", 26),
         "--clone-max-shards", fz.get("clone_max_shards", 16),
