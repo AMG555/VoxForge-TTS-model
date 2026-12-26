@@ -818,7 +818,6 @@ def _build_stage_b(
         entry = man[code]
         config_name = str(entry["stages"]["stage_b_style"]["config"])
         n_shards = int(entry["stages"]["stage_b_style"]["matching_shards"])
-        male_start = n_shards // 2
         dev_keys = set(dev_group_keys_for_lang(li, alloc[li]))
         pools: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         seen_in_pool: dict[str, str] = {}
@@ -832,10 +831,18 @@ def _build_stage_b(
 
         scanned_shards = 0
         scanned_rows = 0
+        seen_shard_idxs: set[int] = set()
+        # Rasa train shards are contiguous per gender, but which gender comes
+        # first differs by language (e.g. Assamese starts male, Malayalam starts
+        # female). Scan from both ends so each gender gets K shards without
+        # assuming a fixed male/female half order.
         for k in range(args.stage_b_max_shards_per_gender):
             if all_full():
                 break
-            for side, idx in (("F", k), ("M", male_start + k)):
+            for idx in (k, n_shards - 1 - k):
+                if idx in seen_shard_idxs:
+                    continue
+                seen_shard_idxs.add(idx)
                 if all_full():
                     break
                 if idx < 0 or idx >= n_shards:

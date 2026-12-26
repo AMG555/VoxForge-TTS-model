@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "VoxForge IndicF5 fine-tune v2 pre-registration",
-  "preregistered_utc": "2026-12-26T08:00:55Z",
+  "preregistered_utc": "2026-12-26T08:22:34Z",
   "status": "pre_registered_implemented_not_run",
   "candidate_label": "VoxForge IndicF5 Malayalam v2 fine-tune",
   "built_on": "IndicF5 / Indic-Mio (AI4Bharat/IndicF5); not trained from scratch",
@@ -91,7 +91,8 @@
     "stage_a_min_hours": 12.0,
     "stage_a_max_hours": 20.0,
     "stage_a_min_speakers": 500,
-    "stage_a_shards_per_lang": 4,
+    "stage_a_shards_per_lang": 24,
+    "stage_a_shards_per_lang_note": "Raised 4 -> 24 before any v2 training: 4 shards/language yielded only 2.62 h across ml,hi,ta,te,bn (ml 0.135 h) vs pre-registered 12 h minimum. Both-end Stage B scan + 24 shards/language remain bounded; total target stays 18 h (allowed 12-20 h).",
     "stage_a_max_per_speaker": 4,
     "stage_a_min_duration": 0.8,
     "stage_a_max_duration": 10.0,
@@ -236,7 +237,7 @@
     "train/freeze_v2_eval.py": "c3e36e9f3e1cb8d6028f4c41d7fefd23bc6ccfbf062e7be2840921aee3f8e9f7",
     "train/v2_grade_common.py": "d3ed329071d62c7f3a1245bf227a7bfd5b2cc5d6fefa02df3d3218374134c5a1",
     "train/v2_dev_eval.py": "52abc0de54df9afab6b5a3c265a37f0008349120ab7e9855dae4cd208bee34c5",
-    "train/build_v2_data.py": "5ccb4e882b90502866b55e7bfc708a80416bf0fd7f796770e2f0f9aaa04381aa",
+    "train/build_v2_data.py": "a09f55e104db93127f29e135fd95a3287b6db1a8afb023edf79c246a44b21177",
     "train/v2_eval.py": "b848c5e5af97a5f2663c66fbf1892f87660aca432ed3303f5f66cbb62db8b4d0",
     "train/v2_colab_driver.py": "1c20154d7fd66cb0f5003bbffc9e945249163ff505d98e9cacabc673d35d8da6",
     "train/requirements-v2.txt": "001ace4f9490143091ede43eececf2abc6bf4b31d627f6bcefd97c5520381679",
@@ -247,7 +248,7 @@
     "eval_indic_mio/make_ab_sheet.py": "536c861efd936422b7514190c856622bf133ad1f3df55404fcff64afb3079c2f",
     "eval_indic_mio/analyze_ab_ratings.py": "154ec31f00c44dec9ce733f60fae4c77eb0495ec994033e05353d54a769b7d48",
     "train/slice_manifest.json": "680a08a2c3785b553adaa33dcf0a4f25c23efb60482c3968696308ac6dbddb35",
-    "train/FINE_TUNE_V2_SETUP.md": "9f5207e7c20187fad085c00cf72ae7a694beee04414d36d1771020248dc16f55",
+    "train/FINE_TUNE_V2_SETUP.md": "168f2e4abdd201866e3ca8077bb0e7b666678fcaf878015e47f5321f2fee0f0c",
     "train/stage_ab_expanded_evidence/current_run/eval/probes.json": "9cfd770a10130e9b119cde3413d95d40db52ba0dc706dee48ca18939341e837b",
     "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json": "8b81757ea3270db2a8d92a931e702e55f3556fb2c6695e56e1568bafbfe5ed2d"
   }

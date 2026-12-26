@@ -54,13 +54,16 @@ Implemented in `train/freeze_v2_eval.py`:
 ## 2. Bounded v2 data recipe (`train/build_v2_data.py`)
 
 - **Stage A (multi-speaker, multi-language):** IndicVoices-R train shards for
-  `ml,hi,ta,te,bn`; bounded at 4 shards/language, target `18 h` (must land within
+  `ml,hi,ta,te,bn`; bounded at 24 shards/language (raised from 4 before any v2
+  training: 4 shards yielded only 2.62 h), target `18 h` (must land within
   `12–20 h`), `≥500` speakers, `≤4` clips/speaker, duration `0.8–10 s`, `snr≥10`,
   `cer≤0.2` when present. A deterministic ~5% speaker-disjoint dev split moves
   `≥30` speakers out of training; dev speakers need ≥2 distinct-text clips so dev
   clone probes can be built.
 - **Stage B (expressive style):** Rasa train shards across all 11 IndicF5 languages,
-  both genders, all 10 styles, 8 clips/group, 2 spares, up to 4 shards/gender.
+  both genders, all 10 styles, 8 clips/group, 2 spares, up to 4 shards from each
+  end of the train shard list (Rasa gender order differs by language: Assamese
+  starts male, Malayalam starts female).
   Stage B gets 44 balanced dev groups (2 held clips each, text-disjoint from train)
   and is hard-capped at `≤15%` of training clip views.
 - **Exclusions:** every train/dev row is checked against frozen v2 eval texts, old
