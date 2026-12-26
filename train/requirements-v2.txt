@@ -1,0 +1,7 @@
+# Evaluation / sidecar dependencies for the pre-registered fine-tune v2
+# pipeline. Do NOT install torch/torchaudio here on Colab: Colab's preinstalled
+# CUDA PyTorch must be kept. requirements-train.txt also excludes torch.
+-r requirements-train.txt
+faster-whisper>=1.0.0
+resemblyzer
+pydub

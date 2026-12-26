@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "name": "VoxForge IndicF5 fine-tune v2 pre-registration",
+  "preregistered_utc": "2026-12-26T04:27:27Z",
+  "status": "pre_registered_implemented_not_run",
+  "candidate_label": "VoxForge IndicF5 Malayalam v2 fine-tune",
+  "built_on": "IndicF5 / Indic-Mio (AI4Bharat/IndicF5); not trained from scratch",
+  "serving_default_remains": "AI4Bharat/IndicF5 base; no v2 checkpoint exists",
+  "seed": 20261226,
+  "base_model": {
+    "repo_id": "AI4Bharat/IndicF5",
+    "revision": "fb652a96e508091045890dae5bb99fe511facbcf",
+    "files": {
+      "config.json": "9d2bc0d96078b6914e9d77d3b7236c473fa11220a12b7ac0e3fdd148d0533591",
+      "checkpoints/vocab.txt": "d3a5ff6aac12ea4fb50628a66a97b20c1e83b9e5ca356e5afae17b511cda96df",
+      "model.safetensors": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c"
+    },
+    "license_note": "Official AI4Bharat/IndicF5 is gated; MIT per model card. Written AI4Bharat confirmation of fine-tuned/derived weight provenance and redistribution is still required before any weight release. Never use the unverified mirror for v2."
+  },
+  "f5_source": {
+    "repo": "https://github.com/ai4bharat/IndicF5.git",
+    "commit": "13f7c4d627cc10111aea8fe9c0039462cacacdc7",
+    "license_note": "Upstream IndicF5 source has no license file; R&D-only use; no release of source-derived assets before clearance."
+  },
+  "sidecar": {
+    "repo": "https://github.com/AMG555/VoxForge.git",
+    "commit": "9219cca84d70b3a2d9f3b34da3945d20bf62095a",
+    "script_path": "scripts/neural_sidecar.py",
+    "script_url": "https://raw.githubusercontent.com/AMG555/VoxForge/9219cca84d70b3a2d9f3b34da3945d20bf62095a/scripts/neural_sidecar.py",
+    "script_sha256": "7efa3bab0000a2650ba5e7df2508bbc43b2b4104ac6036cd159f78cb96b84fd3",
+    "backend": "indicf5",
+    "vocos_repo": "charactr/vocos-mel-24khz",
+    "vocos_revision": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
+    "license_note": "Companion VoxForge sidecar is AGPL-3.0; evaluation orchestration only; no sidecar code is relicensed into this MIT repo."
+  },
+  "freeze": {
+    "old_probes": "train/stage_ab_expanded_evidence/current_run/eval/probes.json",
+    "old_train_hashes": "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json",
+    "slice_manifest": "train/slice_manifest.json",
+    "style_per_group": 9,
+    "clone_speakers": 32,
+    "clone_start_shard": 26,
+    "clone_max_shards": 16,
+    "spot_per_language": 5,
+    "spotcheck_langs": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "spares": 6,
+    "expected_counts": {
+      "malayalam_probes": 244,
+      "style_probes": 180,
+      "clone_probes": 64,
+      "clone_speakers": 32,
+      "clone_speakers_female": 16,
+      "clone_speakers_male": 16,
+      "spotcheck_probes": 50
+    }
+  },
+  "data": {
+    "stage_a_langs": [
+      "ml",
+      "hi",
+      "ta",
+      "te",
+      "bn"
+    ],
+    "stage_b_langs": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "ml",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "stage_a_target_hours": 18.0,
+    "stage_a_min_hours": 12.0,
+    "stage_a_max_hours": 20.0,
+    "stage_a_min_speakers": 500,
+    "stage_a_shards_per_lang": 4,
+    "stage_a_max_per_speaker": 4,
+    "stage_a_min_duration": 0.8,
+    "stage_a_max_duration": 10.0,
+    "stage_a_min_snr": 10.0,
+    "stage_a_max_cer": 0.2,
+    "stage_b_per_group": 8,
+    "stage_b_spares": 2,
+    "stage_b_max_shards_per_gender": 4,
+    "stage_b_max_share": 0.15,
+    "stage_b_dev_probes": 44,
+    "stage_b_min_duration": 1.95,
+    "stage_b_max_duration": 8.05,
+    "dev_fraction": 0.05,
+    "dev_min_speakers": 30,
+    "dev_max_clone_probes": 48,
+    "dev_max_style_probes": 48,
+    "total_max_hours": 25.0,
+    "seed": 20261226
+  },
+  "dev": {
+    "probes_rel": "dev/dev_probes.json",
+    "steps": 32,
+    "seed": 1234,
+    "asr_model": "medium",
+    "asr_compute_type": "int8",
+    "speaker_device": "cuda",
+    "retries": 1,
+    "timeout": 600.0,
+    "max_clone_probes": 48,
+    "max_style_probes": 48,
+    "selection_rule": "Eligible candidate requires: 0 unusable outputs; ASR-graded count same as base; dev CER strictly lower than base; ref-speaker cosine not lower; target-real speaker cosine not lower; clone top-1 not lower; style |F0 std| deviation and |energy std| deviation not worse; clipped clips = 0. Rank eligible by (cer, -ref, -tgt, -top1, f0_dev, energy_dev, model). Verdict promote_candidate top-ranked eligible else keep_base.",
+    "pilot_stop_rule": "pilot_signal = (cer_improved or ref_spk_improved or tgt_spk_improved) and 0 unusable outputs; continue_to_full_run iff any checkpoint has pilot_signal, else stop_keep_base. selected_model is null in pilot mode."
+  },
+  "training": {
+    "seed": 20261226,
+    "lr": 1e-05,
+    "warmup_steps": 100,
+    "min_lr_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "schedule_steps": 4000,
+    "save_every": 250,
+    "amp": "bf16",
+    "grad_checkpointing": true,
+    "ema": true,
+    "sample_batch_size": 2,
+    "grad_accum": 2,
+    "max_duration": 10.0,
+    "min_duration": 0.8,
+    "dev_eval_steps": [
+      500,
+      1000,
+      1500,
+      2000,
+      3000,
+      4000
+    ],
+    "dev_export_weights": "ema",
+    "pilot": {
+      "max_steps": 1500,
+      "schedule_steps": 4000,
+      "max_minutes": 150
+    },
+    "full": {
+      "max_steps": 4000,
+      "schedule_steps": 4000,
+      "max_minutes": 210
+    },
+    "recipe_note": "One pre-registered recipe (lr 1e-5). Pilot and full share schedule_steps 4000 for exact resume. Time-budget overrides only for Colab interruption; rerun session 2 with --resume to reach 4000. No tuning on fresh eval or final-gate outcomes."
+  },
+  "eval": {
+    "steps": 32,
+    "seed": 1234,
+    "asr_model": "medium",
+    "asr_compute_type": "int8",
+    "speaker_device": "cuda",
+    "retries": 1,
+    "timeout": 600.0,
+    "boot_seed": 20261226,
+    "boot_n": 5000,
+    "fresh_probes_rel": "probes.json",
+    "spotcheck_probes_rel": "spotcheck_probes.json",
+    "kit_kinds": "style,clone",
+    "kit_salt": "voxforge-v2-frozen-ab-20261226",
+    "kit_title": "VoxForge IndicF5 Malayalam v2 blind A/B listening kit"
+  },
+  "gates": {
+    "fresh_thresholds": {
+      "cer_mean_delta_max": 0.0,
+      "cer_ci95_high_max": 0.0,
+      "clone_target_real_delta_min": 0.0,
+      "clone_target_real_ci95_low_min": -0.005,
+      "clone_top1_delta_min": 0.0,
+      "style_cer_delta_max": 0.0,
+      "style_f0_std_delta_max": 0.0,
+      "style_energy_std_delta_max": 0.0,
+      "clipped_delta_max": 0.0,
+      "non_expected_script_max": 0.0,
+      "unusable_outputs_max": 0.0
+    },
+    "retention_thresholds": {
+      "pooled_supported_cer_delta_max": 0.02,
+      "per_language_cer_delta_max": 0.03,
+      "non_expected_script_max": 0.0,
+      "unusable_outputs_max": 0.0
+    },
+    "asr_supported_langs": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "ml",
+      "mr",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "asr_unsupported_spotcheck_langs": [
+      "or"
+    ],
+    "asr_unsupported_note": "Whisper medium lacks Odia; Odia spot-check is audio health only, no CER/script claim.",
+    "listener_gate": "At least 2 native Malayalam listeners on the blind kit: no significant naturalness regression vs base; style preference >= base (win or tie). Pending; no ratings exist.",
+    "release_gate": "All ASR gates + listener gate pass, AND written AI4Bharat confirmation of IndicF5 derivative weight rights + CC-BY-4.0 dataset attribution. release_ready is false until then."
+  },
+  "licenses": {
+    "datasets": {
+      "ai4bharat/Rasa": "CC-BY-4.0 (gated terms; attribution required; no audio redistribution)",
+      "ai4bharat/indicvoices_r": "CC-BY-4.0 (gated terms; attribution required; no audio redistribution)"
+    },
+    "repo": "MIT scripts/docs only; no WAVs or weights committed; no uploads performed by driver.",
+    "label_rule": "Say 'built on IndicF5/Indic-Mio'; never 'trained from scratch by me' or 'own base model'."
+  },
+  "blockers": [
+    "HF token pasted earlier must be revoked/rotated; never reuse it; use a read-only Colab Secret.",
+    "No native-listener ratings; listener kit sheets are blank.",
+    "Written AI4Bharat confirmation of IndicF5 weight provenance/derivative rights required before any weight release.",
+    "No v2 Colab run yet; no v2 data/checkpoint/result exists.",
+    "Stage A+B v1 checkpoints/adapters are R&D ONLY; do not release."
+  ],
+  "frozen_files_sha256": {
+    "train/v2_common.py": "cec1a74d762de4aef78d11b3e4e74a71f755ca1a9793cdb4a9273190243de447",
+    "train/freeze_v2_eval.py": "45bc64dc7fe23dfe3fd25dc2f6ee28071b158399829792a96aaf252cfc0d1fc2",
+    "train/v2_grade_common.py": "d3ed329071d62c7f3a1245bf227a7bfd5b2cc5d6fefa02df3d3218374134c5a1",
+    "train/v2_dev_eval.py": "52abc0de54df9afab6b5a3c265a37f0008349120ab7e9855dae4cd208bee34c5",
+    "train/build_v2_data.py": "5ccb4e882b90502866b55e7bfc708a80416bf0fd7f796770e2f0f9aaa04381aa",
+    "train/v2_eval.py": "b848c5e5af97a5f2663c66fbf1892f87660aca432ed3303f5f66cbb62db8b4d0",
+    "train/v2_colab_driver.py": "1e596b8e4fc569a6ad8e86a104ab1799bcb56a4dee9c3a4245928bcb1498b24e",
+    "train/requirements-v2.txt": "001ace4f9490143091ede43eececf2abc6bf4b31d627f6bcefd97c5520381679",
+    "train/requirements-train.txt": "5ed180f6b78077eead2a8c296dbc49449c775bac0e2f136f4ff3023e28c03e0d",
+    "train/indicf5_finetune.py": "8405fa580bce3ca94e4c1443e22d926c9795ff28283e6874603d5864a28bb16d",
+    "train/export_indicf5.py": "5ea43cd91dc9419e186fa98559e2f181c980f6ad87834426b44b6cb22e5b6453",
+    "train/prepare_dataset.py": "f8762ecaced3d2827338718319db0521ead202246b842974127a85aaf01caea1",
+    "eval_indic_mio/make_ab_sheet.py": "536c861efd936422b7514190c856622bf133ad1f3df55404fcff64afb3079c2f",
+    "eval_indic_mio/analyze_ab_ratings.py": "154ec31f00c44dec9ce733f60fae4c77eb0495ec994033e05353d54a769b7d48",
+    "train/slice_manifest.json": "f2f68a3abf8daab2c1ea7fca5870a6b573444d8c42af82f93d0ec885298d19c0",
+    "train/FINE_TUNE_V2_SETUP.md": "b5eb749819b6472720f10d930021031725df2b3ee537a3c63b34f546b44e0f9e",
+    "train/stage_ab_expanded_evidence/current_run/eval/probes.json": "9cfd770a10130e9b119cde3413d95d40db52ba0dc706dee48ca18939341e837b",
+    "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json": "8b81757ea3270db2a8d92a931e702e55f3556fb2c6695e56e1568bafbfe5ed2d"
+  }
+}

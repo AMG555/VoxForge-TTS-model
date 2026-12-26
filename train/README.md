@@ -32,6 +32,16 @@ the IndicF5 weight provenance/license must be confirmed against official
 | `build_all_data.py` | Rebuilds Malayalam Stage A/B train data and held-out probes from bounded parquet shards (Rasa train 0–11 + 28–39, IndicVoices-R test both shards). |
 | `eval_v2/run_synth.py`, `eval_v2/grade_eval.py`, `eval_v2/make_ab_sheet.py` | Eval v2 synthesis runner, 112-probe grader with speaker top-1 margin/bootstrap CIs, and blind A/B sheet builder. |
 | `requirements-train.txt` | Extra Python packages (does not install torch/torchaudio). |
+| `requirements-v2.txt` | Pre-registered v2 eval/sidecar packages layered on `requirements-train.txt` (never pins torch/torchaudio). |
+| `FINE_TUNE_V2_SETUP.md` | Pre-registered v2 plan: frozen eval, bounded multi-language data, one training recipe, dev composite selection, pilot stop rule, fresh gates, exact Colab session commands, blockers. |
+| `v2_eval_frozen_config.json` | Pre-registration config: SHA-256 pins of v2 scripts/training/export/prep/slice manifest/plan/old probes, base model file hashes, upstream commits, seed `20261226`, data/training/eval recipe, gates. |
+| `v2_common.py` | Shared v2 helpers: text normalization/hashing, atomic writes, WAV decode, old/v2 exclusions, probe audit, manifest checksums, frozen-eval verification. |
+| `freeze_v2_eval.py` | Builds fresh v2 Malayalam probes (180 style + 64 clone) + 50 other-language spot-check probes from bounded gated shards, audits exclusions, writes manifest + SHA256SUMS bound to the frozen config hash. |
+| `build_v2_data.py` | Bounded v2 train/dev builder: Stage A multi-language IndicVoices-R + speaker-disjoint dev, Stage B 11-language Rasa capped at ≤15%, exclusions, dev probes, F5 prep, audit + manifest. |
+| `v2_grade_common.py` | Shared v2 grading: Whisper medium ASR, Resemblyzer speaker cosine, acoustic features, usability/clipping/script checks, paired bootstrap (`seed 20261226`, 5000). |
+| `v2_dev_eval.py` | Dev probe grading + pure pre-registered checkpoint selection and pilot-stop rules on base + EMA checkpoint grid. |
+| `v2_eval.py` | Frozen/dev synthesis client for the VoxForge sidecar, fresh + retention grade/gates, blind listener kit builder. |
+| `v2_colab_driver.py` | Session driver 0–3: pins check, freeze verify, data build, pinned base/source/sidecar setup, training pilot/full/resume, dev grid select, frozen synth/grade/kit, snapshot/restore, dry-run + CPU self-test. |
 | `selfcheck.py` | Local CPU-only self-check suite for manifest, parquet fetch/prep, F5 dataset loader, tiny train + resume, and tiny export round-trip. |
 
 ## Prerequisites
@@ -168,6 +178,43 @@ Full report: `train/malayalam_stage_ab_expanded_report.md` / `.json`; raw curren
   - Style 80: CER 0.0758 → 0.0836 (CI crosses 0); speaker cos gen↔ref 0.8849 → 0.8857 (CI crosses 0); energy SD dev 0.6065 → 0.5104 (**−0.0961** [−0.1524, −0.0405] closer to ref); F0 SD dev 0.633 → 0.550 (CI [−0.1678, 0.0020] crosses 0).
 - **Blind A/B:** 112-item kit built (`eval/ab/` manifests + rating sheet in evidence); native-listener ratings pending.
 - **Verdict:** training/export/eval pipeline is reproducible, but 1500 steps still show **no measurable clone/style gain over base**, with significant ASR CER regression (all + clone) and clone F0-spread mismatch; style energy-spread alignment improved. Do not release as an improvement; keep base as serving default until a checkpoint beats base with CIs + listener evidence. Investigate Stage A/B balance, lr/EMA schedule, longer multi-epoch run, more Stage A speakers/hours and more than 2 expressive voices. Dialect ungraded; license gates unchanged.
+
+## 2d. Fine-tune v2 pre-registered pipeline (IMPLEMENTED + PRE-REGISTERED, NOT YET RUN)
+
+Full plan, pinned recipe, gates, session commands and blockers:
+`train/FINE_TUNE_V2_SETUP.md`; pinned config: `train/v2_eval_frozen_config.json`.
+No v2 data, checkpoint, rating or quality result exists yet. Base `IndicF5` stays
+the serving default.
+
+- **Freeze before training:** session 0 builds fresh Malayalam eval (180 style +
+  64 clone probes; 32 balanced held-out IV-R speakers from train shards 26+) +
+  50 other-language spot-check probes, disjoint from old 112 probes and all v2
+  train/dev rows, and binds the freeze to the config SHA-256.
+- **Data:** bounded Stage A (`ml,hi,ta,te,bn`, 12–20 h, ≥500 speakers, ≥30
+  speaker-disjoint dev speakers) + Stage B (all 11 languages, both genders, ≤15%
+  of clip views); total ≤25 h; exclusions/audit fail loudly.
+- **Training (one recipe):** official `AI4Bharat/IndicF5` base rev `fb652a96...`,
+  seed `20261226`, lr `1e-5`, warmup `100`, schedule `4000`, bf16 +
+  grad-checkpointing + EMA, batch 2 × accum 2, pilot `≤1500` steps, full `4000`
+  steps via exact resume, saves every 250.
+- **Selection/stop:** dev composite gates on base + EMA grid
+  `[500,1000,1500,2000,3000,4000]` (+ time-budget last step); pilot continues only
+  if any checkpoint improves dev CER/ref-spk/target-real spk with 0 unusable
+  outputs; final candidate only if eligible (lower CER, non-worse speaker/ref/
+  top-1/F0/energy, 0 clipped); otherwise keep base.
+- **Fresh gates:** all CER delta < 0 with CI95 high < 0; clone target-real delta
+  ≥ 0 with CI95 low ≥ -0.005; top-1 not worse; style CER/F0/energy not worse;
+  clipped/script failures 0; retention spot-check pooled CER ≤ +0.02, per-language
+  ≤ +0.03 (Odia ASR-unsupported, audio health only). Listener gate (≥2 native
+  Malayalam listeners) and AI4Bharat weight clearance remain pending.
+- **Driver commands (Colab; full details in `FINE_TUNE_V2_SETUP.md`):**
+  `python train/v2_colab_driver.py --session 0` (freeze), then T4 sessions 1
+  (pilot + early-stop), 2 (full + select + export), 3 (frozen grade + kit), using
+  `--restore-from <snapshot zip>` when switching runtimes. No uploads; token is
+  read from `HF_TOKEN`/Colab Secret and never printed.
+- **Local CPU self-tests (all passing):** `freeze_v2_eval.py --self-test`,
+  `build_v2_data.py --self-test`, `v2_dev_eval.py --self-test`,
+  `v2_eval.py --self-test`, `v2_colab_driver.py --self-test` (plus `--dry-run`).
 
 ## 3. Bounded slice commands (per language example: Malayalam)
 

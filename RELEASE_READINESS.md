@@ -22,6 +22,7 @@ and native-listener ratings as a single deployable model.
 | Best technical result | Base-in-pool Pareto-guarded rerank: CER `0.0804` vs base `0.0861`, ref-spk `0.8743` vs `0.8709`, 16/112 style swaps, clone guard. Target-real spk `-0.0023` n.s., top-1 tied `14/32`. | System result, uses third-party base weights + your LoRA candidates. Not a new model. |
 | Fine-tune-only gain | None. | Do not claim fine-tuning beat base. |
 | Validation split | Policy/thresholds chosen on the same 112 probes. | Exploratory until fresh held-out confirmation. |
+| Fine-tune v2 | Pre-registered + implemented locally (`FINE_TUNE_V2_SETUP.md`, `v2_eval_frozen_config.json`, driver/scripts); **not run** (no v2 data, checkpoint or result yet). | No v2 claim; base stays serving default. |
 | Native listeners | Zero ratings; 2 blank blind kits + 1 swap kit. | Blocks naturalness/emotion claims. |
 | Language coverage | Malayalam only for LoRA/rerank; IndicF5 base 11 languages; Piper CPU non-clone for rest. | Release must state coverage precisely. |
 | Weight licenses | IndicF5 MIT per card, but provenance gate not cleared in writing. Stage A+B checkpoint marked R&D ONLY. Indic-Mio Apache-2.0, MioCodec MIT. Datasets Rasa/IndicVoices-R/IndicVoices/Vaani CC-BY-4.0 (gated). | Blocks any weight redistribution until cleared. |
@@ -74,7 +75,10 @@ Safe public VoxForge release under existing MIT repo license:
 
 ### Track 2 — Fresh held-out confirmation (needed for any quality claim)
 
-Current 112 probes already used for policy choice. Build a new untouched set:
+Current 112 probes already used for policy choice. For the v2 fine-tune attempt
+this track is pre-registered in `train/v2_eval_frozen_config.json` and implemented
+(`train/freeze_v2_eval.py`, `train/v2_eval.py`, `train/v2_colab_driver.py`), not
+yet executed. For the earlier rerank/LoRA route, build a new untouched set:
 
 1. Freeze and hash:
    - the selector command/policy (`pareto`, `guard-clone-base`);
@@ -144,8 +148,15 @@ speaker/text splits, lr/steps sweep bounded on dev, and success bar vs base on f
 probes. Only promote if it beats base single-model on held-out CIs and listeners.
 Otherwise release the system recipe, not a claimed fine-tune win.
 
-See [`train/FINE_TUNE_V2_SETUP.md`](train/FINE_TUNE_V2_SETUP.md) for the bounded v2
-IndicF5 multi-language fine-tune setup, session budget, and pre-registered gates.
+Pre-registered and implemented locally (NOT yet run): `train/FINE_TUNE_V2_SETUP.md`,
+`train/v2_eval_frozen_config.json`, `train/v2_colab_driver.py --session 0..3`.
+It freezes fresh held-out probes + config hash before any v2 training, uses bounded
+multi-language `12–20 h` Stage A + 11-language Stage B ≤15%, one seed-`20261226`
+recipe with dev-composite selection and pilot stop rule, then fresh gates + blind
+listener kit. It changes nothing about release status: no v2 checkpoint, no native
+ratings, and IndicF5 derivative weight release still needs written AI4Bharat
+clearance. Only promote a single checkpoint if fresh gates and listeners pass;
+otherwise keep `IndicF5` base as serving default.
 
 ## Go / No-Go checklist
 
@@ -171,6 +182,11 @@ IndicF5 multi-language fine-tune setup, session budget, and pre-registered gates
 ## Useful existing commands
 
 ```bash
+# Fine-tune v2 pre-registered pipeline (NOT yet run on Colab; see FINE_TUNE_V2_SETUP.md)
+python train/v2_colab_driver.py --self-test
+python train/v2_colab_driver.py --session 0 --dry-run --skip-install
+python train/v2_colab_driver.py --session 0   # Colab: freeze fresh eval before training
+
 # Rebuild frozen selector output (after fresh held-out grading: swap probe/result paths)
 python eval_indic_mio/best_of_n_select.py \
   --probes train/stage_ab_expanded_evidence/current_run/eval/probes.json \
