@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-27T15:58:45Z",
+  "status": "ok",
+  "rnd_only": true,
+  "freeze_sha256": "fe6d0e7a0a9c55423fab85d1124770096b7e0147b4d4aac172cb8d52605f28d6",
+  "config_sha256": "233f5c7772f2cb5729d50b771ad17fb2cdfaf8f8107b1c12112c1eeb8304bbf9",
+  "base_model": {
+    "repo_id": "AI4Bharat/IndicF5",
+    "revision": "fb652a96e508091045890dae5bb99fe511facbcf",
+    "tag": "base",
+    "engine": "IndicF5 zero-shot via pinned sidecar"
+  },
+  "candidate_model": {
+    "repo_id": "k2-fsa/OmniVoice",
+    "revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+    "tag": "omnivoice_zs",
+    "engine": "OmniVoice zero-shot (fp16, T4 SDPA, steps=32 seed=1234)",
+    "license_block": "weights CC-BY-NC (Emilia) -> R&D-only; no release without permission"
+  },
+  "decode": {
+    "steps": 32,
+    "seed": 1234,
+    "asr_model": "medium",
+    "asr_compute_type": "int8",
+    "boot_seed": 20261226,
+    "boot_n": 5000
+  },
+  "stages": {
+    "indicf5_base_synth": {
+      "elapsed_s": 3241.4,
+      "reused": false
+    },
+    "omnivoice_synth": {
+      "elapsed_s": 918.13,
+      "reused": false
+    },
+    "grade": {
+      "elapsed_s": 3986.77
+    },
+    "listener_kit": {
+      "elapsed_s": 4.58,
+      "items_built": 184,
+      "clone_items": 64,
+      "style_items": 120
+    }
+  },
+  "grades": {
+    "fresh": {
+      "report": "/content/voxforge-compare/reports/frozen_fresh_grade_omnivoice_vs_indicf5.json",
+      "freeze_sha256": "fe6d0e7a0a9c55423fab85d1124770096b7e0147b4d4aac172cb8d52605f28d6",
+      "models": {
+        "base": {
+          "n_probes": 184,
+          "n_outputs_usable": 184,
+          "n_outputs_unusable": 0,
+          "n_asr_graded": 184,
+          "cer_mean": 1.0602,
+          "cer_median": 1.0,
+          "char_sim_mean": 0.0007,
+          "speaker_cos_gen_ref_mean": 0.8822,
+          "speaker_cos_gen_target_real_mean": 0.8749,
+          "clone_cer_mean": 1.0036,
+          "clone_speaker_cos_gen_ref_mean": 0.8855,
+          "clone_speaker_cos_gen_target_real_mean": 0.8666,
+          "clone_top1_correct_n": 50,
+          "clone_top1_n": 64,
+          "clone_top1_acc": 0.7812,
+          "clone_top1_margin_mean": 0.0644,
+          "style_n": 120,
+          "style_cer_mean": 1.0903,
+          "style_speaker_cos_gen_ref_mean": 0.8805,
+          "style_speaker_cos_gen_target_real_mean": 0.8793,
+          "style_abs_f0_std_st": 0.6511,
+          "style_abs_f0_mean_st": 1.277,
+          "style_abs_energy_std_db": 0.5642,
+          "style_vs_target_abs_f0_std_st": 0.7834,
+          "style_rate_rel_err": 0.4404,
+          "clipped_clips": 0,
+          "non_expected_script_clips": 182,
+          "asr_unsupported_probes": 0
+        },
+        "omnivoice_zs": {
+          "n_probes": 184,
+          "n_outputs_usable": 184,
+          "n_outputs_unusable": 0,
+          "n_asr_graded": 184,
+          "cer_mean": 1.0624,
+          "cer_median": 1.0,
+          "char_sim_mean": 0.0038,
+          "speaker_cos_gen_ref_mean": 0.9113,
+          "speaker_cos_gen_target_real_mean": 0.8998,
+          "clone_cer_mean": 1.0423,
+          "clone_speaker_cos_gen_ref_mean": 0.912,
+          "clone_speaker_cos_gen_target_real_mean": 0.8841,
+          "clone_top1_correct_n": 51,
+          "clone_top1_n": 64,
+          "clone_top1_acc": 0.7969,
+          "clone_top1_margin_mean": 0.0718,
+          "style_n": 120,
+          "style_cer_mean": 1.0731,
+          "style_speaker_cos_gen_ref_mean": 0.9109,
+          "style_speaker_cos_gen_target_real_mean": 0.9081,
+          "style_abs_f0_std_st": 0.5697,
+          "style_abs_f0_mean_st": 0.9465,
+          "style_abs_energy_std_db": 0.5579,
+          "style_vs_target_abs_f0_std_st": 0.6848,
+          "style_rate_rel_err": 0.3597,
+          "clipped_clips": 3,
+          "non_expected_script_clips": 178,
+          "asr_unsupported_probes": 0
+        }
+      },
+      "gates": {
+        "verdict": "FAIL",
+        "passed": false,
+        "failed": [
+          "intelligibility_all_cer",
+          "clipped_not_worse",
+          "no_script_failures"
+        ]
+      }
+    },
+    "spotcheck": {
+      "report": "/content/voxforge-compare/reports/frozen_spotcheck_grade_omnivoice_vs_indicf5.json",
+      "freeze_sha256": "fe6d0e7a0a9c55423fab85d1124770096b7e0147b4d4aac172cb8d52605f28d6",
+      "models": {
+        "base": {
+          "n_probes": 50,
+          "n_outputs_usable": 50,
+          "n_outputs_unusable": 0,
+          "n_asr_graded": 45,
+          "cer_mean": 0.6614,
+          "cer_median": 0.9213,
+          "char_sim_mean": 0.3856,
+          "speaker_cos_gen_ref_mean": 0.8441,
+          "speaker_cos_gen_target_real_mean": 0.8165,
+          "clone_cer_mean": null,
+          "clone_speaker_cos_gen_ref_mean": null,
+          "clone_speaker_cos_gen_target_real_mean": null,
+          "clone_top1_correct_n": null,
+          "clone_top1_n": null,
+          "clone_top1_acc": null,
+          "clone_top1_margin_mean": null,
+          "style_n": 0,
+          "style_cer_mean": null,
+          "style_speaker_cos_gen_ref_mean": null,
+          "style_speaker_cos_gen_target_real_mean": null,
+          "style_abs_f0_std_st": null,
+          "style_abs_f0_mean_st": null,
+          "style_abs_energy_std_db": null,
+          "style_vs_target_abs_f0_std_st": null,
+          "style_rate_rel_err": null,
+          "clipped_clips": 0,
+          "non_expected_script_clips": 22,
+          "asr_unsupported_probes": 5
+        },
+        "omnivoice_zs": {
+          "n_probes": 50,
+          "n_outputs_usable": 50,
+          "n_outputs_unusable": 0,
+          "n_asr_graded": 45,
+          "cer_mean": 0.6996,
+          "cer_median": 1.0,
+          "char_sim_mean": 0.3521,
+          "speaker_cos_gen_ref_mean": 0.9024,
+          "speaker_cos_gen_target_real_mean": 0.8718,
+          "clone_cer_mean": null,
+          "clone_speaker_cos_gen_ref_mean": null,
+          "clone_speaker_cos_gen_target_real_mean": null,
+          "clone_top1_correct_n": null,
+          "clone_top1_n": null,
+          "clone_top1_acc": null,
+          "clone_top1_margin_mean": null,
+          "style_n": 0,
+          "style_cer_mean": null,
+          "style_speaker_cos_gen_ref_mean": null,
+          "style_speaker_cos_gen_target_real_mean": null,
+          "style_abs_f0_std_st": null,
+          "style_abs_f0_mean_st": null,
+          "style_abs_energy_std_db": null,
+          "style_vs_target_abs_f0_std_st": null,
+          "style_rate_rel_err": null,
+          "clipped_clips": 0,
+          "non_expected_script_clips": 23,
+          "asr_unsupported_probes": 5
+        }
+      },
+      "gates": {
+        "verdict": "FAIL",
+        "passed": false,
+        "failed": [
+          "no_script_failures_supported_asr",
+          "pooled_supported_cer",
+          "language_cer_as",
+          "language_cer_bn",
+          "language_cer_kn"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Same frozen probes + same v2_eval grading; no native-listener ratings yet.",
+    "OmniVoice weights CC-BY-NC -> R&D-only; IndicF5 base weights need written AI4Bharat clearance.",
+    "Odia (or) exists only in spot-check; Whisper medium lacks Odia so it is audio-health only.",
+    "OmniVoice input language code for Odia is mapped or->ory."
+  ],
+  "listener_kit": {
+    "dir": "/content/voxforge-compare/listener_kit_omnivoice_vs_indicf5",
+    "build_report": {
+      "probes_path": "/content/voxforge-compare/listener_kit_omnivoice_vs_indicf5_staging/probes.json",
+      "total_probes": 184,
+      "items_built": 184,
+      "clone_items": 64,
+      "style_items": 120,
+      "arm_a_label": "indicf5_base",
+      "arm_b_label": "omnivoice_zs",
+      "mode": "direct",
+      "selection_entries_by_candidate": {},
+      "refs_available": 184,
+      "target_real_available": 184,
+      "skipped": {},
+      "skip_details": [],
+      "out_dir": "/content/voxforge-compare/listener_kit_omnivoice_vs_indicf5",
+      "salt": "voxforge-omnivoice-vs-indicf5-20261227",
+      "has_reference_audio": true
+    }
+  }
+}

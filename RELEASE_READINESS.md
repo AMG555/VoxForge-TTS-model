@@ -22,10 +22,11 @@ and native-listener ratings as a single deployable model.
 | Best technical result | Base-in-pool Pareto-guarded rerank: CER `0.0804` vs base `0.0861`, ref-spk `0.8743` vs `0.8709`, 16/112 style swaps, clone guard. Target-real spk `-0.0023` n.s., top-1 tied `14/32`. | System result, uses third-party base weights + your LoRA candidates. Not a new model. |
 | Fine-tune-only gain | None. | Do not claim fine-tuning beat base. |
 | Validation split | Policy/thresholds chosen on the same 112 probes. | Exploratory until fresh held-out confirmation. |
-| Fine-tune v2 | Pre-registered + implemented locally (`FINE_TUNE_V2_SETUP.md`, `v2_eval_frozen_config.json`, driver/scripts); **not run** (no v2 data, checkpoint or result yet). | No v2 claim; base stays serving default. |
+| Fine-tune v2 | Pre-registered pilot ran on fresh T4: 1500 steps, validation `8015` rows (`13.95 h`, 11 languages). Pilot verdict `continue_to_full_run` but **0/3 checkpoints eligible** (best ckpt500 dev CER `0.6946` vs base `0.6999`, failed energy-dev gate). Full run not resumed (`model_last.pt` lost); no v2 checkpoint promoted. See `train/omnivoice_vs_indicf5/REPORT.md`. | No v2 claim; base stays serving default. |
+| OmniVoice zero-shot check | Same frozen probes (184 Malayalam + 50 spot): clone target-real spk cos `0.8841` vs IndicF5 base `0.8666` (CI95 low `+0.0098`), clone top-1 `51/64` vs `50/64`, style prosody deviations lower; but fresh gate FAIL (CER delta `+0.0022`, 3 clipped, script failures), spot-check CER worse on `as/bn/kn`. R&D-only. | Strong R&D clone/prosody candidate; weights CC-BY-NC (`k2-fsa/OmniVoice@3fc979d1cd72`) block release. |
 | Native listeners | Zero ratings; 2 blank blind kits + 1 swap kit. | Blocks naturalness/emotion claims. |
 | Language coverage | Malayalam only for LoRA/rerank; IndicF5 base 11 languages; Piper CPU non-clone for rest. | Release must state coverage precisely. |
-| Weight licenses | IndicF5 MIT per card, but provenance gate not cleared in writing. Stage A+B checkpoint marked R&D ONLY. Indic-Mio Apache-2.0, MioCodec MIT. Datasets Rasa/IndicVoices-R/IndicVoices/Vaani CC-BY-4.0 (gated). | Blocks any weight redistribution until cleared. |
+| Weight licenses | IndicF5 MIT per card, but provenance gate not cleared in writing. Stage A+B checkpoint marked R&D ONLY. OmniVoice code Apache-2.0 but weights CC-BY-NC (Emilia) → R&D-only, release blocked. Indic-Mio Apache-2.0, MioCodec MIT. Datasets Rasa/IndicVoices-R/IndicVoices/Vaani CC-BY-4.0 (gated). | Blocks any weight redistribution until cleared. |
 | Repo | MIT scripts/docs only; WAVs/weights gitignored; reports + selector committed. | Code release is already license-clean. |
 
 ## Release tracks
