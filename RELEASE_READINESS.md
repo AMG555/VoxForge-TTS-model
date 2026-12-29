@@ -1,8 +1,10 @@
 # VoxForge Release Readiness — Malayalam Expressive TTS R&D
 
-Status as of 2026-12-26: **NOT ready for a model/weights release.** Ready for a
-code + benchmark R&D release only. This checklist lists exactly what must be true
-before any VoxForge or Hugging Face release of weights or a named model.
+Status as of 2026-12-30: **NOT ready for a model/weights release.** Ready for a
+code + benchmark R&D release only. v3 OmniVoice LoRA R&D is pre-registered and
+implemented locally but **not yet run on Colab**; no v3 checkpoint or result
+exists. This checklist lists exactly what must be true before any VoxForge or
+Hugging Face release of weights or a named model.
 
 ## Recommendation for VoxForge
 
@@ -24,9 +26,10 @@ and native-listener ratings as a single deployable model.
 | Validation split | Policy/thresholds chosen on the same 112 probes. | Exploratory until fresh held-out confirmation. |
 | Fine-tune v2 | Pre-registered pilot ran on fresh T4: 1500 steps, validation `8015` rows (`13.95 h`, 11 languages). Pilot verdict `continue_to_full_run` but **0/3 checkpoints eligible** (best ckpt500 dev CER `0.6946` vs base `0.6999`, failed energy-dev gate). Full run not resumed (`model_last.pt` lost); no v2 checkpoint promoted. See `train/omnivoice_vs_indicf5/REPORT.md`. | No v2 claim; base stays serving default. |
 | OmniVoice zero-shot check | Same frozen probes (184 Malayalam + 50 spot): clone target-real spk cos `0.8841` vs IndicF5 base `0.8666` (CI95 low `+0.0098`), clone top-1 `51/64` vs `50/64`, style prosody deviations lower; but fresh gate FAIL (CER delta `+0.0022`, 3 clipped, script failures), spot-check CER worse on `as/bn/kn`. R&D-only. | Strong R&D clone/prosody candidate; weights CC-BY-NC (`k2-fsa/OmniVoice@3fc979d1cd72`) block release. |
+| Fine-tune v3 OmniVoice LoRA | Pre-registered + implemented locally; **not yet run**. No v3 data/checkpoint/validation/gate/kit/rating exists. Reuses pinned v2 data/frozen eval + routed validated ASR. | R&D-only attempt; base stays serving default; no claim yet. |
 | Native listeners | Zero ratings; 2 blank blind kits + 1 swap kit. | Blocks naturalness/emotion claims. |
 | Language coverage | Malayalam only for LoRA/rerank; IndicF5 base 11 languages; Piper CPU non-clone for rest. | Release must state coverage precisely. |
-| Weight licenses | IndicF5 MIT per card, but provenance gate not cleared in writing. Stage A+B checkpoint marked R&D ONLY. OmniVoice code Apache-2.0 but weights CC-BY-NC (Emilia) → R&D-only, release blocked. Indic-Mio Apache-2.0, MioCodec MIT. Datasets Rasa/IndicVoices-R/IndicVoices/Vaani CC-BY-4.0 (gated). | Blocks any weight redistribution until cleared. |
+| Weight licenses | IndicF5 MIT per card, but provenance gate not cleared in writing. Stage A+B checkpoint marked R&D ONLY. OmniVoice code Apache-2.0 but weights CC-BY-NC (Emilia) → R&D-only, release blocked; bundled Higgs audio tokenizer under Boson Audio Higgs Audio 2 Community License (extra release constraint). Indic-Mio Apache-2.0, MioCodec MIT. Datasets Rasa/IndicVoices-R/IndicVoices/Vaani CC-BY-4.0 (gated). Routed ASR: Vegam/Systran MIT; Aksabar Odia MIT with attribution (SPRING Lab IIT Madras / SPRING-INX Odia CC BY 4.0, AI4Bharat IndicWhisper Odia/Kathbath, Mozilla Common Voice 27.0). | Blocks any weight redistribution until cleared. |
 | Repo | MIT scripts/docs only; WAVs/weights gitignored; reports + selector committed. | Code release is already license-clean. |
 
 ## Release tracks
@@ -159,6 +162,15 @@ ratings, and IndicF5 derivative weight release still needs written AI4Bharat
 clearance. Only promote a single checkpoint if fresh gates and listeners pass;
 otherwise keep `IndicF5` base as serving default.
 
+v3 follow-up (pre-registered + implemented locally, NOT yet run):
+`train/FINE_TUNE_V3_SETUP.md`, `train/v3_eval_frozen_config.json`,
+`train/v3_colab_driver.py --session 0..2`. One pinned OmniVoice LoRA recipe on
+the pinned v2 data/frozen eval, with routed + real-audio-validated ASR and the
+same dev-selection/fresh/retention gate rules. OmniVoice weights CC-BY-NC and the
+bundled Higgs tokenizer community license block any weight release independently
+of quality. No v3 checkpoint, ASR validation, gate, kit or native rating exists
+yet; serving default remains IndicF5 base.
+
 ## Go / No-Go checklist
 
 - [ ] HF token rotated; Colab runtime disconnected; no secrets in repo history
@@ -179,6 +191,7 @@ otherwise keep `IndicF5` base as serving default.
 2. Email/confirm IndicF5 weight provenance and derivative-release terms with AI4Bharat.
 3. Recruit native Malayalam listeners and fill blind rating sheets.
 4. Decide whether VoxForge release is code/benchmark only or waits for weight clearance.
+5. For v3: resolve OmniVoice CC-BY-NC weights + Boson Higgs audio tokenizer community license (permission or clean replacement weights) before any OmniVoice-derived weight release; supply a read-only HF token if gated access is needed.
 
 ## Useful existing commands
 
@@ -187,6 +200,15 @@ otherwise keep `IndicF5` base as serving default.
 python train/v2_colab_driver.py --self-test
 python train/v2_colab_driver.py --session 0 --dry-run --skip-install
 python train/v2_colab_driver.py --session 0   # Colab: freeze fresh eval before training
+
+# Fine-tune v3 OmniVoice LoRA pre-registered pipeline (NOT yet run on Colab; see FINE_TUNE_V3_SETUP.md)
+python train/v3_eval.py --self-test
+python train/v3_asr.py --self-test
+python train/v3_omnivoice_synth.py --self-test
+python train/build_v3_manifest.py --self-test
+python train/v3_colab_driver.py --self-test
+python train/v3_colab_driver.py --session 0 --dry-run --skip-install
+python train/v3_colab_driver.py --session 0   # Colab CPU: pinned source/snapshots + frozen eval
 
 # Rebuild frozen selector output (after fresh held-out grading: swap probe/result paths)
 python eval_indic_mio/best_of_n_select.py \

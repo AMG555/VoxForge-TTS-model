@@ -1,0 +1,13 @@
+# v3 OmniVoice LoRA R&D dependencies (train/eval/ASR routing).
+# Do NOT install torch/torchaudio here on Colab: Colab's preinstalled CUDA
+# PyTorch must be kept. requirements-train.txt also excludes torch.
+# The pinned OmniVoice master source (LoRA support; PyPI 0.2.1 lacks it) is
+# installed separately by the driver with --no-deps from the pinned archive.
+-r requirements-train.txt
+faster-whisper>=1.0.0
+resemblyzer
+pydub
+peft>=0.20.0
+webdataset
+tensorboardX
+transformers>=5.3.0

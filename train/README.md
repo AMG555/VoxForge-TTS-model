@@ -42,6 +42,15 @@ the IndicF5 weight provenance/license must be confirmed against official
 | `v2_dev_eval.py` | Dev probe grading + pure pre-registered checkpoint selection and pilot-stop rules on base + EMA checkpoint grid. |
 | `v2_eval.py` | Frozen/dev synthesis client for the VoxForge sidecar, fresh + retention grade/gates, blind listener kit builder. |
 | `v2_colab_driver.py` | Session driver 0–3: pins check, freeze verify, data build, pinned base/source/sidecar setup, training pilot/full/resume, dev grid select, frozen synth/grade/kit, snapshot/restore, dry-run + CPU self-test. |
+| `requirements-v3.txt` | v3 OmniVoice LoRA/ASR dependencies layered on `requirements-train.txt` (never pins torch/torchaudio; pinned OmniVoice master source installed separately by driver). |
+| `FINE_TUNE_V3_SETUP.md` | Pre-registered v3 plan (R&D-only): pinned OmniVoice LoRA recipe, reused v2 data/frozen eval, routed+validated ASR, dev selection, fresh/retention gates, blind kit, exact Colab sessions, blockers. |
+| `v3_eval_frozen_config.json` | v3 pre-registration config: SHA-256 pins of v3 scripts/recipe/plan + pinned v2 files, five pinned external snapshots, OmniVoice source archive/tree hashes, v2 frozen eval probe hashes, seed `20261228`, gates + ASR validation thresholds. |
+| `v3_asr.py` | Routed, validation-gated ASR backend (`ml→vegam_ct2`, `or→aksabar_hf`, other 9→`systran_ct2`); only validated languages get CER/script claims. |
+| `v3_eval.py` | v3 evaluator: config/frozen-eval pin binding, ASR validation/grade reports, resumable per-probe grade cache, dev selection wrapper, blind kit wrapper; `--self-test`. |
+| `v3_omnivoice_synth.py` | In-process OmniVoice zero-shot/LoRA adapter synthesis from a local verified snapshot (no sidecar/remote code); `--self-test`. |
+| `build_v3_manifest.py` | Builds verified OmniVoice train/dev JSONL + `data_config.json` from pinned v2 data, mapping `or→ory`; `--self-test`. |
+| `omnivoice_v3/train_config_lora.json` | Pinned 45-key OmniVoice master LoRA recipe (Qwen3-0.6B, r=16, 1500 steps, save grid 250..1500). |
+| `v3_colab_driver.py` | v3 session driver 0–2: pinned source/snapshots, frozen eval binding, v2/v3 data, tokenization, LoRA training with time cap/checkpoint rescue/quarantine, dev grid selection, frozen synth/grade/kit, final R&D verdict; `--self-test` + dry-runs. |
 | `selfcheck.py` | Local CPU-only self-check suite for manifest, parquet fetch/prep, F5 dataset loader, tiny train + resume, and tiny export round-trip. |
 
 ## Prerequisites
@@ -215,6 +224,62 @@ the serving default.
 - **Local CPU self-tests (all passing):** `freeze_v2_eval.py --self-test`,
   `build_v2_data.py --self-test`, `v2_dev_eval.py --self-test`,
   `v2_eval.py --self-test`, `v2_colab_driver.py --self-test` (plus `--dry-run`).
+
+## 2e. Fine-tune v3 OmniVoice LoRA pre-registered pipeline (IMPLEMENTED + PRE-REGISTERED, NOT YET RUN)
+
+Full plan, pinned recipe, gates, session commands and blockers:
+`train/FINE_TUNE_V3_SETUP.md`; pinned config: `train/v3_eval_frozen_config.json`.
+No v3 data build, checkpoint, synth/grade result, ASR validation report, kit or
+native-listener rating exists yet. Base `AI4Bharat/IndicF5` remains the serving
+default; v3 is R&D-only and OmniVoice weights (CC-BY-NC) / bundled Higgs audio
+tokenizer (Boson Audio Higgs Audio 2 Community License) block any release.
+
+- **Why v3:** v2 IndicF5 pilot stopped at pilot (0/3 checkpoints eligible, exact
+  resume unavailable). On the same frozen 184 Malayalam probes, OmniVoice
+  zero-shot was stronger on clone target-real speaker cosine (`0.8841` vs
+  `0.8666`, CI95 low `+0.0098`), clone top-1 (`51/64` vs `50/64`) and style
+  prosody deviations, but failed the v2 fresh gate (CER delta `+0.0022`, 3
+  clipped, script failures) using Whisper `medium`, which is unreliable for
+  Malayalam/Odia. v3 tests whether one LoRA fine-tune on pinned v2 data can pass
+  fresh + retention gates with routed, validated ASR.
+- **Pinned inputs:** OmniVoice snapshot `k2-fsa/OmniVoice@3fc979d1cd72` (13
+  files), Higgs tokenizer `bosonai/higgs-audio-v2-tokenizer@815a03f1b57d` (7),
+  Vegam Malayalam ASR (5), Systran faster-whisper-medium (6), Aksabar Odia ASR
+  (9); pinned OmniVoice master source archive SHA `e164fed7...ff21`, tree SHA
+  `cfb1ede9...2ba6` (LoRA support; PyPI 0.2.1 lacks it). Every file verified by
+  size + SHA-256; driver never uploads.
+- **Reused v2 data/freeze:** exact v2 data recipe keys + `seed=20261226`
+  (`train_rows=8015`, `dev_rows=466`, `13.9509 h`/`0.7887 h`,
+  `data_sha256=476ca7bd...5ee0`), `build_v3_manifest.py` maps `or→ory` and
+  verifies WAV hashes; frozen eval `probes.json` SHA `3f2302e3...a433` (184
+  Malayalam) + `spotcheck_probes.json` SHA `f7b012fe...4c81` (50 across 10
+  languages) is bound fail-closed to the pinned v2 config/freeze hashes.
+- **Training (one recipe, seed `20261228`):** LoRA `r=16`, `alpha=32`,
+  dropout `0.05`, targets q/k/v/o/gate/up/down projections + save
+  `audio_embeddings,audio_heads`; lr `1e-4` cosine, 1500 steps, saves every 250
+  (`keep_last_n_checkpoints=0`), fp16, `max_batch_size 16`, `batch_tokens 2048`,
+  grad accum 4. Driver overrides only local model path + resume checkpoint,
+  enforces the T4 wall-clock cap (`max_minutes=210`), rescues complete
+  checkpoints, quarantines incomplete ones, and resumes in session 2 if short.
+- **Grading:** routed ASR `ml→vegam_ct2`, `or→aksabar_hf`, other 9→
+  `systran_ct2`; every invocation validates real reference/target audio and only
+  ASR-trusted languages get CER/script claims (`min_clips=4`, 0 errors, script ok
+  ≥0.8, mean CER ≤0.35). Untrusted languages are audio-health/speaker/prosody
+  only; fresh gate requires all probe languages trusted and full coverage.
+- **Selection/verdict:** dev grid `[250,500,750,1000,1250,1500]` uses the pinned
+  v2 pure `select_candidate(..., mode="selection")` rule; only a promoted adapter
+  is synthesized once on fresh + spotcheck probes. Blind kit built only if both
+  gates pass; final verdict always `release_ready=false` and
+  `native_listener_ratings=null`, with license blockers listed.
+- **Driver commands (Colab; full details in `FINE_TUNE_V3_SETUP.md`):**
+  `python train/v3_colab_driver.py --session 0 --workdir /content/voxforge-v3`
+  (CPU runtime/source/snapshots/frozen eval), then T4 sessions 1 (data/tokenize/
+  train) and 2 (resume if needed, dev select, frozen grade, kit, final verdict).
+  Dry-run locally with `--session 0|1|2 --dry-run --skip-install`.
+- **Local CPU self-tests (all passing):** `v3_eval.py --self-test`,
+  `v3_asr.py --self-test`, `v3_omnivoice_synth.py --self-test`,
+  `build_v3_manifest.py --self-test`, `v3_colab_driver.py --self-test`, plus
+  `v3_colab_driver.py --session 0|1|2 --dry-run --skip-install`.
 
 ## 3. Bounded slice commands (per language example: Malayalam)
 

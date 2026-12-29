@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "name": "VoxForge OmniVoice LoRA v3 pre-registration (R&D-only)",
+  "preregistered_utc": "2026-12-29T19:31:09Z",
+  "status": "pre_registered_implemented_not_run",
+  "candidate_label": "VoxForge OmniVoice LoRA v3 (R&D-only)",
+  "built_on": "OmniVoice (k2-fsa/OmniVoice) + Qwen3-0.6B backbone + Boson Higgs audio tokenizer; LoRA adapters on pinned v2 multi-language data; not trained from scratch",
+  "serving_default_remains": "AI4Bharat/IndicF5 base; no v3 checkpoint exists",
+  "seed": 20261228,
+  "base_model": {
+    "repo_id": "k2-fsa/OmniVoice",
+    "revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+    "tag": "omnivoice_zs",
+    "serving_default": "AI4Bharat/IndicF5 base (unchanged)",
+    "license_note": "OmniVoice weights CC-BY-NC (Emilia-derived) -> R&D-only; no release without permission or clean weights. Boson Higgs audio tokenizer has separate community-license terms."
+  },
+  "omnivoice_source": {
+    "repo": "https://github.com/k2-fsa/OmniVoice.git",
+    "archive_url": "https://github.com/k2-fsa/OmniVoice/archive/e3c7218c3b4ed7271d712a47f88085bda802bada.tar.gz",
+    "archive_filename": "OmniVoice-e3c7218c3b4ed7271d712a47f88085bda802bada.tar.gz",
+    "archive_root": "OmniVoice-e3c7218c3b4ed7271d712a47f88085bda802bada",
+    "archive_sha256": "e164fed77fa457736c6c9355028c1ed9a33ab60a6322fb58d8a768904ef4ff21",
+    "archive_size": 372285,
+    "tree_sha256": "cfb1ede9b94ca12ceba74f5628840f6477cac51fa1a9dbe0e11f00c283cc2ba6",
+    "source_commit": "e3c7218c3b4ed7271d712a47f88085bda802bada",
+    "license_note": "Apache-2.0 code; pinned master source needed for LoRA trainer/load_lora_adapter (PyPI 0.2.1 lacks LoRA fields). Extracted/verified, then installed --no-deps --no-build-isolation after hatchling."
+  },
+  "freeze": {
+    "old_probes": "train/stage_ab_expanded_evidence/current_run/eval/probes.json",
+    "old_train_hashes": "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json",
+    "slice_manifest": "train/slice_manifest.json",
+    "style_per_group": 6,
+    "style_per_group_note": "Reduced 9 -> 6 before any v2 training: after v1 probe/train text exclusions, Rasa Malayalam test HAPPY/Male has only 13 usable clips, requiring 12 for 6 disjoint ref/target pairs. Symmetric 6 probes/group keeps 10 styles x 2 voices balanced (120 style probes).",
+    "clone_speakers": 32,
+    "clone_start_shard": 26,
+    "clone_max_shards": 16,
+    "spot_per_language": 5,
+    "spotcheck_langs": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "spares": 6,
+    "expected_counts": {
+      "malayalam_probes": 184,
+      "style_probes": 120,
+      "clone_probes": 64,
+      "clone_speakers": 32,
+      "clone_speakers_female": 16,
+      "clone_speakers_male": 16,
+      "spotcheck_probes": 50
+    },
+    "v2_config_sha256": "233f5c7772f2cb5729d50b771ad17fb2cdfaf8f8107b1c12112c1eeb8304bbf9",
+    "freeze_sha256": "fe6d0e7a0a9c55423fab85d1124770096b7e0147b4d4aac172cb8d52605f28d6",
+    "probes_sha256": "3f2302e3886d90e63604b10f4d8390611fb20dba607a2d7a4aa244b80ee6a433",
+    "spotcheck_probes_sha256": "f7b012fe5a14ad3f761c4922538097b49523e320c6559b25a5adf811bad54c81",
+    "seed": 20261226,
+    "seed_note": "Pinned v2 data/freeze seed (unchanged). v3 LoRA training seed is 20261228."
+  },
+  "data": {
+    "stage_a_langs": [
+      "ml",
+      "hi",
+      "ta",
+      "te",
+      "bn"
+    ],
+    "stage_b_langs": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "ml",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "stage_a_target_hours": 18.0,
+    "stage_a_min_hours": 12.0,
+    "stage_a_max_hours": 20.0,
+    "stage_a_min_speakers": 500,
+    "stage_a_shards_per_lang": 24,
+    "stage_a_max_per_speaker": 8,
+    "stage_a_min_duration": 0.8,
+    "stage_a_max_duration": 10.0,
+    "stage_a_min_snr": 10.0,
+    "stage_a_max_cer": 0.2,
+    "stage_b_per_group": 8,
+    "stage_b_spares": 2,
+    "stage_b_max_shards_per_gender": 21,
+    "stage_b_max_share": 0.15,
+    "stage_b_dev_probes": 44,
+    "stage_b_min_duration": 1.95,
+    "stage_b_max_duration": 8.05,
+    "dev_fraction": 0.05,
+    "dev_min_speakers": 30,
+    "dev_max_clone_probes": 48,
+    "dev_max_style_probes": 48,
+    "total_max_hours": 25.0,
+    "seed": 20261226,
+    "expected_train_rows": 8015,
+    "expected_dev_rows": 466,
+    "expected_train_hours": 13.9509,
+    "expected_dev_hours": 0.7887,
+    "v2_data_sha256": "476ca7bda3b4896f54210cfdead212fc7cb3b13ff54090688f6906dbf4285ee0",
+    "expected_note": "Pinned from the v2 IndicF5 pilot data build (manifest audit + data_sha256); v3 reuses the exact v2 recipe keys and seed 20261226."
+  },
+  "training": {
+    "recipe_rel": "omnivoice_v3/train_config_lora.json",
+    "recipe_sha256": "1d4be066dc1373772b36c997a354fccf3c8b37c79453d53e6687ca3d9529eefd",
+    "model_revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+    "schedule_steps": 1500,
+    "save_every": 250,
+    "dev_eval_steps": [
+      250,
+      500,
+      750,
+      1000,
+      1250,
+      1500
+    ],
+    "max_minutes": 210,
+    "seed": 20261228,
+    "recipe_note": "Single pre-registered OmniVoice LoRA recipe (seed 20261228, 1500 steps, cosine LR 1e-4, LoRA r=16 alpha=32 on q/k/v/o/gate/up/down projections + save audio_embeddings/audio_heads, fp16, max_batch_size 16, batch_tokens 2048, grad_accum 4). Effective copy overrides only init_from_checkpoint/llm_name_or_path -> local verified OmniVoice snapshot and resume_from_checkpoint -> latest complete checkpoint (or null). keep_last_n_checkpoints=0 keeps the full 250..1500 grid. Driver enforces the T4 wall-clock cap (max_minutes) because the OmniVoice trainer has no time-budget feature; complete checkpoints are rescued, incomplete ones quarantined, and session 2 resumes from the latest complete checkpoint if short of 1500."
+  },
+  "eval": {
+    "steps": 32,
+    "seed": 1234,
+    "asr_model": "medium",
+    "asr_compute_type": "int8",
+    "speaker_device": "cuda",
+    "retries": 1,
+    "timeout": 600.0,
+    "boot_seed": 20261226,
+    "boot_n": 5000,
+    "fresh_probes_rel": "probes.json",
+    "spotcheck_probes_rel": "spotcheck_probes.json",
+    "kit_kinds": "style,clone",
+    "kit_salt": "voxforge-v3-omnivoice-lora-20261228",
+    "kit_title": "VoxForge OmniVoice LoRA v3 blind A/B listening kit (R&D-only)",
+    "dtype": "float16",
+    "kit_arm_a_label": "omnivoice_zs",
+    "kit_arm_b_label": "omnivoice_lora",
+    "decode_note": "Base arm is OmniVoice zero-shot (omnivoice_zs); candidate arm is the dev-selected LoRA adapter exported as omnivoice_lora. Frozen synth uses the pinned v3_omnivoice_synth.py in-process with local verified snapshot; no remote code/sidecar."
+  },
+  "gates": {
+    "fresh_thresholds": {
+      "cer_mean_delta_max": 0.0,
+      "cer_ci95_high_max": 0.0,
+      "clone_target_real_delta_min": 0.0,
+      "clone_target_real_ci95_low_min": -0.005,
+      "clone_top1_delta_min": 0.0,
+      "style_cer_delta_max": 0.0,
+      "style_f0_std_delta_max": 0.0,
+      "style_energy_std_delta_max": 0.0,
+      "clipped_delta_max": 0.0,
+      "non_expected_script_max": 0.0,
+      "unusable_outputs_max": 0.0
+    },
+    "retention_thresholds": {
+      "pooled_supported_cer_delta_max": 0.02,
+      "per_language_cer_delta_max": 0.03,
+      "non_expected_script_max": 0.0,
+      "unusable_outputs_max": 0.0
+    },
+    "asr_validation": {
+      "min_script_ok_rate": 0.8,
+      "max_mean_cer": 0.35,
+      "min_clips": 4,
+      "max_probes_per_language": 4,
+      "note": "Language is ASR-trusted only after real reference/target audio validation with zero transcription errors, expected-script rate >= 0.8 and mean CER <= 0.35. Untrusted languages receive audio-health/speaker/prosody-only grades; no CER/script claims are made for them. Fresh gate fails closed unless all probe languages are trusted and every base/candidate probe is graded."
+    },
+    "asr_routing": {
+      "ml": "vegam_ct2",
+      "or": "aksabar_hf",
+      "default": "systran_ct2",
+      "note": "Other 9 v2 languages (as, bn, gu, hi, kn, mr, pa, ta, te) use Systran faster-whisper-medium CTranslate2."
+    },
+    "listener_gate": "At least 2 native Malayalam listeners (not the author) on the blind A/B kit: no significant naturalness regression vs OmniVoice zero-shot; style preference >= base (win or tie). Pending; no native-listener ratings exist.",
+    "release_gate": "All v3 ASR gates + other-language retention + native-listener gate pass, AND written license clearance (OmniVoice CC-BY-NC weights + Boson Higgs tokenizer terms; IndicF5 default unchanged). release_ready is false until then; v3 weights are R&D-only."
+  },
+  "licenses": {
+    "datasets": {
+      "ai4bharat/Rasa": "CC-BY-4.0 (gated terms; attribution required; no audio redistribution)",
+      "ai4bharat/indicvoices_r": "CC-BY-4.0 (gated terms; attribution required; no audio redistribution)"
+    },
+    "omnivoice_code": "Apache-2.0 (k2-fsa/OmniVoice source archive e3c7218c...; extracted/verified by driver; installed no-deps/no-build-isolation after hatchling).",
+    "omnivoice_weights": "CC-BY-NC (Emilia-derived) per model card -> R&D-only; no release without permission or clean replacement weights.",
+    "higgs_audio_tokenizer": "Boson Audio Higgs Audio 2 Community License (bundled audio_tokenizer/LICENSE); extra release constraint.",
+    "asr": {
+      "vegam_ml": "MIT (smcproject/vegam-whisper-medium-ml-int8)",
+      "aksabar_odia": "MIT; attribution required: SPRING Lab IIT Madras / SPRING-INX Odia CC BY 4.0, AI4Bharat IndicWhisper Odia/Kathbath, Mozilla Common Voice 27.0",
+      "systran_medium": "MIT (Systran/faster-whisper-medium)"
+    },
+    "repo": "MIT scripts/docs only; no WAVs or weights committed; no uploads performed by driver.",
+    "label_rule": "Say 'OmniVoice LoRA R&D on pinned v2 data'; never 'trained from scratch by me' or 'own base model'. R&D-only."
+  },
+  "blockers": [
+    "HF token pasted earlier must be revoked/rotated; never reuse it; use a read-only Colab Secret.",
+    "No native-listener ratings; blind A/B kit sheets are blank and ratings need >=2 native Malayalam listeners (not the author).",
+    "OmniVoice weights are CC-BY-NC (Emilia-derived); release blocked without permission or clean replacement weights.",
+    "Bundled Higgs audio tokenizer carries the Boson Audio Higgs Audio 2 Community License; extra release constraint.",
+    "IndicF5 base remains the serving default; written AI4Bharat confirmation of IndicF5 weight provenance/derivative rights is still required before any IndicF5 weight release.",
+    "No v3 Colab session has been run yet; no v3 checkpoint, synth, ASR validation, gate, kit, or native-listener result exists.",
+    "v2 IndicF5 pilot stopped at pilot (0/3 checkpoints eligible); no v2 checkpoint promoted; exact v2 session2 resume is unavailable.",
+    "Whisper medium ASR grading was unreliable for Malayalam/Odia; v3 routes and validates ASR, but real-audio validation has not run yet.",
+    "No dialect/district labels; no release claim beyond languages that pass routed ASR validation and native-listener review.",
+    "No audio or weights committed or uploaded; Google Drive not mounted; driver never uploads."
+  ],
+  "snapshots": {
+    "omnivoice": {
+      "repo_id": "k2-fsa/OmniVoice",
+      "revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+      "dir_name": "omnivoice",
+      "license_note": "Weights CC-BY-NC (Emilia-derived) -> R&D-only; code Apache-2.0; bundled audio tokenizer under Boson Audio Higgs Audio 2 Community License.",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 1570,
+          "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+        },
+        {
+          "path": "README.md",
+          "size": 9424,
+          "sha256": "b5d645a1874baa96a460a0e3a7d5a262811d682d04ce235878a16d5fed287fd3"
+        },
+        {
+          "path": "audio_tokenizer/.gitattributes",
+          "size": 1519,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+        },
+        {
+          "path": "audio_tokenizer/LICENSE",
+          "size": 9171,
+          "sha256": "ac933dc084d119bd20401956b90d11ae87c248b2da62622cd580d82cdf2fa049"
+        },
+        {
+          "path": "audio_tokenizer/README.md",
+          "size": 734,
+          "sha256": "e812bef85f582c8e6f54364d699ff74f0e9eb137a9e71bf2ebc1525198f09c4f"
+        },
+        {
+          "path": "audio_tokenizer/config.json",
+          "size": 2531,
+          "sha256": "eefb20806f7104e77c9a5277c9df0f9bb8826b08eb1d4e8ab2b9829b6ef9fac1"
+        },
+        {
+          "path": "audio_tokenizer/model.safetensors",
+          "size": 805665628,
+          "sha256": "fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d"
+        },
+        {
+          "path": "audio_tokenizer/preprocessor_config.json",
+          "size": 206,
+          "sha256": "ae61eea88558608ee2fa86d2aec9fce8d99a5ff75d09cb7651ccce21ae1d9084"
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        {
+          "path": "config.json",
+          "size": 2238,
+          "sha256": "5e359117e13b420c5e0c925d4aba650d624767131f1d1746928f8b850d5dc372"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 2450344112,
+          "sha256": "730839316de585f4c8298ec0e1712efc10fb19c6fa4e36eb741cb8d51ebcf6aa"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 11423986,
+          "sha256": "408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 533,
+          "sha256": "49f78845596a82bf15c83673794bdf9f76f812b11f60ab6a2239d9be65b00676"
+        }
+      ]
+    },
+    "higgs": {
+      "repo_id": "bosonai/higgs-audio-v2-tokenizer",
+      "revision": "815a03f1b57dcb5ae918db415f22cd0c8a6f0f54",
+      "dir_name": "higgs",
+      "license_note": "Boson Audio Higgs Audio 2 Community License (see LICENSE in snapshot); extra release constraint.",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 1640,
+          "sha256": "9d825302ccba6bb38bcad246e5d6a854c7c1b1e5ce087d85a3f1a96dd99e997a"
+        },
+        {
+          "path": "LICENSE",
+          "size": 9172,
+          "sha256": "8b2e018eeb3967a4636ccc57528440b33c14dd6e02ad67571fc7759489dde9a0"
+        },
+        {
+          "path": "README.md",
+          "size": 15746,
+          "sha256": "5b6f7bb45b04e04352be7f28f40d1233f15fd11b97b66db0165cc8e0115294fd"
+        },
+        {
+          "path": "config.json",
+          "size": 2531,
+          "sha256": "eefb20806f7104e77c9a5277c9df0f9bb8826b08eb1d4e8ab2b9829b6ef9fac1"
+        },
+        {
+          "path": "higgs_audio_tokenizer_architecture.png",
+          "size": 117208,
+          "sha256": "f7c0177e38dd9c873acf8ac55c159ce65ba50970cbeba9663582da4698037447"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 805665628,
+          "sha256": "fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 206,
+          "sha256": "ae61eea88558608ee2fa86d2aec9fce8d99a5ff75d09cb7651ccce21ae1d9084"
+        }
+      ]
+    },
+    "vegam_ml": {
+      "repo_id": "smcproject/vegam-whisper-medium-ml-int8",
+      "revision": "9f9d8e6b7e8e00302c5b579798f6348af335cbb8",
+      "dir_name": "vegam_ml",
+      "license_note": "MIT; CTranslate2 int8 ASR route for Malayalam (ml).",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 1477,
+          "sha256": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6"
+        },
+        {
+          "path": "README.md",
+          "size": 3174,
+          "sha256": "56d0ca64f14daffb94ba84ad5048a3006ec041878c085f30debb90d76e35580b"
+        },
+        {
+          "path": "config.json",
+          "size": 7235,
+          "sha256": "ec76623a3714736341506ae939822bcb5e4d90dc21c0e6a6525a56af73596734"
+        },
+        {
+          "path": "model.bin",
+          "size": 784900980,
+          "sha256": "d0dec145f7d27254249397f7f07755ced015458efb261ddcb857fd89f601e857"
+        },
+        {
+          "path": "vocabulary.txt",
+          "size": 459861,
+          "sha256": "5db7e94b7fc75da2e2b2ccb196eceb52b549c7e8e5e32bf0eabff3ce233de27b"
+        }
+      ]
+    },
+    "systran_medium": {
+      "repo_id": "Systran/faster-whisper-medium",
+      "revision": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+      "dir_name": "systran_medium",
+      "license_note": "MIT; CTranslate2 ASR route for the other 9 v2 languages.",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 1477,
+          "sha256": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6"
+        },
+        {
+          "path": "README.md",
+          "size": 2005,
+          "sha256": "a30144a6232423e5e4e9e17952b5a543a506dc0cb9de02fd9d875d7ec40fef83"
+        },
+        {
+          "path": "config.json",
+          "size": 2257,
+          "sha256": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807"
+        },
+        {
+          "path": "model.bin",
+          "size": 1527906378,
+          "sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "path": "vocabulary.txt",
+          "size": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        }
+      ]
+    },
+    "aksabar_odia": {
+      "repo_id": "aksabar/whisper-medium-odia-c1",
+      "revision": "7aa45815bc6ec3d85ad633999bcfe9552a29d866",
+      "dir_name": "aksabar_odia",
+      "license_note": "MIT; attribution required (SPRING Lab IIT Madras / SPRING-INX Odia CC BY 4.0, AI4Bharat IndicWhisper Odia/Kathbath, Mozilla Common Voice 27.0); Transformers pipeline route for Odia (or).",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 1519,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+        },
+        {
+          "path": "LICENSE",
+          "size": 1183,
+          "sha256": "158e974bd8a44a2f42215b6ab6e8e7524bfac006edd70e60edf609a7dbb84d42"
+        },
+        {
+          "path": "README.md",
+          "size": 8763,
+          "sha256": "368e0338aa8c50d759837e4fa00120c203189a22dc7aeb27e7ca322707f730ed"
+        },
+        {
+          "path": "config.json",
+          "size": 1254,
+          "sha256": "2726f312b126533c2343c52565d97b95470abe5eae27c2b2b686c1189ec54b07"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 3489,
+          "sha256": "e352c2f36713fc7541280951d7f17528a15344e96cf7bd4a3d4ecbddff342170"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1527827760,
+          "sha256": "943229e9e6e93d6c9a945482729ac5209795b8d030ff9f4fd04d8e1211d550d3"
+        },
+        {
+          "path": "processor_config.json",
+          "size": 409,
+          "sha256": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 3930494,
+          "sha256": "7b469ff15eb7816315aa45eec391f5943d639b9d73d110f5c003df5192fd54e3"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 2113,
+          "sha256": "e9c3e19d4e850b31a91cec4d1ca6307f09e2039ea690ea9bd7042d35fb31f53e"
+        }
+      ]
+    }
+  },
+  "frozen_files_sha256": {
+    "eval_indic_mio/analyze_ab_ratings.py": "154ec31f00c44dec9ce733f60fae4c77eb0495ec994033e05353d54a769b7d48",
+    "eval_indic_mio/make_ab_sheet.py": "536c861efd936422b7514190c856622bf133ad1f3df55404fcff64afb3079c2f",
+    "train/FINE_TUNE_V2_SETUP.md": "1475cd4221c508c6cc1920fdfb085b90fe8e5405d8c2317e7e3ac3d17ac417b5",
+    "train/FINE_TUNE_V3_SETUP.md": "1a43373f2ab5258e7470d91ca50e7095e97090781cbbb0f47954fb2ff6a4104f",
+    "train/build_v2_data.py": "a09f55e104db93127f29e135fd95a3287b6db1a8afb023edf79c246a44b21177",
+    "train/build_v3_manifest.py": "6ac1e00b9670599444d60c56caedcaafed6356e5054e139e11d78930ac2764d3",
+    "train/export_indicf5.py": "5ea43cd91dc9419e186fa98559e2f181c980f6ad87834426b44b6cb22e5b6453",
+    "train/freeze_v2_eval.py": "c3e36e9f3e1cb8d6028f4c41d7fefd23bc6ccfbf062e7be2840921aee3f8e9f7",
+    "train/indicf5_finetune.py": "8405fa580bce3ca94e4c1443e22d926c9795ff28283e6874603d5864a28bb16d",
+    "train/omnivoice_v3/train_config_lora.json": "1d4be066dc1373772b36c997a354fccf3c8b37c79453d53e6687ca3d9529eefd",
+    "train/prepare_dataset.py": "f8762ecaced3d2827338718319db0521ead202246b842974127a85aaf01caea1",
+    "train/requirements-train.txt": "5ed180f6b78077eead2a8c296dbc49449c775bac0e2f136f4ff3023e28c03e0d",
+    "train/requirements-v2.txt": "001ace4f9490143091ede43eececf2abc6bf4b31d627f6bcefd97c5520381679",
+    "train/requirements-v3.txt": "6dc620074bc9a0d0ced3d2a430464f647626557ccc57203dc61047908b2bf4ac",
+    "train/slice_manifest.json": "680a08a2c3785b553adaa33dcf0a4f25c23efb60482c3968696308ac6dbddb35",
+    "train/stage_ab_expanded_evidence/current_run/eval/probes.json": "9cfd770a10130e9b119cde3413d95d40db52ba0dc706dee48ca18939341e837b",
+    "train/stage_ab_expanded_evidence/current_run/eval/train_text_hashes.json": "8b81757ea3270db2a8d92a931e702e55f3556fb2c6695e56e1568bafbfe5ed2d",
+    "train/v2_colab_driver.py": "1c20154d7fd66cb0f5003bbffc9e945249163ff505d98e9cacabc673d35d8da6",
+    "train/v2_common.py": "cec1a74d762de4aef78d11b3e4e74a71f755ca1a9793cdb4a9273190243de447",
+    "train/v2_dev_eval.py": "52abc0de54df9afab6b5a3c265a37f0008349120ab7e9855dae4cd208bee34c5",
+    "train/v2_eval.py": "b848c5e5af97a5f2663c66fbf1892f87660aca432ed3303f5f66cbb62db8b4d0",
+    "train/v2_eval_frozen_config.json": "233f5c7772f2cb5729d50b771ad17fb2cdfaf8f8107b1c12112c1eeb8304bbf9",
+    "train/v2_grade_common.py": "d3ed329071d62c7f3a1245bf227a7bfd5b2cc5d6fefa02df3d3218374134c5a1",
+    "train/v3_asr.py": "0c19c3d2e6a3e138dea00d98e8b55598f4ae1a052c9165de496044ca9befec69",
+    "train/v3_colab_driver.py": "5d9ec3695000c32d1a50f304182098bc165e048803c00e3f475abdf8c805ab47",
+    "train/v3_eval.py": "6ef284be49f4f02f60481db9083bd1184e41d107dcac4b1d28b7ab5f4246925d",
+    "train/v3_omnivoice_synth.py": "e606da705975ce8ea8c51b8c6fc5ec47f75cce4352c7ed44588d7f2329f97f8c"
+  }
+}
