@@ -250,7 +250,7 @@ tokenizer (Boson Audio Higgs Audio 2 Community License) block any release.
   size + SHA-256; driver never uploads.
 - **Reused v2 data/freeze:** exact v2 data recipe keys + `seed=20261226`
   (`train_rows=8015`, `dev_rows=466`, `13.9509 h`/`0.7887 h`,
-  `data_sha256=475ad08b...a802`), `build_v3_manifest.py` maps `or→ory` and
+  `data_sha256=5268a34b...8027`), `build_v3_manifest.py` maps `or→ory` and
   verifies WAV hashes; frozen eval `probes.json` SHA `3f2302e3...a433` (184
   Malayalam) + `spotcheck_probes.json` SHA `f7b012fe...4c81` (50 across 10
   languages) is bound fail-closed to the pinned v2 config/freeze hashes.
