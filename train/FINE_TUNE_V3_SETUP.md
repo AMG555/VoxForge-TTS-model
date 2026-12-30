@@ -89,7 +89,10 @@ binds it fail-closed to both configs.
   `manifest.json`. `data_config.json` points at `<data_v3>/tokens/{train,dev}/data.lst`.
 - Tokenization uses pinned OmniVoice `extract_audio_tokens.py` with the local
   verified Higgs tokenizer snapshot (no remote-code/sidecar), output under
-  `<data_v3>/tokens/{train,dev}`. Missing/incomplete token listings fail loudly.
+  `<data_v3>/tokens/{train,dev}`. The driver pins `--loader_workers 2`: upstream's
+  default 24 spawns 24 torch DataLoader workers and froze/OOMs the 13 GB Colab
+  runtime at `0/8015` (GPU work remains `--nj_per_gpu 3`). Missing/incomplete
+  token listings fail loudly.
 
 ## 3. Pre-registered LoRA training recipe
 

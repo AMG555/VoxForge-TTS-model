@@ -1147,6 +1147,10 @@ def build_tokenize_cmd(input_jsonl: pathlib.Path, split_dir: pathlib.Path, token
         "--tar_output_pattern", split_dir / "audios" / "shard-%06d.tar",
         "--tokenizer_path", tokenizer_path,
         "--nj_per_gpu", 3,
+        # Pinned OmniVoice default loader_workers=24 spawns 24 torch DataLoader
+        # workers on the 13 GB Colab T4 runtime and freezes/OOMs at 0/8015; cap
+        # at the runtime's suggested 2 workers (GPU work still 3 processes).
+        "--loader_workers", 2,
         "--shuffle", "True",
         "--skip_errors",
     ]
