@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "pipeline": "v3_omnivoice_lora",
+  "report_kind": "rnd_results",
+  "run_date_utc": "2026-12-30",
+  "git_commit": "ce53a82e1b3d93e05ccb1fcf5b4a3bc3dee7d06c",
+  "config_path": "train/v3_eval_frozen_config.json",
+  "verdict": "keep_base_rnd_only",
+  "release_ready": false,
+  "candidate_selected": false,
+  "serving_default_remains": "AI4Bharat/IndicF5 base (unchanged)",
+  "asr_gates_passed": false,
+  "fresh": null,
+  "spotcheck": null,
+  "listener_kit": null,
+  "native_listener_ratings": null,
+  "run": {
+    "hardware": "Tesla T4, 15360 MiB, torch 2.14.1+cu130, Python 3.13.18",
+    "sessions_completed": [0, 1, 2],
+    "freeze_sha256": "f2c2cafc3a14f8902108841d138dd8a717bd471bd0bf0ec906836c925810c25c",
+    "v2_data_sha256": "5268a34b5e153ca78a106f898dad904928936d9b5be16086c6a3b59d69eb8027",
+    "train_rows": 8015,
+    "dev_rows": 466,
+    "tokenization": {
+      "train_shards": 33,
+      "dev_shards": 34,
+      "errors_present": false
+    },
+    "training": {
+      "status": "ok",
+      "stop_reason": "max_steps",
+      "start_step": 0,
+      "end_step": 1500,
+      "max_steps": 1500,
+      "invocation_elapsed_s": 4921.96,
+      "loss_count": 150,
+      "first_step_loss": 4.3956,
+      "last_step_loss": 4.4755,
+      "nonfinite_losses": 0,
+      "parse_errors": 0,
+      "quarantined": [],
+      "checkpoint_steps": [250, 500, 750, 1000, 1250, 1500],
+      "resumed_from": null,
+      "timed_out": false,
+      "returncode": 0
+    },
+    "dev_synthesis": {
+      "tags": [
+        "omnivoice_zs",
+        "ckpt_step_250",
+        "ckpt_step_500",
+        "ckpt_step_750",
+        "ckpt_step_1000",
+        "ckpt_step_1250",
+        "ckpt_step_1500"
+      ],
+      "probes_per_tag": 92,
+      "failed": 0
+    },
+    "snapshots": {
+      "session0_zip_bytes": 156334266,
+      "session1_zip_bytes": 3885390979,
+      "session2_zip_bytes": 3885415651,
+      "note": "Local Colab runtime snapshots only; no audio or weights committed or uploaded."
+    }
+  },
+  "dev_selection": {
+    "mode": "selection",
+    "verdict": "keep_base",
+    "selected_model": null,
+    "selected_step": null,
+    "pilot_signal_any": true,
+    "ranked_eligible": [],
+    "base_summary": {
+      "n_probes": 92,
+      "n_outputs_usable": 92,
+      "n_outputs_unusable": 0,
+      "n_asr_graded": 4,
+      "cer_mean": 0.0178,
+      "cer_median": 0.0072,
+      "char_sim_mean": 0.9856,
+      "speaker_cos_gen_ref_mean": 0.908,
+      "speaker_cos_gen_target_real_mean": 0.8633,
+      "clone_cer_mean": null,
+      "clone_speaker_cos_gen_ref_mean": 0.9026,
+      "clone_speaker_cos_gen_target_real_mean": 0.8214,
+      "clone_top1_correct_n": 44,
+      "clone_top1_n": 48,
+      "clone_top1_acc": 0.9167,
+      "clone_top1_margin_mean": 0.1074,
+      "style_n": 44,
+      "style_cer_mean": 0.0178,
+      "style_speaker_cos_gen_ref_mean": 0.9139,
+      "style_speaker_cos_gen_target_real_mean": 0.9091,
+      "style_abs_f0_std_st": 0.6973,
+      "style_abs_f0_mean_st": 1.0284,
+      "style_abs_energy_std_db": 0.5698,
+      "style_vs_target_abs_f0_std_st": 0.6239,
+      "style_rate_rel_err": 0.3943,
+      "clipped_clips": 6,
+      "non_expected_script_clips": 0,
+      "asr_unsupported_probes": 88
+    },
+    "candidates": {
+      "ckpt_step_250": {
+        "eligible": false,
+        "reasons": [
+          "cer_not_lower(0.0226>=0.0178)",
+          "target_real_spk_worse(0.8621<0.8633)",
+          "clipped_outputs(7)"
+        ],
+        "pilot_signal": true,
+        "deltas_vs_base": {
+          "cer": 0.0048,
+          "speaker_cos_gen_ref": 0.0009,
+          "speaker_cos_gen_target_real": -0.0012,
+          "clone_top1_correct_n": 0,
+          "style_abs_f0_std_st": -0.015,
+          "style_abs_energy_std_db": -0.065
+        }
+      },
+      "ckpt_step_500": {
+        "eligible": false,
+        "reasons": [
+          "cer_not_lower(0.0179>=0.0178)",
+          "ref_spk_worse(0.9078<0.9080)",
+          "f0_dev_worse(0.710>0.697)",
+          "clipped_outputs(7)"
+        ],
+        "pilot_signal": true,
+        "deltas_vs_base": {
+          "cer": 0.0001,
+          "speaker_cos_gen_ref": -0.0002,
+          "speaker_cos_gen_target_real": 0.0003,
+          "clone_top1_correct_n": 0,
+          "style_abs_f0_std_st": 0.013,
+          "style_abs_energy_std_db": -0.024
+        }
+      },
+      "ckpt_step_750": {
+        "eligible": false,
+        "reasons": [
+          "cer_not_lower(0.0178>=0.0178)",
+          "clone_top1_worse(43<44)",
+          "clipped_outputs(5)"
+        ],
+        "pilot_signal": true,
+        "deltas_vs_base": {
+          "cer": 0.0,
+          "speaker_cos_gen_ref": 0.0,
+          "speaker_cos_gen_target_real": 0.0007,
+          "clone_top1_correct_n": -1,
+          "style_abs_f0_std_st": -0.064,
+          "style_abs_energy_std_db": -0.025
+        }
+      },
+      "ckpt_step_1000": {
+        "eligible": false,
+        "reasons": [
+          "cer_not_lower(0.0178>=0.0178)",
+          "ref_spk_worse(0.9076<0.9080)",
+          "clipped_outputs(7)"
+        ],
+        "pilot_signal": true,
+        "deltas_vs_base": {
+          "cer": 0.0,
+          "speaker_cos_gen_ref": -0.0004,
+          "speaker_cos_gen_target_real": 0.0016,
+          "clone_top1_correct_n": 0,
+          "style_abs_f0_std_st": -0.059,
+          "style_abs_energy_std_db": -0.001
+        }
+      },
+      "ckpt_step_1250": {
+        "eligible": false,
+        "reasons": [
+          "cer_not_lower(0.0178>=0.0178)",
+          "ref_spk_worse(0.9076<0.9080)",
+          "target_real_spk_worse(0.8623<0.8633)",
+          "clipped_outputs(6)"
+        ],
+        "pilot_signal": false,
+        "deltas_vs_base": {
+          "cer": 0.0,
+          "speaker_cos_gen_ref": -0.0004,
+          "speaker_cos_gen_target_real": -0.001,
+          "clone_top1_correct_n": 1,
+          "style_abs_f0_std_st": -0.055,
+          "style_abs_energy_std_db": -0.017
+        }
+      },
+      "ckpt_step_1500": {
+        "eligible": false,
+        "reasons": [
+          "cer_not_lower(0.0178>=0.0178)",
+          "ref_spk_worse(0.9078<0.9080)",
+          "clipped_outputs(5)"
+        ],
+        "pilot_signal": true,
+        "deltas_vs_base": {
+          "cer": 0.0,
+          "speaker_cos_gen_ref": -0.0002,
+          "speaker_cos_gen_target_real": 0.0004,
+          "clone_top1_correct_n": 0,
+          "style_abs_f0_std_st": -0.099,
+          "style_abs_energy_std_db": -0.037
+        }
+      }
+    }
+  },
+  "asr_validation": {
+    "trusted_languages": ["or"],
+    "untrusted_languages": ["as", "bn", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te"],
+    "trusted_detail": {
+      "or": {
+        "engine": "aksabar_hf",
+        "n_clips": 8,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0448,
+        "n_errors": 0
+      }
+    },
+    "untrusted_cause": "All 10 CTranslate2 languages (including ml via vegam_ct2) failed validation with 8 errors each: RuntimeError: Library libcublas.so.12 is not found or cannot be loaded (cu130 runtime).",
+    "fail_closed_effect": "Only 4 Odia dev probes were ASR-graded; 88 dev probes were ASR-unsupported. No candidate was promoted; fresh/spot synthesis, gates, blind kit, and listener ratings were not run."
+  },
+  "limitations_and_blockers": [
+    "CTranslate2 needs a compatible CUDA 12 cuBLAS runtime (libcublas.so.12) before any v4 pre-registration; current cu130 environment fails validation for 10 of 11 languages. Do not weaken ASR validation gates or edit pinned v3 gates post hoc.",
+    "OmniVoice weights are CC-BY-NC (Emilia-derived); release blocked without permission or clean replacement weights.",
+    "Bundled Higgs audio tokenizer carries the Boson Audio Higgs Audio 2 Community License; extra release constraint.",
+    "IndicF5 base remains serving default; written AI4Bharat confirmation of IndicF5 weight provenance/derivative rights is still required before any IndicF5 weight release.",
+    "No native-listener ratings; >=2 native Malayalam listeners (not the author) are required, and no blind kit was built because no candidate was promoted.",
+    "No dialect/district labels; no release claim beyond languages that pass routed ASR validation and native-listener review.",
+    "No audio or weights committed or uploaded."
+  ],
+  "evidence_paths_colab_local": [
+    "/content/voxforge-v3/reports/session0_report.json",
+    "/content/voxforge-v3/reports/session1_report.json",
+    "/content/voxforge-v3/reports/session2_report.json",
+    "/content/voxforge-v3/reports/dev_decision_selection.json",
+    "/content/voxforge-v3/reports/dev_grade_selection.json",
+    "/content/voxforge-v3/reports/asr_validation_dev.json",
+    "/content/voxforge-v3/reports/final_verdict.json"
+  ]
+}

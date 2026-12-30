@@ -51,6 +51,7 @@ the IndicF5 weight provenance/license must be confirmed against official
 | `build_v3_manifest.py` | Builds verified OmniVoice train/dev JSONL + `data_config.json` from pinned v2 data, mapping `or→ory`; `--self-test`. |
 | `omnivoice_v3/train_config_lora.json` | Pinned 45-key OmniVoice master LoRA recipe (Qwen3-0.6B, r=16, 1500 steps, save grid 250..1500). |
 | `v3_colab_driver.py` | v3 session driver 0–2: pinned source/snapshots, frozen eval binding, v2/v3 data, tokenization, LoRA training with time cap/checkpoint rescue/quarantine, dev grid selection, frozen synth/grade/kit, final R&D verdict; `--self-test` + dry-runs. |
+| `v3_rnd_report.json` / `.md` | Saved 30 Dec 2026 Colab T4 v3 R&D result: training, dev selection, ASR validation limitation, verdict `keep_base_rnd_only` (R&D-only; no candidate promoted). |
 | `selfcheck.py` | Local CPU-only self-check suite for manifest, parquet fetch/prep, F5 dataset loader, tiny train + resume, and tiny export round-trip. |
 
 ## Prerequisites
@@ -225,14 +226,17 @@ the serving default.
   `build_v2_data.py --self-test`, `v2_dev_eval.py --self-test`,
   `v2_eval.py --self-test`, `v2_colab_driver.py --self-test` (plus `--dry-run`).
 
-## 2e. Fine-tune v3 OmniVoice LoRA pre-registered pipeline (IMPLEMENTED + PRE-REGISTERED, NOT YET RUN)
+## 2e. Fine-tune v3 OmniVoice LoRA pipeline (COMPLETED 30 Dec 2026, R&D-only, keep base)
 
 Full plan, pinned recipe, gates, session commands and blockers:
 `train/FINE_TUNE_V3_SETUP.md`; pinned config: `train/v3_eval_frozen_config.json`.
-No v3 data build, checkpoint, synth/grade result, ASR validation report, kit or
-native-listener rating exists yet. Base `AI4Bharat/IndicF5` remains the serving
-default; v3 is R&D-only and OmniVoice weights (CC-BY-NC) / bundled Higgs audio
-tokenizer (Boson Audio Higgs Audio 2 Community License) block any release.
+Run completed 30 Dec 2026 on free Colab T4 (sessions 0–2, commit `ce53a82`);
+verdict `keep_base_rnd_only`, `release_ready=false`, 0/6 LoRA checkpoints eligible,
+no candidate promoted, no fresh/spot synthesis or blind kit built. Base
+`AI4Bharat/IndicF5` remains the serving default; v3 is R&D-only and OmniVoice
+weights (CC-BY-NC) / bundled Higgs audio tokenizer (Boson Audio Higgs Audio 2
+Community License) block any release. Full result: `train/v3_rnd_report.md` /
+`train/v3_rnd_report.json`.
 
 - **Why v3:** v2 IndicF5 pilot stopped at pilot (0/3 checkpoints eligible, exact
   resume unavailable). On the same frozen 184 Malayalam probes, OmniVoice
@@ -271,6 +275,19 @@ tokenizer (Boson Audio Higgs Audio 2 Community License) block any release.
   is synthesized once on fresh + spotcheck probes. Blind kit built only if both
   gates pass; final verdict always `release_ready=false` and
   `native_listener_ratings=null`, with license blockers listed.
+- **Run result (30 Dec 2026):** training completed 1500/1500 steps
+  (`stop_reason=max_steps`, `4921.96 s`, 0 nonfinite losses), with 6 complete
+  checkpoints and exported adapters; dev synthesis produced 92 probes for base +
+  each checkpoint (0 failed). Dev selection was `keep_base` (0/6 eligible): base
+  CER mean `0.0178`, ref spk `0.9080`, target-real spk `0.8633`, clone top-1
+  `44/48`, F0 std `0.6973`, energy std `0.5698`, clipped `6`; no candidate
+  improved CER and all had clipped outputs (5–7). ASR validation trusted only
+  Odia (`aksabar_hf`: 8 clips, script rate `1.0`, CER `0.0448`); the other 10
+  languages (including `ml`) were untrusted because CTranslate2 failed with
+  `Library libcublas.so.12 is not found or cannot be loaded`, so only 4 Odia
+  style probes were ASR-graded (88 unsupported; `asr_gates_passed=false`).
+  Fix the CTranslate2 CUDA 12 cuBLAS runtime and pin it before any v4
+  pre-registration; do not weaken ASR validation gates post hoc.
 - **Driver commands (Colab; full details in `FINE_TUNE_V3_SETUP.md`):**
   `python train/v3_colab_driver.py --session 0 --workdir /content/voxforge-v3`
   (CPU runtime/source/snapshots/frozen eval), then T4 sessions 1 (data/tokenize/
