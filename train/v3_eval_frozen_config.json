@@ -58,7 +58,7 @@
       "spotcheck_probes": 50
     },
     "v2_config_sha256": "233f5c7772f2cb5729d50b771ad17fb2cdfaf8f8107b1c12112c1eeb8304bbf9",
-    "freeze_sha256": "fe6d0e7a0a9c55423fab85d1124770096b7e0147b4d4aac172cb8d52605f28d6",
+    "freeze_sha256": "c6293d49089f41af7045baa4d5df546a774b91dec18dc37c8bbe04861d1c6890",
     "probes_sha256": "3f2302e3886d90e63604b10f4d8390611fb20dba607a2d7a4aa244b80ee6a433",
     "spotcheck_probes_sha256": "f7b012fe5a14ad3f761c4922538097b49523e320c6559b25a5adf811bad54c81",
     "seed": 20261226,
@@ -463,7 +463,7 @@
     "eval_indic_mio/analyze_ab_ratings.py": "154ec31f00c44dec9ce733f60fae4c77eb0495ec994033e05353d54a769b7d48",
     "eval_indic_mio/make_ab_sheet.py": "536c861efd936422b7514190c856622bf133ad1f3df55404fcff64afb3079c2f",
     "train/FINE_TUNE_V2_SETUP.md": "1475cd4221c508c6cc1920fdfb085b90fe8e5405d8c2317e7e3ac3d17ac417b5",
-    "train/FINE_TUNE_V3_SETUP.md": "1a43373f2ab5258e7470d91ca50e7095e97090781cbbb0f47954fb2ff6a4104f",
+    "train/FINE_TUNE_V3_SETUP.md": "ed81688859e3f403557230ad8e71bf58af9fc3d57cd09017c5a684de01245f2b",
     "train/build_v2_data.py": "a09f55e104db93127f29e135fd95a3287b6db1a8afb023edf79c246a44b21177",
     "train/build_v3_manifest.py": "6ac1e00b9670599444d60c56caedcaafed6356e5054e139e11d78930ac2764d3",
     "train/export_indicf5.py": "5ea43cd91dc9419e186fa98559e2f181c980f6ad87834426b44b6cb22e5b6453",
