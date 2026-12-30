@@ -59,9 +59,10 @@ binds it fail-closed to both configs.
 
 - Expected probe hashes: `probes.json` SHA `3f2302e3...` (184 Malayalam: 120
   style + 64 clone), `spotcheck_probes.json` SHA `f7b012fe...` (50 other-language
-  probes across 10 languages); regenerated fresh at `/content/voxforge-v3/eval_frozen`
-  with the same probe hashes, freeze SHA `0611725e...` (a fresh `exclusions.json`
-  timestamp changes only `freeze_sha256`; probe hashes are unchanged);
+  probes across 10 languages); regenerated fresh at `/content/voxforge-v2/eval_frozen`
+  (kept there so embedded absolute audio paths resolve) and copied to
+  `/content/voxforge-v3/eval_frozen`; probe hashes match pins, freeze SHA
+  `f2c2cafc...` (a fresh `exclusions.json` timestamp changes only `freeze_sha256`);
   v2 config SHA `233f5c77...`.
 - `verify_frozen_eval_binding` calls pinned `verify_eval_freeze`, requires
   manifest `audit.ok`, manifest config SHA == v3 `freeze.v2_config_sha256`,
