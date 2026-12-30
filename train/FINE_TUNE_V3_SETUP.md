@@ -78,7 +78,11 @@ binds it fail-closed to both configs.
   `ml,hi,ta,te,bn` 12–20 h, ≥500 speakers; Stage B all 11 languages ≤15%;
   exclusions/audit fail loudly). Expected pinned output:
   `train_rows=8015`, `dev_rows=466`, `train_hours=13.9509`,
-  `dev_hours=0.7887`, `data_sha256=476ca7bd...5ee0`.
+  `dev_hours=0.7887` (Stage A `12.6943 h` / `1322` speakers, Stage B share
+  `0.15`), regenerated `data_sha256=475ad08b...a802` at
+  `/content/voxforge-v3/data_v2`. (Pilot `data_sha256=476ca7bd...5ee0` embedded
+  the old eval manifest timestamp and output path in `stats.json`/metadata, so a
+  fresh rebuild re-pins the same content with the new run-specific hash.)
 - `train/build_v3_manifest.py` verifies v2 manifest `audit.ok` + data SHA,
   hashes every WAV, checks expected counts/hours (±0.01) and no id overlap,
   maps `or→ory`, and writes `train.jsonl`, `dev.jsonl`, `data_config.json` and
