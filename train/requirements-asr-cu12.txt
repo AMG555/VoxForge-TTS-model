@@ -1,0 +1,10 @@
+# CUDA 12 cuBLAS runtime prerequisite for CTranslate2 ASR on CUDA 13 Colab.
+# Fixes: RuntimeError: Library libcublas.so.12 is not found or cannot be loaded.
+# Install alongside train/requirements-v3.txt (never torch/torchaudio here):
+#   pip install -r train/requirements-v3.txt -r train/requirements-asr-cu12.txt
+# Launch ASR with the helper so LD_LIBRARY_PATH is set at child-process start:
+#   python train/asr_cublas_runtime.py check
+#   python train/asr_cublas_runtime.py run -- python train/v3_eval.py validate-asr ...
+ctranslate2==4.9.5
+faster-whisper==1.2.1
+nvidia-cublas-cu12==12.9.3.13

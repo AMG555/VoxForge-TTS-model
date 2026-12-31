@@ -29,6 +29,28 @@ Optional corpora mentioned in planning docs (LIMMITS / IndicTTS) carry IITM
 terms rather than CC-BY-4.0 and are **not** used in any committed pipeline
 manifest.
 
+## Release decision (31 Dec 2026)
+
+Current decision: **code + benchmark R&D release only; no VoxForge model/weights
+release.** Base `AI4Bharat/IndicF5` remains the serving default; the completed v3
+OmniVoice LoRA R&D run selected no candidate (`keep_base_rnd_only`).
+
+| Asset | Release gate / decision |
+| --- | --- |
+| IndicF5 base (`MIT` per card, gated) | Serving default only. Written AI4Bharat confirmation of weight provenance and derivative-release terms is still pending; no IndicF5-derived checkpoint (v1/v2) is cleared for release. |
+| OmniVoice weights (`CC-BY-NC`, Emilia-derived) | **Blocked.** Non-commercial license; no OmniVoice weights or derivatives (including LoRA adapters) will be released without permission or a clean replacement. R&D-only. |
+| Higgs audio tokenizer (Boson Audio Higgs Audio 2 Community License) | **Blocked.** Bundled v3 dependency carries extra community-license constraints; no tokenizer/weights redistribution; a clean replacement is required for a permissive release path. |
+| Routed ASR snapshots | Vegam Malayalam + Systran faster-whisper are MIT per upstream cards; Aksabar Odia is MIT with attribution required (SPRING Lab IIT Madras / SPRING-INX Odia CC BY 4.0, AI4Bharat IndicWhisper Odia/Kathbath, Mozilla Common Voice 27.0). Repo redistributes no ASR weights. |
+| Datasets (Rasa, IndicVoices-R, IndicVoices, Vaani) | CC-BY-4.0, gated; attribution required. No audio or shards are committed or uploaded; derived audio stays local. |
+
+**v4 pre-registration remains gated:** no v4 is pre-registered until a
+clean-license base/tokenizer path is chosen and ASR validation covers all
+required probe languages (CPU real-audio evidence on 31 Dec 2026 cleared the
+cuBLAS loader error but trusted only 4/11 languages: `hi`, `ml`, `or`, `ta`;
+see `train/asr_runtime_evidence_cpu.md`). Any non-releasable R&D-only follow-up with
+OmniVoice/Higgs must be explicitly labeled R&D-only and cannot be promoted or
+released as a VoxForge model.
+
 ## Responsible Voice Cloning
 
 Only use reference audio from speakers who have explicitly consented or from

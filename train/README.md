@@ -52,6 +52,9 @@ the IndicF5 weight provenance/license must be confirmed against official
 | `omnivoice_v3/train_config_lora.json` | Pinned 45-key OmniVoice master LoRA recipe (Qwen3-0.6B, r=16, 1500 steps, save grid 250..1500). |
 | `v3_colab_driver.py` | v3 session driver 0–2: pinned source/snapshots, frozen eval binding, v2/v3 data, tokenization, LoRA training with time cap/checkpoint rescue/quarantine, dev grid selection, frozen synth/grade/kit, final R&D verdict; `--self-test` + dry-runs. |
 | `v3_rnd_report.json` / `.md` | Saved 30 Dec 2026 Colab T4 v3 R&D result: training, dev selection, ASR validation limitation, verdict `keep_base_rnd_only` (R&D-only; no candidate promoted). |
+| `asr_cublas_runtime.py` | Standalone non-pinned ASR runtime helper: verifies pinned `ctranslate2`/`faster-whisper`/`nvidia-cublas-cu12` versions + cuBLAS 12 libs, launches child commands with `LD_LIBRARY_PATH` set at process start; `--self-test` CPU/synthetic/offline. |
+| `requirements-asr-cu12.txt` | Pinned CUDA 12 cuBLAS fix layered on `requirements-v3.txt` (`ctranslate2==4.9.5`, `faster-whisper==1.2.1`, `nvidia-cublas-cu12==12.9.3.13`); never pins torch/torchaudio. |
+| `asr_runtime_evidence_cpu.md` / `.json` | 31 Dec 2026 CPU-only runtime check + standalone 11-language real-audio ASR validation evidence: 0 loader errors, 4/11 languages trusted (`hi`, `ml`, `or`, `ta`); R&D-only, not a pinned gate pass. |
 | `selfcheck.py` | Local CPU-only self-check suite for manifest, parquet fetch/prep, F5 dataset loader, tiny train + resume, and tiny export round-trip. |
 
 ## Prerequisites
@@ -297,6 +300,51 @@ Community License) block any release. Full result: `train/v3_rnd_report.md` /
   `v3_asr.py --self-test`, `v3_omnivoice_synth.py --self-test`,
   `build_v3_manifest.py --self-test`, `v3_colab_driver.py --self-test`, plus
   `v3_colab_driver.py --session 0|1|2 --dry-run --skip-install`.
+
+### ASR cuBLAS CUDA 12 runtime prerequisite (non-pinned helper)
+
+v3 ASR validation on a Colab CUDA 13 runtime (`torch 2.14.1+cu130`) failed for
+every CTranslate2-graded language with
+`Library libcublas.so.12 is not found or cannot be loaded`: CTranslate2 `4.9.5`
+loads cuBLAS 12 at runtime, which CUDA 13 does not ship. Only the Odia
+Hugging Face engine worked, so 10 of 11 languages could not be ASR-validated.
+
+`nvidia-cublas-cu12==12.9.3.13` supplies `libcublas.so.12` and
+`libcublasLt.so.12` under `site-packages/nvidia/cublas/lib`, and CTranslate2
+needs that directory on `LD_LIBRARY_PATH` when the child process starts (setting
+`os.environ` inside an already-running Python process is unreliable). The
+standalone, non-pinned helper checks versions/libs and launches ASR commands
+correctly without editing pinned v2/v3 files or gates:
+
+```bash
+pip install -r train/requirements-v3.txt -r train/requirements-asr-cu12.txt
+python train/asr_cublas_runtime.py check --out /tmp/asr_runtime_check.json
+python train/asr_cublas_runtime.py run -- \
+  python train/v3_eval.py validate-asr --eval-dir /content/voxforge-v3/eval_frozen \
+  --v3-config train/v3_eval_frozen_config.json \
+  --frozen-config train/v2_eval_frozen_config.json \
+  --vegam-dir <vegam_snapshot> --aksabar-dir <aksabar_snapshot> \
+  --systran-dir <systran_snapshot> --asr-device cuda --asr-compute-type int8
+```
+
+`check --require-gpu` fails closed if no CUDA GPU is visible. On a fresh runtime
+a rebuilt frozen eval reproduces the pinned `probes.json` /
+`spotcheck_probes.json` hashes only when built at the pinned path
+`/content/voxforge-v2/eval_frozen`; `freeze_sha256` still differs because
+`exclusions.json`/`freeze_manifest.json` embed timestamps, so the pinned
+`validate-asr` binding intentionally refuses it. Never weaken or re-pin gates
+post hoc; use a runtime that still has the pinned frozen eval or record fresh
+rebuild validation as standalone R&D evidence only. Local CPU self-test:
+`python train/asr_cublas_runtime.py --self-test`.
+
+31 Dec 2026 CPU-only check + standalone real-audio evidence (full table:
+`train/asr_runtime_evidence_cpu.md` / `.json`): the helper resolved
+`libcublas.so.12`/`libcublasLt.so.12` and all 11 languages ran with 0
+transcription errors, but only 4/11 languages were ASR-trusted (`hi`, `ml`,
+`or`, `ta`); `as`, `bn`, `gu`, `kn`, `mr`, `pa`, `te` failed script/CER
+thresholds (mostly wrong-script or high-CER transcripts), so ASR coverage is
+still insufficient for v4. CUDA GPU inference remains unverified (CPU-only
+runtime).
 
 ## 3. Bounded slice commands (per language example: Malayalam)
 

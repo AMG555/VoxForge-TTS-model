@@ -84,6 +84,9 @@ jobs:
       - name: Smoke CLI help check
         run: python train/colab_smoke.py --help > /dev/null
 
+      - name: ASR cuBLAS runtime helper self-test
+        run: python train/asr_cublas_runtime.py --self-test
+
       - name: Verify no audio, weights, or parquet tracked
         run: |
           python - <<'PY'

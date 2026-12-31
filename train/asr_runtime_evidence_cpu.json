@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "scope": "CPU-only standalone R&D evidence for ASR cuBLAS loader prerequisite; not a pinned v3 validate-asr gate pass and not a candidate promotion.",
+  "repo_commit_tested": "6383521",
+  "runtime_check": {
+    "ok": true,
+    "versions": {
+      "ctranslate2": "4.9.5",
+      "faster-whisper": "1.2.1",
+      "nvidia-cublas-cu12": "12.9.3.13"
+    },
+    "python": "3.13.18",
+    "torch_version": "2.14.1+cpu",
+    "torch_cuda_available": false,
+    "cuda_device_count": 0,
+    "loaded_libs_with_env": [
+      "libcublas.so.12",
+      "libcublasLt.so.12"
+    ],
+    "probe_without_env_ok": false,
+    "probe_without_env_error": "OSError: libcublas.so.12: cannot open shared object file: No such file or directory",
+    "loader_fix_needed": true,
+    "gpu_available": false,
+    "gpu_required": false
+  },
+  "validation": {
+    "standalone_rnd_validation": true,
+    "pinned_validate_asr_binding": false,
+    "pinned_binding_checks": {
+      "v2_config_sha_matches_pin": true,
+      "probes_sha_matches_pin": true,
+      "spotcheck_probes_sha_matches_pin": true,
+      "freeze_sha_matches_pin": false,
+      "manifest_config_bound": true,
+      "audit_ok": true
+    },
+    "pinned_freeze_sha256": "f2c2cafc3a14f8902108841d138dd8a717bd471bd0bf0ec906836c925810c25c",
+    "actual_freeze_sha256": "10c088ba1db25d33d68b9326c12bdd6b07f73e9e5de567aecacf80890a29b451",
+    "v2_config_sha256": "233f5c7772f2cb5729d50b771ad17fb2cdfaf8f8107b1c12112c1eeb8304bbf9",
+    "v3_config_sha256": "94891a0fa1beb293d2a4e8127ca64902fe493f268e66e2cc6d38e41550e4d241",
+    "probes_sha256": "6d3a865aa7a5c8d71732139b01cb6fc652ec28d472be80cc803c86e6d1ee81f4",
+    "thresholds": {
+      "min_script_ok_rate": 0.8,
+      "max_mean_cer": 0.35,
+      "min_clips": 4,
+      "max_probes_per_language": 4
+    },
+    "elapsed_s": 10724.8,
+    "backend": {
+      "asr": "routed:aksabar_odia=/content/voxforge-asr/models/asr/aksabar_odia,systran_medium=/content/voxforge-asr/models/asr/systran_medium,vegam_ml=/content/voxforge-asr/models/asr/vegam_ml",
+      "whisper_model": "routed:v3"
+    },
+    "trusted_languages": [
+      "hi",
+      "ml",
+      "or",
+      "ta"
+    ],
+    "untrusted_languages": [
+      "as",
+      "bn",
+      "gu",
+      "kn",
+      "mr",
+      "pa",
+      "te"
+    ],
+    "per_language": {
+      "as": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "script_ok_rate(0.0<0.8); mean_cer(1.1177>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 0.0,
+        "mean_cer": 1.1177,
+        "max_cer": 1.5606
+      },
+      "bn": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "script_ok_rate(0.125<0.8); mean_cer(1.4222>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 0.125,
+        "mean_cer": 1.4222,
+        "max_cer": 4.4286
+      },
+      "gu": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "script_ok_rate(0.0<0.8); mean_cer(1.0>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 0.0,
+        "mean_cer": 1.0,
+        "max_cer": 1.0
+      },
+      "hi": {
+        "engine": "systran_ct2",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.1575,
+        "max_cer": 0.3158
+      },
+      "kn": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "mean_cer(0.5729>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.5729,
+        "max_cer": 1.381
+      },
+      "ml": {
+        "engine": "vegam_ct2",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0613,
+        "max_cer": 0.1458
+      },
+      "mr": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "script_ok_rate(0.75<0.8); mean_cer(0.4419>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 0.75,
+        "mean_cer": 0.4419,
+        "max_cer": 1.0
+      },
+      "or": {
+        "engine": "aksabar_hf",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0478,
+        "max_cer": 0.1702
+      },
+      "pa": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "script_ok_rate(0.0<0.8); mean_cer(1.0041>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 0.0,
+        "mean_cer": 1.0041,
+        "max_cer": 1.0185
+      },
+      "ta": {
+        "engine": "systran_ct2",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.1931,
+        "max_cer": 0.449
+      },
+      "te": {
+        "engine": "systran_ct2",
+        "trusted": false,
+        "reason": "script_ok_rate(0.125<0.8); mean_cer(0.9908>0.35)",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 0.125,
+        "mean_cer": 0.9908,
+        "max_cer": 1.0678
+      }
+    },
+    "note": "Fresh frozen eval reproduces pinned probes/spotcheck hashes and config binding; freeze_sha256 differs only because exclusions.json/freeze_manifest.json embed regeneration timestamps. Pinned validate-asr refuses this freeze by design; this standalone run applies the pinned v3_asr thresholds/backend directly for R&D evidence only and does not imply v3 gate pass or candidate promotion."
+  },
+  "limits": [
+    "CPU-only runtime: proves pinned package versions and LD_LIBRARY_PATH loader resolution of libcublas.so.12/libcublasLt.so.12, not CUDA kernel execution.",
+    "Fresh freeze at /content/voxforge-v2/eval_frozen reproduces pinned probes.json and spotcheck_probes.json hashes and config binding; freeze_sha256 differs only because manifest/exclusions embed timestamps, so pinned validate-asr intentionally fails closed.",
+    "No weights/audio uploaded; v3 verdict keep_base_rnd_only unchanged; v4 pre-registration remains gated."
+  ]
+}
