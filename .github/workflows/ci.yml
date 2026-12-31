@@ -87,6 +87,9 @@ jobs:
       - name: ASR cuBLAS runtime helper self-test
         run: python train/asr_cublas_runtime.py --self-test
 
+      - name: IndicConformer ASR helper self-test
+        run: python train/indicconformer_asr.py --self-test
+
       - name: Verify no audio, weights, or parquet tracked
         run: |
           python - <<'PY'

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "scope": "Standalone CPU R&D evidence for 11-language ASR validation coverage using IndicConformer CTC int8 on real frozen-eval probes; not a pinned v3 validate-asr gate pass, not a TTS candidate promotion, and not release clearance.",
+  "repo_commit_tested": "43448c7",
+  "runtime": {
+    "platform": "free Colab T4 runtime attached; IndicConformer inference executed on CPU (no CUDA kernels or cuBLAS used)",
+    "python": "3.13.18",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "sherpa_onnx": "2.0.4",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "soundfile": "0.14.0",
+    "torch_version": "2.14.1+cu130",
+    "torch_cuda_available": true,
+    "gpu_used": false,
+    "cpu_quota": 2,
+    "num_threads_requested": 4,
+    "thread_note": "sherpa-onnx clamped num_threads 4 to 2 available CPUs (warning only; 0 errors)"
+  },
+  "snapshot": {
+    "repo_id": "parismitaglobalsolutions/indicconformer-sherpa-onnx",
+    "repo_revision": "9721eb71eea141fae0982cfcdb9dd2e3d4953c4a",
+    "engine": "indicconformer_ctc_int8",
+    "decoding": "sherpa_onnx.OfflineRecognizer.from_nemo_ctc greedy_search",
+    "n_verified": 12,
+    "n_expected": 12,
+    "verified_files": [
+      "as/model.int8.onnx",
+      "bn/model.int8.onnx",
+      "gu/model.int8.onnx",
+      "hi/model.int8.onnx",
+      "kn/model.int8.onnx",
+      "ml/model.int8.onnx",
+      "mr/model.int8.onnx",
+      "or/model.int8.onnx",
+      "pa/model.int8.onnx",
+      "ta/model.int8.onnx",
+      "te/model.int8.onnx",
+      "tokens.txt"
+    ]
+  },
+  "validation": {
+    "standalone_rnd_validation": true,
+    "pinned_validate_asr_binding": false,
+    "pinned_v3_asr_route": false,
+    "v3_gate_pass_claimed": false,
+    "pinned_binding_checks": {
+      "v2_config_sha_matches_pin": true,
+      "probes_sha_matches_pin": true,
+      "spotcheck_probes_sha_matches_pin": true,
+      "freeze_sha_matches_pin": false,
+      "manifest_config_bound": true,
+      "audit_ok": true
+    },
+    "pinned_freeze_sha256": "f2c2cafc3a14f8902108841d138dd8a717bd471bd0bf0ec906836c925810c25c",
+    "actual_freeze_sha256": "599d68d556d39c0b96d80777729a49dd452a47e8edfe55cb076a5b06ce7f971e",
+    "v2_config_sha256": "233f5c7772f2cb5729d50b771ad17fb2cdfaf8f8107b1c12112c1eeb8304bbf9",
+    "v3_config_sha256": "94891a0fa1beb293d2a4e8127ca64902fe493f268e66e2cc6d38e41550e4d241",
+    "probes_sha256": "6d3a865aa7a5c8d71732139b01cb6fc652ec28d472be80cc803c86e6d1ee81f4",
+    "individual_probe_hashes": {
+      "probes.json": "3f2302e3886d90e63604b10f4d8390611fb20dba607a2d7a4aa244b80ee6a433",
+      "spotcheck_probes.json": "f7b012fe5a14ad3f761c4922538097b49523e320c6559b25a5adf811bad54c81"
+    },
+    "source_revisions": {
+      "ai4bharat/Rasa": "632f55c7ac590219d41cd7adffce5b440e4604f5",
+      "ai4bharat/indicvoices_r": "5f4495c91d500742a58d1be2ab07d77f73c0acf8",
+      "slice_manifest_sha256": "680a08a2c3785b553adaa33dcf0a4f25c23efb60482c3968696308ac6dbddb35"
+    },
+    "manifest_counts": {
+      "malayalam_probes": 184,
+      "clone_probes": 64,
+      "style_probes": 120,
+      "clone_speakers": 32,
+      "clone_speakers_by_gender": {
+        "Female": 16,
+        "Male": 16
+      },
+      "spotcheck_probes": 50,
+      "spotcheck_languages": 10
+    },
+    "thresholds": {
+      "min_script_ok_rate": 0.8,
+      "max_mean_cer": 0.35,
+      "min_clips": 4,
+      "max_probes_per_language": 4
+    },
+    "elapsed_s": 60.4,
+    "process_wall_s": 71.0,
+    "backend": {
+      "asr": "indicconformer_ctc_int8",
+      "repo_id": "parismitaglobalsolutions/indicconformer-sherpa-onnx",
+      "repo_revision": "9721eb71eea141fae0982cfcdb9dd2e3d4953c4a",
+      "snapshot_files_verified": 12
+    },
+    "trusted_languages": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "ml",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "untrusted_languages": [],
+    "per_language": {
+      "as": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0844,
+        "max_cer": 0.2353
+      },
+      "bn": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0153,
+        "max_cer": 0.05
+      },
+      "gu": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0503,
+        "max_cer": 0.1667
+      },
+      "hi": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0282,
+        "max_cer": 0.1228
+      },
+      "kn": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0516,
+        "max_cer": 0.1622
+      },
+      "ml": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0453,
+        "max_cer": 0.0938
+      },
+      "mr": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0155,
+        "max_cer": 0.05
+      },
+      "or": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0,
+        "max_cer": 0.0
+      },
+      "pa": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0156,
+        "max_cer": 0.0408
+      },
+      "ta": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0809,
+        "max_cer": 0.125
+      },
+      "te": {
+        "engine": "indicconformer_ctc_int8",
+        "trusted": true,
+        "reason": "ok",
+        "n_clips": 8,
+        "n_errors": 0,
+        "script_ok_rate": 1.0,
+        "mean_cer": 0.0702,
+        "max_cer": 0.1333
+      }
+    },
+    "note": "Uses pinned v3_asr.validate_asr_languages thresholds/format through v3_eval.run_asr_validation with the standalone IndicConformer backend. Fresh frozen eval at /content/voxforge-v2/eval_frozen reproduces pinned probes.json and spotcheck_probes.json hashes plus config binding; freeze_sha256 differs only because timestamped exclusions/manifest files are regenerated, so pinned validate-asr remains fail-closed by design."
+  },
+  "license_metadata": {
+    "official_source_weights": "AI4Bharat IndicConformer per-language CTC repos (ai4bharat/indicconformer_stt_<lang>_hybrid_ctc_rnnt_large; gated-auto; license: mit per Hugging Face model cards; not downloaded in this run)",
+    "conversion_repo": "parismitaglobalsolutions/indicconformer-sherpa-onnx",
+    "conversion_repo_license": "apache-2.0 (Hugging Face model card at pinned revision 9721eb71eea141fae0982cfcdb9dd2e3d4953c4a)",
+    "runtime_package": "sherpa-onnx 2.0.4 (Apache-2.0)",
+    "redistribution": "No ASR or TTS weights committed/uploaded; retain upstream attribution; no release clearance implied."
+  },
+  "limits": [
+    "Standalone R&D evidence only. Pins and gates were not edited or weakened; pinned v3 validate-asr remains fail-closed on a fresh freeze because freeze_sha256 is timestamp-bound.",
+    "Uses IndicConformer CTC int8 instead of the pinned v3 routed Whisper stack; does not change v3 verdict keep_base_rnd_only, candidate_selected=false, or release_ready=false.",
+    "ASR validation coverage only: 4 probes / 8 real-audio clips per language from the pinned probe sets; this is not TTS quality, native-listener, or license-clearance evidence.",
+    "No weights or audio committed or uploaded."
+  ]
+}

@@ -55,6 +55,10 @@ the IndicF5 weight provenance/license must be confirmed against official
 | `asr_cublas_runtime.py` | Standalone non-pinned ASR runtime helper: verifies pinned `ctranslate2`/`faster-whisper`/`nvidia-cublas-cu12` versions + cuBLAS 12 libs, launches child commands with `LD_LIBRARY_PATH` set at process start; `--self-test` CPU/synthetic/offline. |
 | `requirements-asr-cu12.txt` | Pinned CUDA 12 cuBLAS fix layered on `requirements-v3.txt` (`ctranslate2==4.9.5`, `faster-whisper==1.2.1`, `nvidia-cublas-cu12==12.9.3.13`); never pins torch/torchaudio. |
 | `asr_runtime_evidence_cpu.md` / `.json` | 31 Dec 2026 CPU-only runtime check + standalone 11-language real-audio ASR validation evidence: 0 loader errors, 4/11 languages trusted (`hi`, `ml`, `or`, `ta`); R&D-only, not a pinned gate pass. |
+| `indicconformer_asr.py` | Standalone non-pinned IndicConformer CTC int8 ASR backend (`sherpa_onnx.OfflineRecognizer.from_nemo_ctc`), pinned 12-file snapshot SHA-256 verification, `v3_asr.validate_asr_languages`-compatible `engine_for`/`transcribe`; `--self-test` CPU/synthetic/no-network. |
+| `indicconformer_validate_asr.py` | Standalone R&D runner for real frozen-probe ASR validation with IndicConformer; checks v3 config pins + v2 freeze binding and labels fresh freeze_sha256 mismatch as standalone evidence only. |
+| `requirements-asr-indicconformer.txt` | Pinned `sherpa-onnx==2.0.4` dependency for the standalone IndicConformer ASR validation helper (never pins torch/torchaudio). |
+| `indicconformer_asr_evidence.md` / `.json` | 1 Jan 2027 standalone CPU real-audio ASR coverage evidence: 12/12 snapshot files verified, 0 errors, **11/11 languages ASR-trusted** under pinned v3 thresholds; non-pinned R&D evidence only, not a gate pass or candidate promotion. |
 | `selfcheck.py` | Local CPU-only self-check suite for manifest, parquet fetch/prep, F5 dataset loader, tiny train + resume, and tiny export round-trip. |
 
 ## Prerequisites
@@ -342,9 +346,33 @@ rebuild validation as standalone R&D evidence only. Local CPU self-test:
 `libcublas.so.12`/`libcublasLt.so.12` and all 11 languages ran with 0
 transcription errors, but only 4/11 languages were ASR-trusted (`hi`, `ml`,
 `or`, `ta`); `as`, `bn`, `gu`, `kn`, `mr`, `pa`, `te` failed script/CER
-thresholds (mostly wrong-script or high-CER transcripts), so ASR coverage is
-still insufficient for v4. CUDA GPU inference remains unverified (CPU-only
-runtime).
+thresholds (mostly wrong-script or high-CER transcripts), so the pinned routed
+Whisper stack still lacks ASR coverage for those 7 languages. CUDA GPU
+inference remains unverified (CPU-only runtime).
+
+### IndicConformer standalone ASR coverage (non-pinned helper)
+
+`train/indicconformer_asr.py` + `train/indicconformer_validate_asr.py` add a
+separate non-pinned IndicConformer CTC int8 backend using
+`sherpa_onnx==2.0.4` (`train/requirements-asr-indicconformer.txt`), CPU-only
+with no CUDA/cuBLAS dependency. The pinned snapshot
+(`parismitaglobalsolutions/indicconformer-sherpa-onnx@9721eb71...`, 12 files:
+`tokens.txt` + `<lang>/model.int8.onnx`) is size+SHA-256 verified; official
+AI4Bharat per-language CTC weights are card-licensed MIT (gated-auto) and the
+conversion snapshot card is Apache-2.0.
+
+1 Jan 2027 standalone CPU real-audio evidence (full tables:
+`train/indicconformer_asr_evidence.md` / `.json`): 4 probes (8 clips) per
+language, 0 transcription errors, **11/11 languages trusted** (`as`, `bn`,
+`gu`, `hi`, `kn`, `ml`, `mr`, `or`, `pa`, `ta`, `te`; mean CER `0.0000`–`0.0844`,
+script ok `1.0` for all), 60.4 s validation wall time. This is R&D evidence
+only: it uses the pinned probe hashes/config binding but replaces the pinned
+routed Whisper backend, and the fresh `freeze_sha256` is timestamp-bound so
+pinned `validate-asr` still fails closed. It does not change the v3 verdict
+(`keep_base_rnd_only`), does not promote a candidate, and does not imply
+release clearance. v4 pre-registration remains gated on a clean-license
+base/tokenizer path and reviewed pinning/commit of any ASR route change. Local
+CPU self-test: `python train/indicconformer_asr.py --self-test`.
 
 ## 3. Bounded slice commands (per language example: Malayalam)
 

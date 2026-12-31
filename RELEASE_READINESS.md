@@ -1,13 +1,16 @@
 # VoxForge Release Readiness — Malayalam Expressive TTS R&D
 
-Status as of 2026-12-31: **NOT ready for a model/weights release.** Ready for a
+Status as of 2027-01-01: **NOT ready for a model/weights release.** Ready for a
 code + benchmark R&D release only. v3 OmniVoice LoRA R&D completed 30 Dec 2026
 with verdict `keep_base_rnd_only` (0/6 checkpoints eligible, no candidate
 promoted; only Odia ASR-validated on the pinned CUDA 13 runtime because
-CTranslate2 failed with missing `libcublas.so.12`). No v3 checkpoint is
-released; base `IndicF5` stays the serving default. This checklist lists exactly
-what must be true before any VoxForge or Hugging Face release of weights or a
-named model.
+CTranslate2 failed with missing `libcublas.so.12`). Standalone CPU IndicConformer
+validation (1 Jan 2027) later cleared ASR coverage for all 11 probe languages on
+real frozen probes, but it is non-pinned R&D evidence only: no candidate is
+promoted, no pinned gate is claimed passed, and release remains blocked. No v3
+checkpoint is released; base `IndicF5` stays the serving default. This checklist
+lists exactly what must be true before any VoxForge or Hugging Face release of
+weights or a named model.
 
 ## Recommendation for VoxForge
 
@@ -30,6 +33,7 @@ and native-listener ratings as a single deployable model.
 | Fine-tune v2 | Pre-registered pilot ran on fresh T4: 1500 steps, validation `8015` rows (`13.95 h`, 11 languages). Pilot verdict `continue_to_full_run` but **0/3 checkpoints eligible** (best ckpt500 dev CER `0.6946` vs base `0.6999`, failed energy-dev gate). Full run not resumed (`model_last.pt` lost); no v2 checkpoint promoted. See `train/omnivoice_vs_indicf5/REPORT.md`. | No v2 claim; base stays serving default. |
 | OmniVoice zero-shot check | Same frozen probes (184 Malayalam + 50 spot): clone target-real spk cos `0.8841` vs IndicF5 base `0.8666` (CI95 low `+0.0098`), clone top-1 `51/64` vs `50/64`, style prosody deviations lower; but fresh gate FAIL (CER delta `+0.0022`, 3 clipped, script failures), spot-check CER worse on `as/bn/kn`. R&D-only. | Strong R&D clone/prosody candidate; weights CC-BY-NC (`k2-fsa/OmniVoice@3fc979d1cd72`) block release. |
 | Fine-tune v3 OmniVoice LoRA | Completed 30 Dec 2026 on free T4 (commit `ce53a82`); verdict `keep_base_rnd_only`, `release_ready=false`. 1500/1500 steps, 6 complete checkpoints/adapters, dev synthesis 92×7 tags 0 failed; dev selection `keep_base` (0/6 eligible, `selected_model=null`). Pinned ASR validation trusted only Odia (`or`); other 10 languages failed closed on missing CTranslate2 `libcublas.so.12`. Full result: `train/v3_rnd_report.md` / `.json`. | R&D-only; no candidate promoted; base stays serving default; OmniVoice CC-BY-NC + Higgs tokenizer license block release. |
+| ASR validation coverage | Pinned v3 routed Whisper: 4/11 languages trusted (`hi`, `ml`, `or`, `ta`). Standalone non-pinned IndicConformer CTC int8 (1 Jan 2027): **11/11 trusted** on 4 probes / 8 clips per language, 0 errors, script ok `1.0`, mean CER `0.0000`–`0.0844`, 12/12 snapshot files verified; `train/indicconformer_asr_evidence.md` / `.json`. | R&D-only coverage evidence; non-pinned backend, not a v3 gate pass or candidate promotion. v4 still gated on clean-license base/tokenizer + reviewed pins. |
 | Native listeners | Zero ratings; 2 blank blind kits + 1 swap kit. | Blocks naturalness/emotion claims. |
 | Language coverage | Malayalam only for LoRA/rerank; IndicF5 base 11 languages; Piper CPU non-clone for rest. | Release must state coverage precisely. |
 | Weight licenses | IndicF5 MIT per card, but provenance gate not cleared in writing. Stage A+B checkpoint marked R&D ONLY. OmniVoice code Apache-2.0 but weights CC-BY-NC (Emilia) → R&D-only, release blocked; bundled Higgs audio tokenizer under Boson Audio Higgs Audio 2 Community License (extra release constraint). Indic-Mio Apache-2.0, MioCodec MIT. Datasets Rasa/IndicVoices-R/IndicVoices/Vaani CC-BY-4.0 (gated). Routed ASR: Vegam/Systran MIT; Aksabar Odia MIT with attribution (SPRING Lab IIT Madras / SPRING-INX Odia CC BY 4.0, AI4Bharat IndicWhisper Odia/Kathbath, Mozilla Common Voice 27.0). | Blocks any weight redistribution until cleared. |
@@ -178,14 +182,23 @@ Serving default remains IndicF5 base. The non-pinned fix helper is
 `train/asr_cublas_runtime.py` + `train/requirements-asr-cu12.txt`; CPU-only
 real-audio evidence (31 Dec 2026) recorded 0 loader errors but only 4/11
 languages ASR-trusted (`train/asr_runtime_evidence_cpu.md`; GPU inference still
-unverified). Release decision remains code + benchmark only (see
-`THIRD_PARTY_LICENSES.md`).
+unverified). A separate non-pinned IndicConformer CTC int8 helper
+(`train/indicconformer_asr.py`, `train/indicconformer_validate_asr.py`,
+`sherpa-onnx==2.0.4`, CPU-only) validated all 11 languages on real frozen
+probes on 1 Jan 2027 (`train/indicconformer_asr_evidence.md` / `.json`):
+0 errors, 12/12 pinned snapshot files verified, pinned probe hashes/config
+binding reproduced, fresh `freeze_sha256` timestamp difference recorded. That
+is standalone R&D evidence only (no pinned `validate-asr` gate pass, no v3
+result change, no candidate promotion). v4 pre-registration remains gated on a
+clean-license base/tokenizer path and reviewed pinning/commit of the ASR route;
+release decision remains code + benchmark only (see `THIRD_PARTY_LICENSES.md`).
 
 ## Go / No-Go checklist
 
 - [ ] HF token rotated; Colab runtime disconnected; no secrets in repo history
 - [ ] Track 0 release note published (optional, safe now)
 - [ ] AI4Bharat written license/provenance confirmation filed (blocks weights)
+- [ ] v4 pre-registration reviewed: clean-license base/tokenizer path + pinned ASR route (standalone IndicConformer 11/11 coverage exists; pinned routed v3 remains 4/11)
 - [ ] Model release scope chosen (recipe vs adapter vs checkpoint)
 - [ ] Fresh held-out probes scored with frozen policy; CIs pass pre-registered bar
 - [ ] ≥2 native-listener ratings analyzed; no naturalness regression
@@ -218,6 +231,7 @@ python train/v3_omnivoice_synth.py --self-test
 python train/build_v3_manifest.py --self-test
 python train/v3_colab_driver.py --self-test
 python train/asr_cublas_runtime.py --self-test
+python train/indicconformer_asr.py --self-test
 python train/v3_colab_driver.py --session 0 --dry-run --skip-install
 python train/v3_colab_driver.py --session 0   # Colab CPU: pinned source/snapshots + frozen eval
 
