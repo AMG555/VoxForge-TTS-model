@@ -1,0 +1,8 @@
+# IndicConformer CTC ASR runtime (standalone R&D helper; non-pinned in v3).
+# Source weights: AI4Bharat IndicConformer (MIT), int8 ONNX conversion pinned
+# in train/indicconformer_asr.py (repo revision 9721eb71eea141fae0982cfcdb9dd2e3d4953c4a).
+# Install alongside train/requirements-v3.txt (never torch/torchaudio here):
+#   pip install -r train/requirements-v3.txt -r train/requirements-asr-indicconformer.txt
+# Snapshot verify: python train/indicconformer_asr.py verify --model-root <dir>
+# Synthetic self-test (CI-safe): python train/indicconformer_asr.py --self-test
+sherpa-onnx==2.0.4
